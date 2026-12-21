@@ -2,6 +2,7 @@ import { useRead } from "@/lib/hooks";
 import { ConfigItem } from "mogh_ui";
 import { Select, TextInput } from "@mantine/core";
 import { useState } from "react";
+import { useT } from "@/lib/i18n";
 
 export interface DeploymentNetworkSelectorProps {
   swarmId: string | undefined;
@@ -18,6 +19,7 @@ export default function DeploymentNetworkSelector({
   onSelect,
   disabled,
 }: DeploymentNetworkSelectorProps) {
+  const t = useT();
   const _networks =
     useRead(
       swarmId ? "ListSwarmNetworks" : "ListNetworks",
@@ -36,12 +38,12 @@ export default function DeploymentNetworkSelector({
 
   return (
     <ConfigItem
-      label="Network Mode"
-      description="Choose the --network attached to container"
+      label={t("Network Mode")}
+      description={t("Choose the --network attached to container")}
     >
       {customMode && (
         <TextInput
-          placeholder="Input custom network name"
+          placeholder={t("Input custom network name")}
           value={selected}
           onChange={(e) => onSelect(e.target.value)}
           className="max-w-[75%] lg:max-w-[400px]"
@@ -66,7 +68,10 @@ export default function DeploymentNetworkSelector({
             }
           }}
           disabled={disabled}
-          data={networks}
+          data={networks.map((network) => ({
+            value: network,
+            label: network === "Custom" ? t("Custom") : network,
+          }))}
           w={{ base: "100%", xs: "fit-content" }}
           searchable
         />

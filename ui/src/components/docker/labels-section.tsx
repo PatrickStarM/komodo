@@ -1,5 +1,6 @@
 import { filterMultitermBySplit } from "mogh_ui";
 import { ICONS } from "@/lib/icons";
+import { useT } from "@/lib/i18n";
 import { Section, SectionProps } from "mogh_ui";
 import { Box, GroupProps } from "@mantine/core";
 import { useMemo, useState } from "react";
@@ -19,6 +20,7 @@ export default function DockerLabelsSection({
   groupProps,
   ...props
 }: DockerLabelsSectionProps) {
+  const t = useT();
   const [search, setSearch] = useState("");
   const entries = useMemo(
     () => (labels ? Object.entries(labels) : []),
@@ -33,7 +35,7 @@ export default function DockerLabelsSection({
 
   return (
     <Section
-      title="Labels"
+      title={t("Labels")}
       icon={<ICONS.Tags size="1.3rem" />}
       titleRight={
         <Box pl="md">

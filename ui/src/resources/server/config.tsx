@@ -16,6 +16,7 @@ import {
   removesPostQuantumKey,
   savedPostQuantumKey,
 } from "@/lib/server-identity";
+import { useT } from "@/lib/i18n";
 
 export default function ServerConfig({
   id,
@@ -24,6 +25,7 @@ export default function ServerConfig({
   id: string;
   titleOther: ReactNode;
 }) {
+  const t = useT();
   const canWrite = useConfigCanWrite({ type: "Server", id });
   const isAvailable = useIsServerAvailable(id);
 
@@ -69,24 +71,25 @@ export default function ServerConfig({
       groups={{
         "": [
           {
-            label: "Enabled",
+            label: t("Enabled"),
             labelHidden: true,
             fields: {
               enabled: {
-                description:
+                description: t(
                   "Whether to attempt to connect to this host / send alerts if offline. Disabling will also convert all attached resource's state to 'Unknown'.",
+                ),
               },
             },
           },
           {
-            label: "Auth",
+            label: t("Auth"),
             labelHidden: true,
             fields: {
               enabled: () => (
                 <ConfigInput
-                  label="Periphery Public Key"
-                  description={PERIPHERY_PUBLIC_KEY_DESCRIPTION}
-                  placeholder="custom-public-key"
+                  label={t("Periphery Public Key")}
+                  description={t(PERIPHERY_PUBLIC_KEY_DESCRIPTION)}
+                  placeholder={t("custom-public-key")}
                   value={publicKey}
                   onValueChange={(publicKey) => setPublicKey(publicKey)}
                   inputProps={{
@@ -121,7 +124,7 @@ export default function ServerConfig({
                           loading={updatePublicPending}
                           disabled={publicKey === pinned}
                         >
-                          Save
+                          {t("Save")}
                         </ConfirmButton>
                         <ConfirmButton
                           icon={<ICONS.RotateKey size="1rem" />}
@@ -130,7 +133,7 @@ export default function ServerConfig({
                           loading={rotatePending}
                           disabled={!isAvailable}
                         >
-                          Rotate
+                          {t("Rotate")}
                         </ConfirmButton>
                       </Group>
                     )
@@ -139,44 +142,50 @@ export default function ServerConfig({
                 />
               ),
               auto_rotate_keys: {
-                description:
+                description: t(
                   "Include in key rotation with 'RotateAllServerKeys'.",
+                ),
               },
             },
           },
           {
-            label: "Address",
+            label: t("Address"),
             labelHidden: true,
             fields: {
               address: {
-                description:
+                description: t(
                   "For Core -> Periphery connection mode, specify address of periphery in your network.",
+                ),
                 placeholder: "12.34.56.78:8120",
               },
               insecure_tls: {
                 hidden: !tlsAddress,
-                description: "Skip Periphery TLS certificate validation.",
+                description: t("Skip Periphery TLS certificate validation."),
               },
               external_address: {
-                description:
+                description: t(
                   "Optional. The address of the server used in container links, if different than the Address.",
+                ),
                 placeholder: "my.server.int",
               },
               region: {
-                description:
+                description: t(
                   "Optional. Attach a region to the server for visual grouping.",
-                placeholder: "Configure Region",
+                ),
+                placeholder: t("Configure Region"),
               },
             },
           },
           {
-            label: "Disks",
+            label: t("Disks"),
             labelHidden: true,
             fields: {
               ignore_mounts: (values, set) => (
                 <ConfigList
-                  description="If undesired disk mount points are coming through in server stats, filter them out here."
-                  label="Ignore Disks"
+                  description={t(
+                    "If undesired disk mount points are coming through in server stats, filter them out here.",
+                  )}
+                  label={t("Ignore Disks")}
                   field="ignore_mounts"
                   values={values ?? []}
                   set={set}
@@ -187,24 +196,26 @@ export default function ServerConfig({
             },
           },
           {
-            label: "Monitoring",
+            label: t("Monitoring"),
             labelHidden: true,
             fields: {
               stats_monitoring: {
-                label: "System Stats Monitoring",
-                description:
+                label: t("System Stats Monitoring"),
+                description: t(
                   "Whether to store historical CPU, RAM, and disk usage.",
+                ),
               },
             },
           },
           {
-            label: "Pruning",
+            label: t("Pruning"),
             labelHidden: true,
             fields: {
               auto_prune: {
-                label: "Auto Prune Images",
-                description:
+                label: t("Auto Prune Images"),
+                description: t(
                   "Whether to prune unused images every day at UTC 00:00",
+                ),
               },
             },
           },
@@ -213,92 +224,99 @@ export default function ServerConfig({
         ],
         alerts: [
           {
-            label: "Unreachable",
+            label: t("Unreachable"),
             labelHidden: true,
             fields: {
               send_unreachable_alerts: {
-                description:
+                description: t(
                   "Send an alert if the Periphery agent cannot be reached, or Docker on it doesn't list the containers of its Stacks and Deployments.",
+                ),
               },
             },
           },
           {
-            label: "Version",
+            label: t("Version"),
             labelHidden: true,
             fields: {
               send_version_mismatch_alerts: {
-                label: "Send Version Mismatch Alerts",
-                description:
+                label: t("Send Version Mismatch Alerts"),
+                description: t(
                   "Send an alert if the Periphery version differs from the Core version.",
+                ),
               },
             },
           },
           {
-            label: "CPU",
+            label: t("CPU"),
             labelHidden: true,
             fields: {
               send_cpu_alerts: {
-                label: "Send CPU Alerts",
-                description:
+                label: t("Send CPU Alerts"),
+                description: t(
                   "Send an alert if the CPU usage is above the configured thresholds.",
+                ),
               },
               cpu_warning: {
-                description:
+                description: t(
                   "Send a 'Warning' alert if the CPU usage in % is above these thresholds",
+                ),
               },
               cpu_critical: {
-                description:
+                description: t(
                   "Send a 'Critical' alert if the CPU usage in % is above these thresholds",
+                ),
               },
             },
           },
           {
-            label: "Memory",
+            label: t("Memory"),
             labelHidden: true,
             fields: {
               send_mem_alerts: {
-                label: "Send Memory Alerts",
-                description:
+                label: t("Send Memory Alerts"),
+                description: t(
                   "Send an alert if the memory usage is above the configured thresholds.",
+                ),
               },
               mem_warning: {
-                label: "Memory Warning",
-                description:
+                label: t("Memory Warning"),
+                description: t(
                   "Send a 'Warning' alert if the memory usage in % is above these thresholds",
+                ),
               },
               mem_critical: {
-                label: "Memory Critical",
-                description:
+                label: t("Memory Critical"),
+                description: t(
                   "Send a 'Critical' alert if the memory usage in % is above these thresholds",
+                ),
               },
             },
           },
           {
-            label: "Disk",
+            label: t("Disk"),
             labelHidden: true,
             fields: {
               send_disk_alerts: {
-                description:
+                description: t(
                   "Send an alert if the Disk Usage (for any mounted disk) is above the configured thresholds.",
+                ),
               },
               disk_warning: {
-                description:
+                description: t(
                   "Send a 'Warning' alert if the disk usage in % is above these thresholds",
+                ),
               },
               disk_critical: {
-                description:
+                description: t(
                   "Send a 'Critical' alert if the disk usage in % is above these thresholds",
+                ),
               },
             },
           },
           {
-            label: "Maintenance",
-            description: (
-              <>
-                Configure maintenance windows to temporarily disable alerts
-                during scheduled maintenance periods. When a maintenance window
-                is active, alerts from this server will be suppressed.
-              </>
+            label: t("Maintenance"),
+            description: t(
+              "Configure maintenance windows to temporarily disable alerts during scheduled maintenance periods. When a maintenance window is active, alerts from this server will be suppressed.",
             ),
             fields: {
               maintenance_windows: (values, set) => {

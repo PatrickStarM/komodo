@@ -35,6 +35,7 @@ import RefreshCacheButton from "../refresh-cache";
 import BatchExecutions from "@/resources/batch-executions";
 import NewResourceWithDeployTarget from "../new-with-deploy-target";
 import { hexColorByIntention } from "mogh_ui";
+import { useT } from "@/lib/i18n";
 
 export function useStack(
   id: string | undefined,
@@ -59,6 +60,7 @@ export const StackComponents: RequiredResourceComponents<
   useResourceLinks: (stack) => stack?.config?.links,
 
   useDashboardSummaryData: () => {
+    const t = useT();
     const summary = useRead(
       "GetStacksSummary",
       {},
@@ -73,30 +75,33 @@ export const StackComponents: RequiredResourceComponents<
     const [running, stopped, unhealthy, unknown] = all;
     return [
       all.every((item) => item === 0) && {
-        title: "Down",
+        title: t("Down"),
         intention: "Neutral",
         value: summary?.down ?? 0,
       },
-      { intention: "Good", value: running, title: "Running" },
+      { intention: "Good", value: running, title: t("Running") },
       {
         intention: "Warning",
         value: stopped,
-        title: "Stopped",
+        title: t("Stopped"),
       },
       {
         intention: "Critical",
         value: unhealthy,
-        title: "Unhealthy",
+        title: t("Unhealthy"),
       },
       {
         intention: "Unknown",
         value: unknown,
-        title: "Unknown",
+        title: t("Unknown"),
       },
     ];
   },
 
-  Description: () => <>Deploy docker compose files.</>,
+  Description: () => {
+    const t = useT();
+    return <>{t("Deploy docker compose files.")}</>;
+  },
 
   New: (props) => <NewResourceWithDeployTarget type="Stack" {...props} />,
 
@@ -171,6 +176,7 @@ export const StackComponents: RequiredResourceComponents<
   },
   Info: {
     DeployTarget: ({ id }) => {
+      const t = useT();
       const info = useStack(id)?.info;
       const swarm = useSwarm(info?.swarm_id);
       const server = useServer(info?.server_id);
@@ -181,7 +187,7 @@ export const StackComponents: RequiredResourceComponents<
       ) : (
         <Group gap="xs">
           <ICONS.Server size="1rem" />
-          <Text>Unknown</Text>
+          <Text>{t("Unknown")}</Text>
         </Group>
       );
     },
@@ -190,14 +196,15 @@ export const StackComponents: RequiredResourceComponents<
       return <FileSource info={info} />;
     },
     Services: ({ id }) => {
+      const t = useT();
       const info = useStack(id)?.info;
+      const count = info?.services.length ?? 0;
       return (
         <HoverCard position="bottom-start">
           <HoverCard.Target>
             {/* Focusable: the card also opens on keyboard focus. */}
             <Text tabIndex={0}>
-              <b>{info?.services.length}</b> Service
-              {(info?.services.length ?? 0) !== 1 ? "s" : ""}
+              <b>{count}</b> {count === 1 ? t("Service") : t("Services")}
             </Text>
           </HoverCard.Target>
           <HoverCard.Dropdown>
@@ -212,8 +219,8 @@ export const StackComponents: RequiredResourceComponents<
                       <ActionIcon
                         color="cyan"
                         size="xs"
-                        aria-label="Update available"
-                        title="Update available"
+                        aria-label={t("Update available")}
+                        title={t("Update available")}
                       >
                         <ArrowUp size="0.9rem" />
                       </ActionIcon>
@@ -229,6 +236,7 @@ export const StackComponents: RequiredResourceComponents<
 
     UpdateAvailable: StackUpdateAvailable,
     Hash: ({ id }) => {
+      const t = useT();
       const fullInfo = useFullStack(id)?.info;
       const info = useStack(id)?.info;
       const state = info?.state;
@@ -250,7 +258,7 @@ export const StackComponents: RequiredResourceComponents<
           <HashCompare
             lastHash={fullInfo?.deployed_hash}
             lastMessage={fullInfo?.deployed_message}
-            lastLabel="deployed"
+            lastLabel={t("deployed")}
             latestHash={fullInfo?.latest_hash}
             latestMessage={fullInfo?.latest_message}
           />
@@ -258,6 +266,7 @@ export const StackComponents: RequiredResourceComponents<
       );
     },
     NoConfig: ({ id }) => {
+      const t = useT();
       const config = useFullStack(id)?.config;
       if (
         !config ||
@@ -273,14 +282,14 @@ export const StackComponents: RequiredResourceComponents<
           <HoverCard width={300} position="bottom-start">
             <HoverCard.Target>
               <Button variant="filled" color="red">
-                Config Missing
+                {t("Config Missing")}
               </Button>
             </HoverCard.Target>
             <HoverCard.Dropdown>
               <Text>
-                No configuration provided for stack. Cannot get stack state.
-                Either paste the compose file contents into the UI, or configure
-                a git repo containing your files.
+                {t(
+                  "No configuration provided for stack. Cannot get stack state. Either paste the compose file contents into the UI, or configure a git repo containing your files.",
+                )}
               </Text>
             </HoverCard.Dropdown>
           </HoverCard>
@@ -288,6 +297,7 @@ export const StackComponents: RequiredResourceComponents<
       );
     },
     ProjectMissing: ({ id }) => {
+      const t = useT();
       const info = useStack(id)?.info;
       const state = info?.state ?? Types.StackState.Unknown;
       if (
@@ -306,14 +316,14 @@ export const StackComponents: RequiredResourceComponents<
           <HoverCard width={300} position="bottom-start">
             <HoverCard.Target>
               <Button variant="filled" color="red">
-                Project Missing
+                {t("Project Missing")}
               </Button>
             </HoverCard.Target>
             <HoverCard.Dropdown>
               <Text>
-                The compose project is not on the host. If the compose stack is
-                running, the 'Project Name' needs to be set. This can be found
-                with 'docker compose ls'.
+                {t(
+                  "The compose project is not on the host. If the compose stack is running, the 'Project Name' needs to be set. This can be found with 'docker compose ls'.",
+                )}
               </Text>
             </HoverCard.Dropdown>
           </HoverCard>
@@ -321,6 +331,7 @@ export const StackComponents: RequiredResourceComponents<
       );
     },
     RemoteErrors: ({ id }) => {
+      const t = useT();
       const info = useFullStack(id)?.info;
       const errors = info?.remote_errors;
       if (!info || !errors || errors.length === 0) {
@@ -331,13 +342,15 @@ export const StackComponents: RequiredResourceComponents<
           <HoverCard width={300} position="bottom-start">
             <HoverCard.Target>
               <Button variant="filled" color="red">
-                Remote Error
+                {t("Remote Error")}
               </Button>
             </HoverCard.Target>
             <HoverCard.Dropdown>
               <Text>
-                There are errors reading the remote file contents. See{" "}
-                <b>Info</b> tab for details.
+                {t(
+                  "There are errors reading the remote file contents. See",
+                )}{" "}
+                <b>{t("Info")}</b> {t("tab for details.")}
               </Text>
             </HoverCard.Dropdown>
           </HoverCard>

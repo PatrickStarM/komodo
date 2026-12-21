@@ -8,6 +8,7 @@ import {
 import { useEffect, useRef, useState, useMemo } from "react";
 import { ChevronsDown } from "lucide-react";
 import { logLineToHtml } from "@/lib/log-html";
+import { useT } from "@/lib/i18n";
 
 export interface LogViewerProps extends ScrollAreaProps {
   log: string | undefined;
@@ -20,6 +21,7 @@ export default function LogViewer({
   h = "max(200px, calc(100vh - 320px))",
   ...props
 }: LogViewerProps) {
+  const t = useT();
   const viewportRef = useRef<HTMLDivElement>(null);
   const [isAtBottom, setIsAtBottom] = useState(true);
 
@@ -93,11 +95,11 @@ export default function LogViewer({
             }}
           />
         ))}
-        {!(lines?.length ?? 0) && <Text>No log.</Text>}
+        {!(lines?.length ?? 0) && <Text>{t("No log.")}</Text>}
       </Box>
       <ActionIcon
         onClick={scrollToBottom}
-        title="Scroll to bottom"
+        title={t("Scroll to bottom")}
         size="lg"
         pos="absolute"
         top={12}

@@ -20,6 +20,7 @@ import DockerResourceLink from "@/components/docker/link";
 import { ContainerPort } from "@/components/docker/container-ports";
 import StackServiceTabs from "./tabs";
 import ResourceSubPage from "@/resources/sub-page";
+import { useT } from "@/lib/i18n";
 
 type IdServiceComponent = React.FC<{ id: string; service?: string }>;
 
@@ -33,6 +34,7 @@ const Executions: { [action: string]: IdServiceComponent } = {
 };
 
 export default function StackService() {
+  const t = useT();
   const {
     type,
     id: stackId,
@@ -45,7 +47,7 @@ export default function StackService() {
   if (type !== "stacks") {
     return (
       <Center h="50vh">
-        <Text>This resource type does not have any services.</Text>
+        <Text>{t("This resource type does not have any services.")}</Text>
       </Center>
     );
   }
@@ -59,6 +61,7 @@ function StackServiceInner({
   stackId: string;
   serviceName: string;
 }) {
+  const t = useT();
   const stack = useStack(stackId);
   useSetTitle(`${stack?.name} | ${serviceName}`);
   const services = useRead(
@@ -86,7 +89,7 @@ function StackServiceInner({
 
   return (
     <ResourceSubPage
-      entityTypeName="Stack Service"
+      entityTypeName={t("Stack Service")}
       parentType="Stack"
       parentId={stackId}
       name={serviceName}
@@ -95,7 +98,7 @@ function StackServiceInner({
       state={state}
       status={
         swarmService
-          ? `${swarmService.Replicas} Replica${swarmService.Replicas === 1 ? "" : "s"}`
+          ? t("{count} Replicas", { count: swarmService.Replicas ?? 0 })
           : container?.status
       }
       info={

@@ -9,8 +9,10 @@ import ResourceSyncInfo from "./info";
 import ResourceSyncPending from "./pending";
 import { usePermissions } from "@/lib/hooks";
 import { syncFilesHidden } from "@/lib/sync";
+import { useT } from "@/lib/i18n";
 
 export default function ResourceSyncTabs({ id }: { id: string }) {
+  const t = useT();
   const info = useResourceSync(id)?.info;
   const sync = useFullResourceSync(id);
   const { level, specific } = usePermissions({
@@ -26,23 +28,34 @@ export default function ResourceSyncTabs({ id }: { id: string }) {
     () => [
       {
         value: "Config",
+        label: t("Config"),
       },
       {
         value: "Info",
+        label: t("Info"),
         hidden: hideInfo,
         disabled: infoDisabled,
       },
       {
         value: "Execute",
+        label: t("Execute"),
         disabled: !showExecute,
       },
       {
         value: "Commit",
+        label: t("Commit"),
         hidden: !sync?.config?.managed,
         disabled: !showCommit,
       },
     ],
-    [hideInfo, infoDisabled, sync?.config?.managed, showExecute, showCommit],
+    [
+      hideInfo,
+      infoDisabled,
+      sync?.config?.managed,
+      showExecute,
+      showCommit,
+      t,
+    ],
   );
 
   const Selector = (

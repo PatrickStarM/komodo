@@ -1,4 +1,5 @@
 import { useRead } from "@/lib/hooks";
+import { useT } from "@/lib/i18n";
 import { ConfigItem } from "mogh_ui";
 import { ActionIcon, Badge, Group, Text } from "@mantine/core";
 import { Types } from "komodo_client";
@@ -24,6 +25,7 @@ export default function ImageRegistryConfig({
   onRemove,
   imageName,
 }: ImageRegistryConfig) {
+  const t = useT();
   // This is the only way to get organizations for now
   const config_provider = useRead("ListImageRegistriesFromConfig", {
     target: builderId ? { type: "Builder", id: builderId } : undefined,
@@ -38,11 +40,11 @@ export default function ImageRegistryConfig({
     <ConfigItem
       label={
         <Group>
-          <Text c="dimmed">Pushes to:</Text>
+          <Text c="dimmed">{t("Pushes to:")}</Text>
           {registry?.domain && registry.domain + " / "}
           {registry?.domain && (namespace ? namespace : "<namespace>") + " / "}
           {imageName}
-          {!registry?.domain && <Badge>Local</Badge>}
+          {!registry?.domain && <Badge>{t("Local")}</Badge>}
         </Group>
       }
       gap="xs"

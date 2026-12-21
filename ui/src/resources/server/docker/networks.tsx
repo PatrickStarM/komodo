@@ -10,6 +10,7 @@ import { Badge, Group } from "@mantine/core";
 import { DataTable, SortableHeader } from "mogh_ui";
 import DockerResourceLink from "@/components/docker/link";
 import { SearchInput } from "mogh_ui";
+import { useT } from "@/lib/i18n";
 
 export default function ServerNetworks({
   id,
@@ -18,6 +19,7 @@ export default function ServerNetworks({
   id: string;
   titleOther: ReactNode;
 }) {
+  const t = useT();
   const [search, setSearch] = useServerDockerSearch();
   const networks =
     useRead("ListNetworks", { server: id }, { refetchInterval: 10_000 }).data ??
@@ -67,7 +69,7 @@ export default function ServerNetworks({
           {
             accessorKey: "name",
             header: ({ column }) => (
-              <SortableHeader column={column} title="Name" />
+              <SortableHeader column={column} title={t("Name")} />
             ),
             cell: ({ row }) => (
               <div className="flex items-center gap-2">
@@ -79,9 +81,11 @@ export default function ServerNetworks({
                     ["none", "host", "bridge"].includes(
                       row.original.name ?? "",
                     ) ? (
-                      <Badge>System</Badge>
+                      <Badge>{t("System")}</Badge>
                     ) : (
-                      !row.original.in_use && <Badge color="red">Unused</Badge>
+                      !row.original.in_use && (
+                        <Badge color="red">{t("Unused")}</Badge>
+                      )
                     )
                   }
                 />
@@ -91,25 +95,25 @@ export default function ServerNetworks({
           {
             accessorKey: "driver",
             header: ({ column }) => (
-              <SortableHeader column={column} title="Driver" />
+              <SortableHeader column={column} title={t("Driver")} />
             ),
           },
           {
             accessorKey: "scope",
             header: ({ column }) => (
-              <SortableHeader column={column} title="Scope" />
+              <SortableHeader column={column} title={t("Scope")} />
             ),
           },
           {
             accessorKey: "attachable",
             header: ({ column }) => (
-              <SortableHeader column={column} title="Attachable" />
+              <SortableHeader column={column} title={t("Attachable")} />
             ),
           },
           {
             accessorKey: "ipam_driver",
             header: ({ column }) => (
-              <SortableHeader column={column} title="IPAM Driver" />
+              <SortableHeader column={column} title={t("IPAM Driver")} />
             ),
           },
         ]}

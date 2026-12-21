@@ -2,6 +2,7 @@ import { deletedResourceName } from "@/lib/deleted-resources";
 import { Text, TextProps } from "@mantine/core";
 import { useState } from "react";
 import { ResourceComponents, UsableResource } from ".";
+import { useT } from "@/lib/i18n";
 
 export interface ResourceNameProps extends TextProps {
   type: UsableResource;
@@ -13,6 +14,7 @@ export default function ResourceName({
   id,
   ...props
 }: ResourceNameProps) {
+  const t = useT();
   const Components = ResourceComponents[type];
   const current = Components.useListItem(id)?.name;
   // The toast of a delete's Update shows while the lists drop the
@@ -27,6 +29,6 @@ export default function ResourceName({
     current ??
     (last.id === id ? last.name : undefined) ??
     deletedResourceName(id) ??
-    "unknown";
+    t("unknown");
   return <Text {...props}>{name}</Text>;
 }

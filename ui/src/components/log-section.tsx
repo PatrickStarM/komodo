@@ -1,5 +1,6 @@
 import { useRead } from "@/lib/hooks";
 import { ICONS } from "@/lib/icons";
+import { useT } from "@/lib/i18n";
 import LogViewer from "@/components/log-viewer";
 import { Section, SectionProps } from "mogh_ui";
 import {
@@ -35,13 +36,14 @@ export interface LogSectionProps extends Omit<SectionProps, "children"> {
 
 export default function LogSection({
   disabled,
-  disabledText = "Logs are not available",
+  disabledText,
   ...props
 }: LogSectionProps) {
+  const t = useT();
   if (disabled) {
     return (
       <Section {...props}>
-        <Text>{disabledText}</Text>
+        <Text>{disabledText ?? t("Logs are not available")}</Text>
       </Section>
     );
   }
@@ -53,6 +55,7 @@ export function LogSectionInner({
   extraController,
   ...props
 }: LogSectionProps) {
+  const t = useT();
   const [timestamps, setTimestamps] = useLocalStorage({
     key: "log-timestamps-v1",
     defaultValue: false,
@@ -104,7 +107,7 @@ export function LogSectionInner({
   const addTerm = () => {
     if (!search.length) return;
     if (terms.includes(search)) {
-      notifications.show({ message: "Search term is already present" });
+      notifications.show({ message: t("Search term is already present") });
       setSearch("");
       return;
     }
@@ -133,7 +136,7 @@ export function LogSectionInner({
       actions={
         <Group gap="lg">
           <Switch
-            label="Invert"
+            label={t("Invert")}
             checked={invert}
             onChange={(e) => setInvert(e.target.checked)}
           />
@@ -151,7 +154,7 @@ export function LogSectionInner({
           ))}
 
           <TextInput
-            placeholder="Search Logs"
+            placeholder={t("Search Logs")}
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             onBlur={addTerm}
@@ -183,13 +186,13 @@ export function LogSectionInner({
           </ActionIcon>
 
           <Switch
-            label="Timestamps"
+            label={t("Timestamps")}
             checked={timestamps}
             onChange={(e) => setTimestamps(e.target.checked)}
           />
 
           <Switch
-            label="Poll"
+            label={t("Poll")}
             checked={poll}
             onChange={(e) => setPoll(e.target.checked)}
           />
@@ -199,7 +202,7 @@ export function LogSectionInner({
             onChange={(tail) => tail && setTail(tail)}
             data={["100", "500", "1000", "5000"].map((value) => ({
               value,
-              label: `${value} lines`,
+              label: t("{value} lines", { value }),
             }))}
             disabled={search.length > 0}
             w={130}

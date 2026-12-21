@@ -16,6 +16,7 @@ import ResourceUpdates from "@/components/updates/resource";
 import { usePermissions } from "@/lib/hooks";
 import { Section } from "mogh_ui";
 import { ICONS } from "@/lib/icons";
+import { useT } from "@/lib/i18n";
 
 export interface ResourceSubPageProps extends EntityHeaderProps {
   parentType: UsableResource;
@@ -37,6 +38,7 @@ export default function ResourceSubPage({
   children,
   ...headerProps
 }: ResourceSubPageProps) {
+  const t = useT();
   const { canExecute } = usePermissions({ type: parentType, id: parentId });
   const parent = ResourceComponents[parentType].useListItem(parentId);
   const Header = (
@@ -64,7 +66,7 @@ export default function ResourceSubPage({
             items={[
               resourceTypeCrumb(parentType),
               {
-                label: parent?.name ?? "Unknown",
+                label: parent?.name ?? t("Unknown"),
                 to: `/${usableResourcePath(parentType)}/${parentId}`,
               },
               { label: headerProps.name },
@@ -92,7 +94,7 @@ export default function ResourceSubPage({
       <Stack gap="xl">
         {canExecute && executions && (
           <Section
-            title="Execute"
+            title={t("Execute")}
             icon={<ICONS.Execution size="1.3rem" />}
             my="md"
           >

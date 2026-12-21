@@ -1,5 +1,6 @@
 import { filterBySplit } from "mogh_ui";
 import { ICONS } from "@/lib/icons";
+import { useT } from "@/lib/i18n";
 import { DataTable, SortableHeader } from "mogh_ui";
 import { Section, SectionProps } from "mogh_ui";
 import { ShowHideButton } from "mogh_ui";
@@ -25,6 +26,7 @@ export default function SwarmServicesSection({
   _search,
   ...sectionProps
 }: SwarmServicesSectionProps) {
+  const t = useT();
   const filtered = filterBySplit(
     services,
     _search[0],
@@ -34,7 +36,7 @@ export default function SwarmServicesSection({
   return (
     <Section
       titleOther={titleOther}
-      title={!titleOther ? "Services" : undefined}
+      title={!titleOther ? t("Services") : undefined}
       icon={!titleOther ? <ICONS.SwarmService size="1.3rem" /> : undefined}
       actions={
         _search || setShow ? (
@@ -56,7 +58,7 @@ export default function SwarmServicesSection({
             {
               accessorKey: "Name",
               header: ({ column }) => (
-                <SortableHeader column={column} title="Name" />
+                <SortableHeader column={column} title={t("Name")} />
               ),
               cell: ({ row }) => (
                 <SwarmResourceLink
@@ -70,29 +72,29 @@ export default function SwarmServicesSection({
             {
               accessorKey: "ID",
               header: ({ column }) => (
-                <SortableHeader column={column} title="ID" />
+                <SortableHeader column={column} title={t("ID")} />
               ),
-              cell: ({ row }) => row.original.ID ?? "Unknown",
+              cell: ({ row }) => row.original.ID ?? t("Unknown"),
             },
             {
               accessorKey: "UpdatedAt",
               header: ({ column }) => (
-                <SortableHeader column={column} title="Updated" />
+                <SortableHeader column={column} title={t("Updated")} />
               ),
               cell: ({ row }) =>
                 row.original.UpdatedAt
                   ? new Date(row.original.UpdatedAt).toLocaleString()
-                  : "Unknown",
+                  : t("Unknown"),
             },
             {
               accessorKey: "CreatedAt",
               header: ({ column }) => (
-                <SortableHeader column={column} title="Created" />
+                <SortableHeader column={column} title={t("Created")} />
               ),
               cell: ({ row }) =>
                 row.original.CreatedAt
                   ? new Date(row.original.CreatedAt).toLocaleString()
-                  : "Unknown",
+                  : t("Unknown"),
             },
           ]}
         />

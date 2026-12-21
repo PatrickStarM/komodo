@@ -18,6 +18,7 @@ import { LabelledSwitch } from "mogh_ui";
 import BasePermissionsSection from "@/components/permissions/base-section";
 import SpecificPermissionsSection from "@/components/permissions/specific-section";
 import DeleteUserGroup from "@/components/user/delete-group";
+import { useT } from "@/lib/i18n";
 
 export default function UserGroup() {
   const groupId = useParams().id as string;
@@ -27,6 +28,7 @@ export default function UserGroup() {
 }
 
 function UserGroupInner({ groupId }: { groupId: string }) {
+  const t = useT();
   const adminUser = useUser().data;
   const inv = useInvalidate();
   const group = useRead("ListUserGroups", {}).data?.find(
@@ -40,7 +42,7 @@ function UserGroupInner({ groupId }: { groupId: string }) {
     {
       onSuccess: () => {
         inv(["ListUserGroups"]);
-        notifications.show({ message: "Renamed User Group", color: "green" });
+        notifications.show({ message: t("Renamed User Group"), color: "green" });
       },
     },
   );
@@ -49,7 +51,7 @@ function UserGroupInner({ groupId }: { groupId: string }) {
     onSuccess: () => {
       inv(["ListUserGroups"]);
       notifications.show({
-        message: "Removed User from User Group",
+        message: t("Removed User from User Group"),
         color: "green",
       });
     },
@@ -59,7 +61,7 @@ function UserGroupInner({ groupId }: { groupId: string }) {
     onSuccess: () => {
       inv(["ListUserGroups"]);
       notifications.show({
-        message: "Toggled User Group 'everyone'",
+        message: t("Toggled User Group 'everyone'"),
         color: "green",
       });
     },
@@ -70,9 +72,9 @@ function UserGroupInner({ groupId }: { groupId: string }) {
       isPending={isPending}
       error={
         !adminUser?.admin
-          ? "This page is only for admin users."
+          ? t("This page is only for admin users.")
           : !group
-            ? "Group could not be found"
+            ? t("Group could not be found")
             : undefined
       }
     >
@@ -81,7 +83,7 @@ function UserGroupInner({ groupId }: { groupId: string }) {
         breadcrumbs={
           <PageBreadcrumbs
             items={[
-              { label: "Settings", to: "/settings" },
+              { label: t("Settings"), to: "/settings" },
               { label: group?.name },
             ]}
           />
@@ -112,14 +114,14 @@ function UserGroupInner({ groupId }: { groupId: string }) {
             }
           />
           <DividedChildren px="md">
-            <Text>User Group</Text>
+            <Text>{t("User Group")}</Text>
             <Text>{userGroupMembers(group)}</Text>
           </DividedChildren>
         </Stack>
 
         <Stack mt="lg" gap="xl">
           <Section
-            title="Users"
+            title={t("Users")}
             titleFz="h3"
            
             icon={<ICONS.User size="1.2rem" />}
@@ -127,7 +129,7 @@ function UserGroupInner({ groupId }: { groupId: string }) {
               <Group ml="md">
                 {!group?.everyone && <UserGroupAddUser groupId={groupId} />}
                 <LabelledSwitch
-                  label="Everyone"
+                  label={t("Everyone")}
                   checked={group?.everyone}
                   onCheckedChange={(everyone) =>
                     everyoneMutate({ user_group: groupId, everyone })
@@ -135,7 +137,7 @@ function UserGroupInner({ groupId }: { groupId: string }) {
                 />
                 {group?.everyone && (
                   <Text c="dimmed">
-                    All users will inherit the permissions in this group.
+                    {t("All users will inherit the permissions in this group.")}
                   </Text>
                 )}
               </Group>

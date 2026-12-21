@@ -5,6 +5,7 @@ import { Button, Divider, List, Menu, Stack, useMatches } from "@mantine/core";
 import { ChevronDown } from "lucide-react";
 import { FC, useState } from "react";
 import BatchConfirmModal from "@/components/batch-confirm-modal";
+import { useT } from "@/lib/i18n";
 
 /**
  * The compose executions on some of a Stack's services. One request
@@ -73,6 +74,7 @@ function StackServicesExecutionsMenu({
   onSelect: (execution: StackServicesExecution) => void;
   disabled: boolean;
 }) {
+  const t = useT();
   const width = useMatches({
     base: "target",
     xs: 250,
@@ -86,7 +88,7 @@ function StackServicesExecutionsMenu({
           disabled={disabled}
           w={{ base: "100%", sm: "fit-content" }}
         >
-          Execute
+          {t("Execute")}
         </Button>
       </Menu.Target>
       <Menu.Dropdown>
@@ -98,7 +100,7 @@ function StackServicesExecutionsMenu({
               onClick={() => onSelect(execution)}
               renderRoot={(props) => <Button fullWidth {...props} />}
             >
-              {fmtExecution(execution)}
+              {t(fmtExecution(execution))}
             </Menu.Item>
           ))}
 
@@ -116,7 +118,7 @@ function StackServicesExecutionsMenu({
               />
             )}
           >
-            {fmtExecution(DESTROY)}
+            {t(fmtExecution(DESTROY))}
           </Menu.Item>
         </Stack>
       </Menu.Dropdown>
@@ -135,6 +137,7 @@ function StackServicesExecutionsModal({
   execution: StackServicesExecution | undefined;
   onClose: () => void;
 }) {
+  const t = useT();
   const { mutateAsync: execute } = useExecute(
     execution!,
     useInvalidateActionStateAfter("GetStackActionState"),
@@ -146,7 +149,7 @@ function StackServicesExecutionsModal({
     execution === DESTROY
       ? ICONS.Destroy
       : (EXECUTIONS.find(([e]) => e === execution)?.[1] ?? ICONS.Execution);
-  const action = fmtExecution(execution);
+  const action = t(fmtExecution(execution));
 
   return (
     <BatchConfirmModal

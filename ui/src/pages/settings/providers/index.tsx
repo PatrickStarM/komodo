@@ -17,6 +17,7 @@ import ProvidersFromConfig from "./from-config";
 import { CopyButton } from "mogh_ui";
 import { SharedTextUpdate, useSharedTextUpdateData } from "mogh_ui";
 import { SearchInput } from "mogh_ui";
+import { useT } from "@/lib/i18n";
 
 export default function SettingsProviders() {
   return (
@@ -28,9 +29,10 @@ export default function SettingsProviders() {
 }
 
 function Providers({ type }: { type: "GitProvider" | "ImageRegistry" }) {
+  const t = useT();
   const user = useUser().data;
   const disabled = !user?.admin;
-  useSetTitle("Providers");
+  useSetTitle(t("Providers"));
 
   const [updateMenuData, setUpdateMenuData] = useSharedTextUpdateData();
 
@@ -54,14 +56,18 @@ function Providers({ type }: { type: "GitProvider" | "ImageRegistry" }) {
   const { mutate: updateAccount } = useWrite(`Update${type}Account`, {
     onSuccess: () => {
       inv([`List${type}Accounts`], [`Get${type}Account`]);
-      notifications.show({ message: "Updated account" });
+      notifications.show({ message: t("Updated account") });
     },
   });
 
   return (
     <>
       <Section
-        title={type === "ImageRegistry" ? "Registry Accounts" : "Git Accounts"}
+        title={
+          type === "ImageRegistry"
+            ? t("Registry Accounts")
+            : t("Git Accounts")
+        }
         icon={
           type === "ImageRegistry" ? (
             <ICONS.Image size="1.3rem" />
@@ -83,7 +89,7 @@ function Providers({ type }: { type: "GitProvider" | "ImageRegistry" }) {
             {
               accessorKey: "domain",
               header: ({ column }) => (
-                <SortableHeader column={column} title="Domain" />
+                <SortableHeader column={column} title={t("Domain")} />
               ),
               cell: ({ row }) => {
                 const id = row.original._id?.$oid;
@@ -93,9 +99,9 @@ function Providers({ type }: { type: "GitProvider" | "ImageRegistry" }) {
                       className="overflow-ellipsis"
                       onClick={() => {
                         setUpdateMenuData({
-                          title: "Set Domain",
+                          title: t("Set Domain"),
                           value: row.original.domain ?? "",
-                          placeholder: "Input domain, eg. git.komo.do",
+                          placeholder: t("Input domain, eg. git.komo.do"),
                           titleRight:
                             type === "GitProvider" && id ? (
                               <GitAccountHttpsSwitch
@@ -115,7 +121,7 @@ function Providers({ type }: { type: "GitProvider" | "ImageRegistry" }) {
                       justify="start"
                     >
                       {row.original.domain || (
-                        <Text c="dimmed">Set domain</Text>
+                        <Text c="dimmed">{t("Set domain")}</Text>
                       )}
                     </Button>
                     <CopyButton content={row.original.domain ?? ""} />
@@ -126,7 +132,7 @@ function Providers({ type }: { type: "GitProvider" | "ImageRegistry" }) {
             {
               accessorKey: "username",
               header: ({ column }) => (
-                <SortableHeader column={column} title="Username" />
+                <SortableHeader column={column} title={t("Username")} />
               ),
               cell: ({ row }) => {
                 const id = row.original._id?.$oid;
@@ -136,9 +142,9 @@ function Providers({ type }: { type: "GitProvider" | "ImageRegistry" }) {
                       className="overflow-ellipsis"
                       onClick={() => {
                         setUpdateMenuData({
-                          title: "Set Username",
+                          title: t("Set Username"),
                           value: row.original.username ?? "",
-                          placeholder: "Input account username",
+                          placeholder: t("Input account username"),
                           onUpdate: (username) => {
                             if (!id || row.original.username === username) {
                               return;
@@ -151,7 +157,7 @@ function Providers({ type }: { type: "GitProvider" | "ImageRegistry" }) {
                       justify="start"
                     >
                       {row.original.username || (
-                        <Text c="dimmed">Set username</Text>
+                        <Text c="dimmed">{t("Set username")}</Text>
                       )}
                     </Button>
                     <CopyButton content={row.original.username ?? ""} />
@@ -162,7 +168,7 @@ function Providers({ type }: { type: "GitProvider" | "ImageRegistry" }) {
             {
               accessorKey: "token",
               header: ({ column }) => (
-                <SortableHeader column={column} title="Token" />
+                <SortableHeader column={column} title={t("Token")} />
               ),
               cell: ({ row }) => {
                 const id = row.original._id?.$oid;
@@ -173,9 +179,9 @@ function Providers({ type }: { type: "GitProvider" | "ImageRegistry" }) {
                       onClick={(e) => {
                         e.stopPropagation();
                         setUpdateMenuData({
-                          title: "Set Token",
+                          title: t("Set Token"),
                           value: row.original.token ?? "",
-                          placeholder: "Input account token",
+                          placeholder: t("Input account token"),
                           onUpdate: (token) => {
                             if (!id || row.original.token === token) {
                               return;
@@ -188,7 +194,7 @@ function Providers({ type }: { type: "GitProvider" | "ImageRegistry" }) {
                       justify="start"
                     >
                       {"*".repeat(row.original.token?.length || 0) || (
-                        <Text c="dimmed">Set token</Text>
+                        <Text c="dimmed">{t("Set token")}</Text>
                       )}
                     </Button>
                     <CopyButton content={row.original.token ?? ""} />
@@ -197,7 +203,7 @@ function Providers({ type }: { type: "GitProvider" | "ImageRegistry" }) {
               },
             },
             {
-              header: "Delete",
+              header: t("Delete"),
               cell: ({ row }) => {
                 const id = row.original._id?.$oid;
                 return id && <DeleteProviderAccount type={type} id={id} />;
@@ -228,6 +234,7 @@ function GitAccountHttpsSwitch({
   id: string;
   disabled: boolean;
 }) {
+  const t = useT();
   const account = useRead("ListGitProviderAccounts", {}).data?.find(
     (account) => account._id?.$oid === id,
   );
@@ -235,14 +242,14 @@ function GitAccountHttpsSwitch({
   const { mutate, isPending } = useWrite("UpdateGitProviderAccount", {
     onSuccess: () => {
       inv(["ListGitProviderAccounts"], ["GetGitProviderAccount"]);
-      notifications.show({ message: "Updated account" });
+      notifications.show({ message: t("Updated account") });
     },
   });
   return (
     <Group gap="xs">
-      <Text c="dimmed">Use HTTPS:</Text>
+      <Text c="dimmed">{t("Use HTTPS:")}</Text>
       <Switch
-        title="Use HTTPS"
+        title={t("Use HTTPS")}
         checked={account?.https ?? false}
         disabled={disabled || !account || isPending}
         onChange={(e) =>

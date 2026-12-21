@@ -16,6 +16,7 @@ import { CopyButton } from "mogh_ui";
 import { RemoteFileCard, RemoteFileErrorCard } from "../remote-file";
 import { MonacoEditor } from "@/components/monaco-editor";
 import { builtDockerfileView } from "@/lib/build-info";
+import { useT } from "@/lib/i18n";
 
 export default function BuildInfo({
   id,
@@ -24,6 +25,7 @@ export default function BuildInfo({
   id: string;
   titleOther: ReactNode;
 }) {
+  const t = useT();
   const [edits, setEdits] = useLocalDraft<{ contents: string | undefined }>({
     key: `build-${id}-edits`,
     defaultValue: { contents: undefined },
@@ -34,8 +36,8 @@ export default function BuildInfo({
     onSuccess: (res) => {
       notifications.show({
         message: res.success
-          ? "Contents written."
-          : "Failed to write contents.",
+          ? t("Contents written.")
+          : t("Failed to write contents."),
         color: res.success ? "green" : "red",
       });
     },
@@ -92,9 +94,9 @@ export default function BuildInfo({
           label={
             remotePath && (
               <Group ff="monospace">
-                <Text c="dimmed">File:</Text>
+                <Text c="dimmed">{t("File:")}</Text>
                 {remotePath}
-                <CopyButton label="file path" content={remotePath} />
+                <CopyButton label={t("file path")} content={remotePath} />
               </Group>
             )
           }
@@ -115,11 +117,11 @@ export default function BuildInfo({
         <Stack className="bordered-light" bdrs="md" p="xl">
           {/* HEADER */}
           <Stack ff="monospace" gap="0">
-            <Text fz="md">Built dockerfile:</Text>
+            <Text fz="md">{t("Built dockerfile:")}</Text>
             <Text fz="sm" c="dimmed">
               {builtView === "same"
-                ? "The last successful build used the file above."
-                : "The dockerfile of the last successful build."}
+                ? t("The last successful build used the file above.")
+                : t("The dockerfile of the last successful build.")}
             </Text>
           </Stack>
 
@@ -135,7 +137,7 @@ export default function BuildInfo({
 
       {lastBuild && lastBuild.logs.length > 0 && (
         <Code fz="lg" fw="bold" w="fit-content">
-          Last Build Logs
+          {t("Last Build Logs")}
         </Code>
       )}
       {lastBuild &&
@@ -147,7 +149,10 @@ export default function BuildInfo({
             description={
               <Group c="dimmed" gap="xs">
                 <Text>
-                  Stage {i + 1} of {lastBuild.logs.length}
+                  {t("Stage {stage} of {total}", {
+                    stage: i + 1,
+                    total: lastBuild.logs.length,
+                  })}
                 </Text>
                 <Text>|</Text>
                 <Clock size="1rem" />
@@ -159,7 +164,7 @@ export default function BuildInfo({
           >
             {log.command && (
               <Stack className="bordered-light" bdrs="md" p="md">
-                <Text fw="bold">command</Text>
+                <Text fw="bold">{t("command")}</Text>
                 <Code
                   fz="sm"
                   mah={500}
@@ -173,13 +178,13 @@ export default function BuildInfo({
             )}
             {log.stdout && (
               <Stack className="bordered-light" bdrs="md" p="md">
-                <Text fw="bold">stdout</Text>
+                <Text fw="bold">{t("stdout")}</Text>
                 <UpdateLog log={log.stdout} />
               </Stack>
             )}
             {log.stderr && (
               <Stack className="bordered-light" bdrs="md" p="md">
-                <Text fw="bold">stderr</Text>
+                <Text fw="bold">{t("stderr")}</Text>
                 <UpdateLog log={log.stderr} />
               </Stack>
             )}

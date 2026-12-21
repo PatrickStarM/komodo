@@ -11,6 +11,7 @@ import { CreateModal } from "mogh_ui";
 import { Stack, Text, TextInput } from "@mantine/core";
 import { notifications } from "@mantine/notifications";
 import { useMemo, useState } from "react";
+import { useT } from "@/lib/i18n";
 
 /**
  * Creates a Swarm secret or config: a name and its content. One dialog
@@ -23,7 +24,7 @@ export default function NewSwarmSecretOrConfig({
   kind: "Secret" | "Config";
   id: string;
 }) {
-  const noun = kind.toLowerCase();
+  const t = useT();
   const invalidate = useInvalidate();
   const { canExecute } = usePermissions({ type: "Swarm", id });
   const [name, setName] = useState("");
@@ -51,14 +52,19 @@ export default function NewSwarmSecretOrConfig({
       const done = await waitForUpdate(update);
       if (!done.success) {
         notifications.show({
-          message: `Failed to create the Swarm ${noun}, see the Update for details.`,
+          message: t(
+            "Failed to create the Swarm {kind}, see the Update for details.",
+            { kind: t(kind) },
+          ),
           color: "red",
         });
         return false;
       }
     } catch (e) {
       notifications.show({
-        message: `Failed to follow the creation: ${requestErrorMessage(e)}`,
+        message: t("Failed to follow the creation: {error}", {
+          error: requestErrorMessage(e),
+        }),
         color: "red",
       });
       return false;
@@ -66,7 +72,10 @@ export default function NewSwarmSecretOrConfig({
       setWaiting(false);
     }
     invalidate(kind === "Secret" ? ["ListSwarmSecrets"] : ["ListSwarmConfigs"]);
-    notifications.show({ message: `Swarm ${noun} created.`, color: "green" });
+    notifications.show({
+      message: t("Swarm {kind} created.", { kind: t(kind) }),
+      color: "green",
+    });
     setName("");
     setData("");
     return true;
@@ -75,24 +84,24 @@ export default function NewSwarmSecretOrConfig({
   return (
     <CreateModal
       modalSize="xl"
-      entityType={`Swarm ${kind}`}
+      entityType={t("Swarm {kind}", { kind: t(kind) })}
       onConfirm={onConfirm}
       disabled={!canExecute}
       loading={isPending || waiting}
-      configureLabel="a unique name and content"
+      configureLabel={t("a unique name and content")}
       configSection={() => (
         <Stack>
           <TextInput
-            label="Name"
+            label={t("Name")}
             autoFocus
             placeholder={kind === "Secret" ? "db_password" : "config.yaml"}
             value={name}
             onChange={(e) => setName(e.target.value)}
-            error={!name.trim() && "Enter name"}
+            error={!name.trim() && t("Enter name")}
             maw={{ base: "100%", sm: 300 }}
           />
           <Stack gap="0.1rem">
-            <Text size="sm">Content</Text>
+            <Text size="sm">{t("Content")}</Text>
             <MonacoEditor
               value={data}
               onValueChange={setData}
@@ -102,10 +111,9 @@ export default function NewSwarmSecretOrConfig({
           </Stack>
           {kind === "Secret" && (
             <Text>
-              Note: the content is saved as entered, including any trailing
-              newline, with its line endings as LF (the editor turns pasted CRLF
-              line endings into LF). It cannot be viewed again after creation,
-              but can be rotated.
+              {t(
+                "Note: the content is saved as entered, including any trailing newline, with its line endings as LF (the editor turns pasted CRLF line endings into LF). It cannot be viewed again after creation, but can be rotated.",
+              )}
             </Text>
           )}
         </Stack>

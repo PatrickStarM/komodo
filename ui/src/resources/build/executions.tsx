@@ -8,8 +8,10 @@ import {
 } from "@/lib/hooks";
 import { ConfirmButton } from "mogh_ui";
 import { ICONS } from "@/lib/icons";
+import { useT } from "@/lib/i18n";
 
 export function RunBuild({ id }: { id: string }) {
+  const t = useT();
   const { canExecute } = usePermissions({ type: "Build", id });
   const building = useRead(
     "GetBuildActionState",
@@ -44,7 +46,7 @@ export function RunBuild({ id }: { id: string }) {
         onClick={() => cancel({ build: id })}
         loading={cancelPending || cancelling}
       >
-        Cancel Build
+        {t("Cancel Build")}
       </ConfirmButton>
     );
   } else {
@@ -54,7 +56,7 @@ export function RunBuild({ id }: { id: string }) {
         onClick={() => run({ build: id })}
         loading={runPending}
       >
-        Build
+        {t("Build")}
       </ConfirmButton>
     );
   }

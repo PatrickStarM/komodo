@@ -11,6 +11,7 @@ import { ConfirmButton } from "mogh_ui";
 import { ICONS } from "@/lib/icons";
 import ConfirmModalWithDisable from "@/components/confirm-modal-with-disable";
 import { stackIsUp } from "@/lib/utils";
+import { useT } from "@/lib/i18n";
 
 export const DeployStack = ({
   id,
@@ -19,6 +20,7 @@ export const DeployStack = ({
   id: string;
   service?: string;
 }) => {
+  const t = useT();
   const stack = useStack(id);
   const state = stack?.info.state;
   const { mutateAsync: deploy, isPending } = useExecute(
@@ -65,7 +67,7 @@ export const DeployStack = ({
         onClick={() => cancel({ stack: id })}
         loading={cancelPending || cancelling}
       >
-        Cancel Deploy
+        {t("Cancel Deploy")}
       </ConfirmButton>
     );
   }
@@ -92,7 +94,7 @@ export const DeployStack = ({
         disabled={isPending}
         loading={isPending}
       >
-        Deploy
+        {t("Deploy")}
       </ConfirmModalWithDisable>
     );
   }
@@ -104,7 +106,7 @@ export const DeployStack = ({
       disabled={isPending}
       loading={isPending}
     >
-      Deploy
+      {t("Deploy")}
     </ConfirmButton>
   );
 };
@@ -116,6 +118,7 @@ export const DestroyStack = ({
   id: string;
   service?: string;
 }) => {
+  const t = useT();
   const stack = useStack(id);
   const state = stack?.info.state;
   const { mutateAsync: destroy, isPending } = useExecute(
@@ -153,7 +156,7 @@ export const DestroyStack = ({
       disabled={isPending}
       loading={isPending || destroying}
     >
-      Destroy
+      {t("Destroy")}
     </ConfirmModalWithDisable>
   );
 };
@@ -165,6 +168,7 @@ export const PullStack = ({
   id: string;
   service?: string;
 }) => {
+  const t = useT();
   const stack = useStack(id);
   const { mutate: pull, isPending: pullPending } = useExecute(
     "PullStack",
@@ -191,7 +195,7 @@ export const PullStack = ({
       disabled={pullPending}
       loading={pullPending || actionState?.pulling}
     >
-      {`Pull Image${service ? "" : "s"}`}
+      {service ? t("Pull Image") : t("Pull Images")}
     </ConfirmButton>
   );
 };
@@ -203,6 +207,7 @@ export const RestartStack = ({
   id: string;
   service?: string;
 }) => {
+  const t = useT();
   const stack = useStack(id);
   const state = stack?.info.state;
   const { mutateAsync: restart, isPending: restartPending } = useExecute(
@@ -241,7 +246,7 @@ export const RestartStack = ({
       disabled={restartPending}
       loading={restartPending || actionState?.restarting}
     >
-      Restart
+      {t("Restart")}
     </ConfirmModalWithDisable>
   );
 };
@@ -253,6 +258,7 @@ export const StartStopStack = ({
   id: string;
   service?: string;
 }) => {
+  const t = useT();
   const stack = useStack(id);
   const state = stack?.info.state ?? Types.StackState.Unknown;
   const { mutate: start, isPending: startPending } = useExecute(
@@ -301,7 +307,7 @@ export const StartStopStack = ({
           disabled={startPending}
           loading={startPending || actionState?.starting}
         >
-          Start
+          {t("Start")}
         </ConfirmButton>
       )}
       {showStop && (
@@ -314,7 +320,7 @@ export const StartStopStack = ({
           disabled={stopPending}
           loading={stopPending || actionState?.stopping}
         >
-          Stop
+          {t("Stop")}
         </ConfirmModalWithDisable>
       )}
     </>
@@ -328,6 +334,7 @@ export const PauseUnpauseStack = ({
   id: string;
   service?: string;
 }) => {
+  const t = useT();
   const stack = useStack(id);
   const state = stack?.info.state;
   const { mutate: unpause, isPending: unpausePending } = useExecute(
@@ -370,7 +377,7 @@ export const PauseUnpauseStack = ({
         disabled={unpausePending}
         loading={unpausePending || actionState?.unpausing}
       >
-        Unpause
+        {t("Unpause")}
       </ConfirmButton>
     );
   }
@@ -385,7 +392,7 @@ export const PauseUnpauseStack = ({
         disabled={pausePending}
         loading={pausePending || actionState?.pausing}
       >
-        Pause
+        {t("Pause")}
       </ConfirmModalWithDisable>
     );
   }

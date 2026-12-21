@@ -14,12 +14,14 @@ import { useDeployment } from ".";
 import { ICONS } from "@/lib/icons";
 import { ConfirmButton } from "mogh_ui";
 import ConfirmModalWithDisable from "@/components/confirm-modal-with-disable";
+import { useT } from "@/lib/i18n";
 
 interface DeploymentId {
   id: string;
 }
 
 export function DeployDeployment({ id }: DeploymentId) {
+  const t = useT();
   const deployment = useRead("GetDeployment", { deployment: id }).data;
   const [signal, setSignal] = useState<Types.TerminationSignal>();
 
@@ -61,7 +63,7 @@ export function DeployDeployment({ id }: DeploymentId) {
         onClick={() => cancel({ deployment: id })}
         loading={cancelPending || cancelling}
       >
-        Cancel Deploy
+        {t("Cancel Deploy")}
       </ConfirmButton>
     );
   }
@@ -98,7 +100,7 @@ export function DeployDeployment({ id }: DeploymentId) {
           ) : undefined
         }
       >
-        Redeploy
+        {t("Redeploy")}
       </ConfirmModalWithDisable>
     );
   } else {
@@ -109,13 +111,14 @@ export function DeployDeployment({ id }: DeploymentId) {
         disabled={isPending}
         loading={isPending}
       >
-        Deploy
+        {t("Deploy")}
       </ConfirmButton>
     );
   }
 }
 
 export function DestroyDeployment({ id }: DeploymentId) {
+  const t = useT();
   const deployment = useRead("GetDeployment", { deployment: id }).data;
   const [signal, setSignal] = useState<Types.TerminationSignal>();
 
@@ -167,12 +170,13 @@ export function DestroyDeployment({ id }: DeploymentId) {
         ) : undefined
       }
     >
-      Destroy
+      {t("Destroy")}
     </ConfirmModalWithDisable>
   );
 }
 
 export function PullDeployment({ id }: DeploymentId) {
+  const t = useT();
   const deployment = useDeployment(id);
   const { mutate: pull, isPending: pullPending } = useExecute(
     "PullDeployment",
@@ -195,12 +199,13 @@ export function PullDeployment({ id }: DeploymentId) {
       disabled={pullPending}
       loading={pullPending || action_state?.pulling}
     >
-      Pull Image
+      {t("Pull Image")}
     </ConfirmButton>
   );
 }
 
 export function RestartDeployment({ id }: DeploymentId) {
+  const t = useT();
   const deployment = useDeployment(id);
   const state = deployment?.info.state;
   const { mutateAsync: restart, isPending: restartPending } = useExecute(
@@ -229,12 +234,13 @@ export function RestartDeployment({ id }: DeploymentId) {
       disabled={restartPending}
       loading={restartPending || action_state?.restarting}
     >
-      Restart
+      {t("Restart")}
     </ConfirmModalWithDisable>
   );
 }
 
 export function StartStopDeployment({ id }: DeploymentId) {
+  const t = useT();
   const deployment = useDeployment(id);
   const state = deployment?.info.state;
   const { mutate: start, isPending: startPending } = useExecute(
@@ -259,7 +265,7 @@ export function StartStopDeployment({ id }: DeploymentId) {
         disabled={startPending}
         loading={startPending || action_state?.starting}
       >
-        Start
+        {t("Start")}
       </ConfirmButton>
     );
   }
@@ -269,6 +275,7 @@ export function StartStopDeployment({ id }: DeploymentId) {
 }
 
 function StopDeployment({ id }: DeploymentId) {
+  const t = useT();
   const deployment = useRead("GetDeployment", { deployment: id }).data;
   const [signal, setSignal] = useState<Types.TerminationSignal>();
 
@@ -316,7 +323,7 @@ function StopDeployment({ id }: DeploymentId) {
         ) : undefined
       }
     >
-      Stop
+      {t("Stop")}
     </ConfirmModalWithDisable>
   );
 }
@@ -330,11 +337,12 @@ function TermSignalSelector({
   signal: Types.TerminationSignal | undefined;
   setSignal: (signal: Types.TerminationSignal) => void;
 }) {
+  const t = useT();
   const label = signals.find((s) => s.signal === signal)?.label;
   return (
     <Stack>
       <Group justify="flex-end">
-        <Text c="dimmed">Termination</Text>
+        <Text c="dimmed">{t("Termination")}</Text>
       </Group>
       <Group justify="flex-end">
         <Text c="dimmed">{label}</Text>
@@ -351,6 +359,7 @@ function TermSignalSelector({
 }
 
 export function PauseUnpauseDeployment({ id }: DeploymentId) {
+  const t = useT();
   const deployment = useDeployment(id);
   const state = deployment?.info.state;
   const { mutate: unpause, isPending: unpausePending } = useExecute(
@@ -379,7 +388,7 @@ export function PauseUnpauseDeployment({ id }: DeploymentId) {
         disabled={unpausePending}
         loading={unpausePending || action_state?.unpausing}
       >
-        Unpause
+        {t("Unpause")}
       </ConfirmButton>
     );
   }
@@ -392,7 +401,7 @@ export function PauseUnpauseDeployment({ id }: DeploymentId) {
         disabled={pausePending}
         loading={pausePending || action_state?.pausing}
       >
-        Pause
+        {t("Pause")}
       </ConfirmModalWithDisable>
     );
   }

@@ -8,6 +8,7 @@ import { fmtUpperCamelcase } from "mogh_ui";
 import { useSearchCombobox } from "mogh_ui";
 import { useUser } from "@/lib/hooks";
 import { stageExecutionTypes } from "@/lib/procedure";
+import { useT } from "@/lib/i18n";
 
 export interface ProcedureExecutionSelectorProps extends ComboboxProps {
   type: Types.Execution["type"];
@@ -25,6 +26,7 @@ export default function ProcedureExecutionSelector({
   targetProps,
   ...comboboxProps
 }: ProcedureExecutionSelectorProps) {
+  const t = useT();
   // Not the ones Core refuses a non admin's save with (lib/procedure.ts).
   const admin = !!useUser().data?.admin;
   const executionTypes = stageExecutionTypes(
@@ -63,7 +65,9 @@ export default function ProcedureExecutionSelector({
         </Button>
       }
     >
-      {!search && <Combobox.Option value="None">None</Combobox.Option>}
+      {!search && (
+        <Combobox.Option value="None">{t("None")}</Combobox.Option>
+      )}
       {filtered.map((type) => (
         <Combobox.Option key={type} value={type}>
           {fmtUpperCamelcase(type)}

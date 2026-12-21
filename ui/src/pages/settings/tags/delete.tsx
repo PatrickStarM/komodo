@@ -2,6 +2,7 @@ import { useInvalidate, useTags, useWrite } from "@/lib/hooks";
 import { ICONS } from "@/lib/icons";
 import { ConfirmButton } from "mogh_ui";
 import { notifications } from "@mantine/notifications";
+import { useT } from "@/lib/i18n";
 
 export default function DeleteTag({
   tagId,
@@ -10,6 +11,7 @@ export default function DeleteTag({
   tagId: string;
   disabled: boolean;
 }) {
+  const t = useT();
   const invalidate = useInvalidate();
   const { remove_tag } = useTags();
   const { mutate, isPending } = useWrite("DeleteTag", {
@@ -18,7 +20,7 @@ export default function DeleteTag({
       // Out of this browser's tag filter too: Core refuses a list query
       // with an unknown tag.
       remove_tag(tagId);
-      notifications.show({ message: "Tag Deleted" });
+      notifications.show({ message: t("Tag Deleted") });
     },
   });
   return (
@@ -32,7 +34,7 @@ export default function DeleteTag({
       disabled={disabled}
       confirmProps={{ variant: "filled", color: "red" }}
     >
-      Delete
+      {t("Delete")}
     </ConfirmButton>
   );
 }

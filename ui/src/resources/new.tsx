@@ -10,6 +10,7 @@ import { Divider, Stack, Text, TextInput } from "@mantine/core";
 import ResourceSelector from "./selector";
 import { Types } from "komodo_client";
 import { Copy } from "lucide-react";
+import { useT } from "@/lib/i18n";
 
 export interface NewResourceProps<Config> {
   config?: () => Partial<Config>;
@@ -37,6 +38,7 @@ export default function NewResource<Config>({
   extraInputs,
   showTemplateSelector: _showTemplateSelector = true,
 }: NewResourceProps<Config>) {
+  const t = useT();
   const nav = useNavigate();
   const showTemplateSelector =
     (useRead(`List${type}s`, {
@@ -61,7 +63,7 @@ export default function NewResource<Config>({
 
   const onConfirm = async () => {
     if (!name.trim()) {
-      notifications.show({ message: "Name cannot be empty", color: "red" });
+      notifications.show({ message: t("Name cannot be empty"), color: "red" });
       return false;
     }
     let resourceId: string | undefined;
@@ -79,7 +81,7 @@ export default function NewResource<Config>({
         await update({ id: resourceId, config: context }).catch(() => {});
       }
     } catch {
-      notifications.show({ message: "Unexpected error.", color: "red" });
+      notifications.show({ message: t("Unexpected error."), color: "red" });
       return false;
     }
     if (resourceId) {
@@ -90,7 +92,7 @@ export default function NewResource<Config>({
 
   return (
     <CreateModal
-      entityType={readableType ?? type}
+      entityType={t(readableType ?? type)}
       onConfirm={onConfirm}
       disabled={false}
       loading={createPending || copyPending || updatePending}
@@ -111,7 +113,7 @@ export default function NewResource<Config>({
                 onConfirm();
               }
             }}
-            error={!name.trim() && "Enter name"}
+            error={!name.trim() && t("Enter name")}
           />
 
           {!templateId && extraInputs}
@@ -131,13 +133,13 @@ export default function NewResource<Config>({
                     ? {
                         label: (
                           <Text mb="4" size="sm" c="dimmed">
-                            Copy Source
+                            {t("Copy Source")}
                           </Text>
                         ),
                       }
                     : undefined
                 }
-                placeholder="Select Template"
+                placeholder={t("Select Template")}
                 targetProps={{ w: "100%", maw: "100%" }}
                 width="target"
                 position="bottom"
@@ -153,7 +155,7 @@ export default function NewResource<Config>({
         </Stack>
       )}
     >
-      {copyId ? "Copy" : null}
+      {copyId ? t("Copy") : null}
     </CreateModal>
   );
 }

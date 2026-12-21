@@ -4,6 +4,7 @@ import { filterBySplit } from "mogh_ui";
 import { Prune } from "@/resources/server/executions";
 import DockerBatchExecutions from "./batch-executions";
 import { ICONS } from "@/lib/icons";
+import { useT } from "@/lib/i18n";
 import { DataTable } from "mogh_ui";
 import { containerColumns } from "./container-columns";
 import { Section, SectionProps } from "mogh_ui";
@@ -36,6 +37,7 @@ export default function ContainersSection({
   titleOther,
   ...sectionProps
 }: ContainersSectionProps) {
+  const t = useT();
   // The Server's rows only (lib/docker-selection.ts), when selectable.
   const selectionState = useDockerSelectionState(
     "Container",
@@ -55,7 +57,7 @@ export default function ContainersSection({
   return (
     <Section
       titleOther={titleOther}
-      title={!titleOther ? "Containers" : undefined}
+      title={!titleOther ? t("Containers") : undefined}
       icon={!titleOther ? <ICONS.Container size="1.3rem" /> : undefined}
       {...sectionProps}
     >

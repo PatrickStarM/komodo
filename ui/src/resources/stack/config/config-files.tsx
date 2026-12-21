@@ -11,6 +11,7 @@ import {
   TextInput,
 } from "@mantine/core";
 import { Types } from "komodo_client";
+import { useT } from "@/lib/i18n";
 
 export interface StackConfigFilesProps {
   /** The names of the Stack's services, to pick the ones a file is for. */
@@ -26,6 +27,7 @@ export default function StackConfigFiles({
   set,
   disabled,
 }: StackConfigFilesProps) {
+  const t = useT();
   const values = value ?? [];
   return (
     <ConfigItem>
@@ -46,7 +48,7 @@ export default function StackConfigFiles({
           }
           w={{ base: "85%", lg: 400 }}
         >
-          Add File
+          {t("Add File")}
         </Button>
       )}
       {values.length > 0 && (
@@ -69,7 +71,7 @@ export default function StackConfigFiles({
                   disabled={disabled}
                   rightSection={
                     <ActionIcon
-                      aria-label="Remove config file"
+                      aria-label={t("Remove config file")}
                       color="red"
                       onClick={() =>
                         set({
@@ -90,7 +92,7 @@ export default function StackConfigFiles({
                   <MultiSelect
                     leftSection={<ICONS.Service size="1rem" />}
                     placeholder={
-                      services?.length ? "Add services" : "All services"
+                      services?.length ? t("Add services") : t("All services")
                     }
                     value={services}
                     data={allServices}

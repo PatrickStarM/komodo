@@ -9,6 +9,7 @@ import { useNavigate } from "react-router-dom";
 import DeleteUserGroup from "../../../components/user/delete-group";
 import NewUserGroup from "./new-group";
 import { SearchInput } from "mogh_ui";
+import { useT } from "@/lib/i18n";
 
 export default function SettingsUserGroups({
   search,
@@ -17,11 +18,12 @@ export default function SettingsUserGroups({
   search: string;
   setSearch: (search: string) => void;
 }) {
+  const t = useT();
   const nav = useNavigate();
   const groups = useRead("ListUserGroups", {}).data;
   const filtered = filterBySplit(groups, search, (group) => group.name);
   return (
-    <Section title="User Groups" icon={<ICONS.Users size="1.3rem" />}>
+    <Section title={t("User Groups")} icon={<ICONS.Users size="1.3rem" />}>
       <Group>
         <NewUserGroup />
         <SearchInput value={search} onSearch={setSearch} />
@@ -31,14 +33,14 @@ export default function SettingsUserGroups({
         tableKey="user-groups"
         data={filtered}
         columns={[
-          { header: "Name", accessorKey: "name" },
+          { header: t("Name"), accessorKey: "name" },
           {
-            header: "Members",
+            header: t("Members"),
             accessorFn: (group) =>
-              group.everyone ? "Everyone" : (group.users ?? []).length,
+              group.everyone ? t("Everyone") : (group.users ?? []).length,
           },
           {
-            header: "Delete",
+            header: t("Delete"),
             cell: ({ row: { original: group } }) => (
               <DeleteUserGroup group={group} />
             ),

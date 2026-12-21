@@ -3,6 +3,7 @@ import { Types } from "komodo_client";
 import UpdateCard from "./card";
 import { Button, Box, BoxProps, Stack, Center } from "@mantine/core";
 import { ICONS } from "@/lib/icons";
+import { useT } from "@/lib/i18n";
 import { Link } from "react-router-dom";
 
 export interface UpdateListProps extends BoxProps {
@@ -23,6 +24,7 @@ export default function UpdateList({
   style,
   ...boxProps
 }: UpdateListProps) {
+  const t = useT();
   const updates = useRead(
     "ListUpdates",
     {
@@ -33,7 +35,9 @@ export default function UpdateList({
   return (
     <Box style={{ overflow: "auto", ...style }} {...boxProps}>
       <Stack pr="sm" gap="0">
-        {!updates?.updates.length && <Center c="dimmed">No Updates</Center>}
+        {!updates?.updates.length && (
+          <Center c="dimmed">{t("No Updates")}</Center>
+        )}
         {updates?.updates.slice(0, max).map((update, i) => (
           <UpdateCard
             key={update.id}
@@ -50,7 +54,7 @@ export default function UpdateList({
             to={showAllLink}
             fullWidth
           >
-            Show All
+            {t("Show All")}
           </Button>
         )}
       </Stack>

@@ -12,6 +12,7 @@ import ActionTable from "./table";
 import ResourceHeader from "../header";
 import BatchExecutions from "@/resources/batch-executions";
 import { RunAction } from "./executions";
+import { useT } from "@/lib/i18n";
 
 export function useAction(
   id: string | undefined,
@@ -40,7 +41,10 @@ export const ActionComponents: RequiredResourceComponents<
       useRead("GetActionsSummary", {}, { refetchInterval: 10_000 }).data,
     ),
 
-  Description: () => <>Custom scripts using the Komodo client.</>,
+  Description: () => {
+    const t = useT();
+    return <>{t("Custom scripts using the Komodo client.")}</>;
+  },
 
   New: () => <NewResource type="Action" />,
 

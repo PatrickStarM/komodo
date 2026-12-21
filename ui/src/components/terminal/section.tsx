@@ -6,6 +6,7 @@ import { useState } from "react";
 import { ActionIcon, Box, Button, Group, Stack, Text } from "@mantine/core";
 import TargetTerminal from "./target";
 import { ICONS } from "@/lib/icons";
+import { useT } from "@/lib/i18n";
 import NewTerminal from "./new";
 import { notifications } from "@mantine/notifications";
 
@@ -20,6 +21,7 @@ export default function TerminalSection({
   services,
   ...props
 }: TerminalSectionProps) {
+  const t = useT();
   const { data: terminals, refetch: refetchTerminals } = useRead(
     "ListTerminals",
     {
@@ -34,7 +36,7 @@ export default function TerminalSection({
 
   const { mutateAsync: deleteTerminal } = useWrite("DeleteTerminal", {
     onSuccess: () =>
-      notifications.show({ message: "Terminal deleted.", color: "green" }),
+      notifications.show({ message: t("Terminal deleted."), color: "green" }),
   });
 
   // Per browser tab session, under the target: a localStorage key per
@@ -117,7 +119,7 @@ export default function TerminalSection({
             leftSection={<ICONS.Refresh size="1rem" />}
             onClick={() => triggerReconnect()}
           >
-            Reconnect
+            {t("Reconnect")}
           </Button>
         ) : null}
       </Group>
@@ -149,10 +151,11 @@ export default function TerminalSection({
           >
             <Group>
               <ICONS.Terminal size="2rem" />
-              <Text fz="h2">No Terminals</Text>
+              <Text fz="h2">{t("No Terminals")}</Text>
             </Group>
             <Text c="dimmed">
-              Create a terminal using the <b>New</b> button.
+              {t("Create a terminal using the")} <b>{t("New")}</b>{" "}
+              {t("button.")}
             </Text>
           </Stack>
         </Stack>

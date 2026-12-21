@@ -12,8 +12,10 @@ import { Section } from "mogh_ui";
 import { Center, Group, Loader, Text } from "@mantine/core";
 import { Waypoints } from "lucide-react";
 import { useNavigate, useParams } from "react-router-dom";
+import { useT } from "@/lib/i18n";
 
 export default function Network() {
+  const t = useT();
   const { type, id, network } = useParams() as {
     type: string;
     id: string;
@@ -22,7 +24,7 @@ export default function Network() {
   if (type !== "servers") {
     return (
       <Center h="50vh">
-        <Text>This resource type does not have any networks.</Text>
+        <Text>{t("This resource type does not have any networks.")}</Text>
       </Center>
     );
   }
@@ -36,8 +38,9 @@ function NetworkInner({
   serverId: string;
   networkName: string;
 }) {
+  const t = useT();
   const server = useServer(serverId);
-  useSetTitle(`${server?.name} | Network | ${networkName}`);
+  useSetTitle(`${server?.name} | ${t("Network")} | ${networkName}`);
   const nav = useNavigate();
 
   // Network inspect needs the Inspect permission on the Server.
@@ -82,7 +85,7 @@ function NetworkInner({
   if (isError) {
     return (
       <Center h="30vh">
-        <Text>Failed to inspect network.</Text>
+        <Text>{t("Failed to inspect network.")}</Text>
       </Center>
     );
   }
@@ -90,7 +93,11 @@ function NetworkInner({
   if (!network && !listItem) {
     return (
       <Center h="30vh">
-        <Text>No network found with given name: {networkName}</Text>
+        <Text>
+          {t("No network found with given name: {name}", {
+            name: networkName,
+          })}
+        </Text>
       </Center>
     );
   }
@@ -133,22 +140,22 @@ function NetworkInner({
 
   return (
     <ResourceSubPage
-      entityTypeName="Network"
+      entityTypeName={t("Network")}
       parentType="Server"
       parentId={serverId}
       name={networkName}
       icon={ICONS.Network}
       intent={intention}
-      state={unused ? "Unused" : "In Use"}
+      state={unused ? t("Unused") : t("In Use")}
       info={
         <>
           <Group gap="xs">
-            <Text c="dimmed">IPV6:</Text>
-            <Text>{enableIPv6 ? "Enabled" : "Disabled"}</Text>
+            <Text c="dimmed">{t("IPV6:")}</Text>
+            <Text>{enableIPv6 ? t("Enabled") : t("Disabled")}</Text>
           </Group>
           {id && (
             <Group gap="xs">
-              <Text c="dimmed">Id:</Text>
+              <Text c="dimmed">{t("Id:")}</Text>
               <Text title={id} maw={150} className="text-ellipsis">
                 {id}
               </Text>
@@ -167,13 +174,13 @@ function NetworkInner({
               deleteNetwork({ server: serverId, name: networkName })
             }
           >
-            Delete Network
+            {t("Delete Network")}
           </ConfirmButton>
         ) : undefined
       }
     >
       {containers && containers.length > 0 && (
-        <Section title="Containers" icon={<ICONS.Container size="1.3rem" />}>
+        <Section title={t("Containers")} icon={<ICONS.Container size="1.3rem" />}>
           <DataTable
             tableKey="network-containers"
             data={containers}
@@ -181,7 +188,7 @@ function NetworkInner({
               {
                 accessorKey: "Name",
                 header: ({ column }) => (
-                  <SortableHeader column={column} title="Name" />
+                  <SortableHeader column={column} title={t("Name")} />
                 ),
                 cell: ({ row }) =>
                   row.original.Name ? (
@@ -191,29 +198,29 @@ function NetworkInner({
                       name={row.original.Name}
                     />
                   ) : (
-                    "Unknown"
+                    t("Unknown")
                   ),
               },
               {
                 accessorKey: "IPv4Address",
                 header: ({ column }) => (
-                  <SortableHeader column={column} title="IPv4" />
+                  <SortableHeader column={column} title={t("IPv4")} />
                 ),
-                cell: ({ row }) => row.original.IPv4Address || "None",
+                cell: ({ row }) => row.original.IPv4Address || t("None"),
               },
               {
                 accessorKey: "IPv6Address",
                 header: ({ column }) => (
-                  <SortableHeader column={column} title="IPv6" />
+                  <SortableHeader column={column} title={t("IPv6")} />
                 ),
-                cell: ({ row }) => row.original.IPv6Address || "None",
+                cell: ({ row }) => row.original.IPv6Address || t("None"),
               },
               {
                 accessorKey: "MacAddress",
                 header: ({ column }) => (
-                  <SortableHeader column={column} title="Mac" />
+                  <SortableHeader column={column} title={t("Mac")} />
                 ),
-                cell: ({ row }) => row.original.MacAddress || "None",
+                cell: ({ row }) => row.original.MacAddress || t("None"),
               },
             ]}
           />
@@ -221,26 +228,26 @@ function NetworkInner({
       )}
 
       {/* TOP LEVEL NETWORK INFO */}
-      <Section title="Details" icon={<ICONS.Info size="1.3rem" />}>
+      <Section title={t("Details")} icon={<ICONS.Info size="1.3rem" />}>
         <DataTable
           tableKey="network-info"
           data={[details]}
           columns={[
             {
               accessorKey: "Driver",
-              header: "Driver",
+              header: t("Driver"),
             },
             {
               accessorKey: "Scope",
-              header: "Scope",
+              header: t("Scope"),
             },
             {
               accessorKey: "Attachable",
-              header: "Attachable",
+              header: t("Attachable"),
             },
             {
               accessorKey: "Internal",
-              header: "Internal",
+              header: t("Internal"),
             },
           ]}
         />
@@ -250,26 +257,26 @@ function NetworkInner({
       </Section>
 
       {ipamConfig.length > 0 && (
-        <Section title="IPAM" icon={<Waypoints size="1.3rem" />}>
+        <Section title={t("IPAM")} icon={<Waypoints size="1.3rem" />}>
           <DataTable
             tableKey="network-ipam"
             data={ipamConfig}
             columns={[
               {
                 accessorKey: "Driver",
-                header: "Driver",
+                header: t("Driver"),
               },
               {
                 accessorKey: "Subnet",
-                header: "Subnet",
+                header: t("Subnet"),
               },
               {
                 accessorKey: "Gateway",
-                header: "Gateway",
+                header: t("Gateway"),
               },
               {
                 accessorKey: "IPRange",
-                header: "IPRange",
+                header: t("IPRange"),
               },
             ]}
           />

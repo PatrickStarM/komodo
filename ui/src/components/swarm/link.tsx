@@ -5,6 +5,7 @@ import {
 } from "@/lib/color";
 import { useRead } from "@/lib/hooks";
 import { ICONS } from "@/lib/icons";
+import { translate } from "@/lib/i18n";
 import { Box, Group, Text } from "@mantine/core";
 import { hexColorByIntention } from "mogh_ui";
 import { ReactNode } from "react";
@@ -35,13 +36,16 @@ export default function SwarmResourceLink({
   extra,
   dimmed,
 }: SwarmResourceLinkProps) {
-  if (!resourceId) return "Unknown";
+  if (!resourceId) return translate("Unknown");
 
   const Icon = SWARM_LINK_ICONS[type];
 
   return (
     <Group
-      title={`Swarm ${type} - ${name}`}
+      title={translate("Swarm {type} - {name}", {
+        type: translate(type),
+        name: name ?? "",
+      })}
       renderRoot={(props) => (
         <Link
           to={`/swarms/${swarmId}/swarm-${type.toLowerCase()}/${encodeURIComponent(resourceId)}`}

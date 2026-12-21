@@ -7,8 +7,10 @@ import {
 import { useAction } from ".";
 import { RunWithCancel } from "@/components/runnable";
 import { Types } from "komodo_client";
+import { useT } from "@/lib/i18n";
 
 export function RunAction({ id }: { id: string }) {
+  const t = useT();
   const running =
     (useRead("GetActionActionState", { action: id }, { refetchInterval: 5_000 })
       .data?.running ?? 0) > 0;
@@ -34,7 +36,7 @@ export function RunAction({ id }: { id: string }) {
   return (
     <RunWithCancel
       name={action.name}
-      label="Run Action"
+      label={t("Run Action")}
       running={running}
       onRun={() => run({ action: id, args: {} })}
       onCancel={() => cancel({ action: id })}

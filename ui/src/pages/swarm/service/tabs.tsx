@@ -7,6 +7,7 @@ import { useState } from "react";
 import SwarmServiceTasksSection from "@/components/swarm/service-tasks-section";
 import LogSection from "@/components/log-section";
 import InspectSection from "@/components/inspect-section";
+import { useT } from "@/lib/i18n";
 
 type SwarmServiceTabsView = "Tasks" | "Log" | "Inspect";
 
@@ -23,6 +24,7 @@ export default function SwarmServiceTabs({
   serviceId,
   intent,
 }: SwarmServiceTabsProps) {
+  const t = useT();
   const { specificLogs, specificInspect } = usePermissions({
     type: "Swarm",
     id: swarm.id,
@@ -32,6 +34,7 @@ export default function SwarmServiceTabs({
   const tabs: ViewTab<SwarmServiceTabsView>[] = [
     {
       value: "Tasks",
+      label: t("Tasks"),
       icon: ICONS.SwarmTask,
       render: (selector) => (
         <SwarmServiceTasksSection
@@ -44,6 +47,7 @@ export default function SwarmServiceTabs({
     },
     {
       value: "Log",
+      label: t("Log"),
       icon: ICONS.Log,
       disabled: !specificLogs,
       render: (selector) => (
@@ -56,6 +60,7 @@ export default function SwarmServiceTabs({
     },
     {
       value: "Inspect",
+      label: t("Inspect"),
       icon: ICONS.Inspect,
       disabled: !specificInspect,
       render: (selector) => (

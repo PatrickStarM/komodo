@@ -1,6 +1,7 @@
 import { Section } from "mogh_ui";
 import UpdateList, { UpdateListProps } from "./list";
 import { ICONS } from "@/lib/icons";
+import { useT } from "@/lib/i18n";
 import { ActionIcon, Stack } from "@mantine/core";
 import { Link } from "react-router-dom";
 
@@ -12,9 +13,10 @@ export default function UpdatesSection({
   link,
   ...listProps
 }: UpdatesSectionProps) {
+  const t = useT();
   return (
     <Section
-      title="Updates"
+      title={t("Updates")}
      
       icon={<ICONS.Update size="1.3rem" />}
       actions={

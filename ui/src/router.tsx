@@ -11,6 +11,7 @@ import { Center, Loader, Stack, Text } from "@mantine/core";
 import { LoadingScreen, useAuthState, useResetOnUserChange } from "mogh_ui";
 import { type RequestError } from "komodo_client";
 import { isRefusedToken, sendableJwt, useJwt, useUser } from "@/lib/hooks";
+import { useT } from "@/lib/i18n";
 import App from "@/app";
 
 const Login = lazy(() => import("@/pages/login"));
@@ -181,18 +182,19 @@ const MAX_FAILURE_LENGTH = 200;
 
 /** The spinner shown until Core answers, with why it hasn't yet. */
 const WaitingForCore = ({ failure }: { failure: unknown }) => {
+  const t = useT();
   if (!failure) return <LoadingScreen />;
   const { status, result } = failure as Partial<RequestError>;
   let detail: string;
   if (status === 1) {
-    detail = "Core can't be reached.";
+    detail = t("Core can't be reached.");
   } else if (typeof result?.error === "string" && result.error) {
     detail =
       result.error.length > MAX_FAILURE_LENGTH
         ? result.error.slice(0, MAX_FAILURE_LENGTH) + "..."
         : result.error;
   } else {
-    detail = "Core didn't answer.";
+    detail = t("Core didn't answer.");
   }
   return (
     <Center mt="30vh" px="md">
@@ -200,7 +202,7 @@ const WaitingForCore = ({ failure }: { failure: unknown }) => {
         <Loader size="xl" />
         <Stack align="center" gap="0">
           <Text fw={500} mt="sm">
-            Waiting for Komodo Core
+            {t("Waiting for Komodo Core")}
           </Text>
           <Text
             c="dimmed"

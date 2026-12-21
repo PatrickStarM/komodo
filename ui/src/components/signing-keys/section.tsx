@@ -11,6 +11,7 @@ import {
 } from "mogh_ui";
 import NewSigningKey from "./new";
 import { useInvalidate, useRead, useWrite } from "@/lib/hooks";
+import { useT } from "@/lib/i18n";
 import { keyNameError } from "@/lib/key-name";
 import { notifications } from "@mantine/notifications";
 import { Group, Text, Tooltip } from "@mantine/core";
@@ -43,26 +44,30 @@ function signingKeyRow(key: Types.SigningKey): SigningKeyRow {
 
 /** The public key: an excerpt telling the keys apart, the whole key
  * on hover and to copy. */
-const PUBLIC_KEY_COLUMN: CredentialKeyColumn<SigningKeyRow> = {
-  header: "Public Key",
-  id: "public_key",
-  accessorKey: "public_key",
-  cell: ({ row }) => (
-    <Group gap="xs" wrap="nowrap">
-      <Tooltip label={row.original.public_key} openDelay={500} ff="monospace">
-        <Text ff="monospace" fz="sm">
-          {publicKeyExcerpt(row.original.public_key)}
-        </Text>
-      </Tooltip>
-      <CopyButton
-        content={row.original.public_key}
-        label="public key"
-        buttonSize="sm"
-        size="0.9rem"
-      />
-    </Group>
-  ),
-};
+function publicKeyColumn(
+  t: (key: string) => string,
+): CredentialKeyColumn<SigningKeyRow> {
+  return {
+    header: t("Public Key"),
+    id: "public_key",
+    accessorKey: "public_key",
+    cell: ({ row }) => (
+      <Group gap="xs" wrap="nowrap">
+        <Tooltip label={row.original.public_key} openDelay={500} ff="monospace">
+          <Text ff="monospace" fz="sm">
+            {publicKeyExcerpt(row.original.public_key)}
+          </Text>
+        </Tooltip>
+        <CopyButton
+          content={row.original.public_key}
+          label={t("public key")}
+          buttonSize="sm"
+          size="0.9rem"
+        />
+      </Group>
+    ),
+  };
+}
 
 /** The user's signing keys: Ed25519 key pairs whose private key
  * signs each request (`km`, the Rust and TypeScript clients), with the
@@ -73,6 +78,7 @@ export default function SigningKeysSection({
   userId,
   ...sectionProps
 }: SigningKeysSectionProps) {
+  const t = useT();
   const { data: keys, isPending } = useRead(
     userId ? "ListSigningKeysForServiceUser" : "ListSigningKeys",
     userId
@@ -97,15 +103,16 @@ export default function SigningKeysSection({
   return (
     <Section
       isPending={isPending}
-      title="Signing Keys"
+      title={t("Signing Keys")}
       titleFz="h3"
       icon={<ICONS.SigningKey size="1.2rem" />}
       description={
         <Text c="dimmed" size="sm">
-          A signing key is an Ed25519 key pair. Clients (<code>km</code>, the
-          Rust and TypeScript clients) sign each request with the private key
-          and the post-quantum key derived from it, which are never sent; Komodo
-          keeps only the public key.
+          {t("A signing key is an Ed25519 key pair. Clients (")}
+          <code>km</code>
+          {t(
+            ", the Rust and TypeScript clients) sign each request with the private key and the post-quantum key derived from it, which are never sent; Komodo keeps only the public key.",
+          )}
         </Text>
       }
       withBorder
@@ -113,11 +120,11 @@ export default function SigningKeysSection({
     >
       {rows && (
         <CredentialKeysTable
-          entity="Signing Key"
+          entity={t("Signing Key")}
           tableKey={userId ? "service-user-signing-keys" : "signing-keys"}
           noBorder
           data={rows}
-          keyColumn={PUBLIC_KEY_COLUMN}
+          keyColumn={publicKeyColumn(t)}
           postQuantumColumn
           nameError={keyNameError}
           label={(key) => key.name || publicKeyExcerpt(key.public_key)}
@@ -131,7 +138,12 @@ export default function SigningKeysSection({
                 : regularDelete({ public_key }));
             }
             notifications.show({
-              message: `Deleted ${publicKeys.length} signing key${publicKeys.length === 1 ? "" : "s"}.`,
+              message:
+                publicKeys.length === 1
+                  ? t("Deleted 1 signing key.")
+                  : t("Deleted {count} signing keys.", {
+                      count: publicKeys.length,
+                    }),
               color: "green",
             });
             refresh();

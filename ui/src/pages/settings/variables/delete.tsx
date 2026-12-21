@@ -2,6 +2,7 @@ import { useInvalidate, useWrite } from "@/lib/hooks";
 import { ICONS } from "@/lib/icons";
 import { ConfirmButton } from "mogh_ui";
 import { notifications } from "@mantine/notifications";
+import { useT } from "@/lib/i18n";
 
 export default function DeleteVariable({
   name,
@@ -10,11 +11,12 @@ export default function DeleteVariable({
   name: string;
   disabled: boolean;
 }) {
+  const t = useT();
   const invalidate = useInvalidate();
   const { mutate, isPending } = useWrite("DeleteVariable", {
     onSuccess: () => {
       invalidate(["ListVariables"]);
-      notifications.show({ message: "Variable Deleted" });
+      notifications.show({ message: t("Variable Deleted") });
     },
   });
   return (
@@ -28,7 +30,7 @@ export default function DeleteVariable({
       disabled={disabled}
       confirmProps={{ variant: "filled", color: "red" }}
     >
-      Delete
+      {t("Delete")}
     </ConfirmButton>
   );
 }

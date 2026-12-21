@@ -18,10 +18,12 @@ import ListPagination from "@/components/list-pagination";
 import DockerBatchExecutions from "@/components/docker/batch-executions";
 import { containerColumns } from "@/components/docker/container-columns";
 import { dockerSelectKey } from "@/lib/docker-selection";
+import { useT } from "@/lib/i18n";
 
 const CONTAINER_SORT_KEYS = Object.values(Types.ContainerSortBy);
 
 export default function Containers() {
+  const t = useT();
   const [selectedServers, setSelectedServers] = useState<string[]>([]);
 
   const [page, setPage] = useState(0);
@@ -106,9 +108,9 @@ export default function Containers() {
 
   return (
     <Page
-      title="Containers"
+      title={t("Containers")}
       icon={ICONS.Container}
-      description="See containers across all servers."
+      description={t("See containers across all servers.")}
     >
       <Stack>
         <Group w={{ base: "100%", xs: "fit-content" }}>

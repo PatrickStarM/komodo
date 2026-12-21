@@ -1,3 +1,4 @@
+import { translate } from "@/lib/i18n";
 import { ConfigGroupArgs, ConfigList } from "mogh_ui";
 
 /**
@@ -8,14 +9,14 @@ import { ConfigGroupArgs, ConfigList } from "mogh_ui";
 export function linksField<T extends { links?: string[] }>(disabled: boolean) {
   return (values: string[] | undefined, set: (value: Partial<T>) => void) => (
     <ConfigList<T>
-      label="Links"
-      addLabel="Add Link"
-      description="Add quick links in the resource header"
+      label={translate("Links")}
+      addLabel={translate("Add Link")}
+      description={translate("Add quick links in the resource header")}
       field="links"
       values={values ?? []}
       set={set}
       disabled={disabled}
-      placeholder="Input link"
+      placeholder={translate("Input link")}
     />
   );
 }
@@ -25,7 +26,7 @@ export function linksGroup<T extends { links?: string[] }>(
   disabled: boolean,
 ): ConfigGroupArgs<T> {
   return {
-    label: "Links",
+    label: translate("Links"),
     labelHidden: true,
     fields: { links: linksField<T>(disabled) } as ConfigGroupArgs<T>["fields"],
   };

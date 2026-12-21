@@ -10,6 +10,7 @@ import ContainerSelector from "@/components/docker/container-selector";
 import StackServiceSelector from "@/components/stack-service-selector";
 import { useShiftKeyListener } from "mogh_ui";
 import { terminalLink } from "@/lib/links";
+import { useT } from "@/lib/i18n";
 
 const TERMINAL_TYPES: Types.TerminalTarget["type"][] = [
   "Server",
@@ -19,6 +20,7 @@ const TERMINAL_TYPES: Types.TerminalTarget["type"][] = [
 ] as const;
 
 export default function NewTerminal() {
+  const t = useT();
   const [opened, { open, close, toggle }] = useDisclosure();
   const [type, setType] = useState<Types.TerminalTarget["type"]>("Server");
   useShiftKeyListener("N", () => open());
@@ -33,7 +35,7 @@ export default function NewTerminal() {
     >
       <Popover.Target>
         <Button leftSection={<ICONS.Create size="1rem" />} onClick={toggle}>
-          New Terminal
+          {t("New Terminal")}
         </Button>
       </Popover.Target>
       <Popover.Dropdown p="lg">
@@ -92,7 +94,7 @@ function CreateTerminalLayout({
   finalize,
   onSuccess,
   showMode,
-  commandPlaceholder = "sh (Optional)",
+  commandPlaceholder,
 }: {
   type: Types.TerminalTarget["type"];
   setType: (type: Types.TerminalTarget["type"]) => void;
@@ -102,6 +104,9 @@ function CreateTerminalLayout({
   showMode?: boolean;
   commandPlaceholder?: string;
 }) {
+  const t = useT();
+  const resolvedCommandPlaceholder =
+    commandPlaceholder ?? t("sh (Optional)");
   const [baseRequest, setBaseRequest] = useState<BaseRequest>({
     name: "",
     mode: Types.ContainerTerminalMode.Exec,
@@ -122,7 +127,7 @@ function CreateTerminalLayout({
   };
   const nodes: Node[] = [
     {
-      label: "Type",
+      label: t("Type"),
       node: (
         <Select
           value={type}
@@ -136,11 +141,11 @@ function CreateTerminalLayout({
     },
     ..._nodes,
     {
-      label: "Terminal Name",
+      label: t("Terminal Name"),
       node: (
         <TextInput
           autoFocus
-          placeholder="terminal-name (Optional)"
+          placeholder={t("terminal-name (Optional)")}
           value={baseRequest.name}
           onChange={(e) =>
             setBaseRequest({ ...baseRequest, name: e.target.value })
@@ -154,7 +159,7 @@ function CreateTerminalLayout({
       ),
     },
     {
-      label: "Mode",
+      label: t("Mode"),
       hidden: !showMode,
       node: (
         <Select
@@ -176,11 +181,11 @@ function CreateTerminalLayout({
       ),
     },
     {
-      label: "Command",
+      label: t("Command"),
       hidden: showMode && baseRequest.mode === "attach",
       node: (
         <TextInput
-          placeholder={commandPlaceholder}
+          placeholder={resolvedCommandPlaceholder}
           value={baseRequest.command}
           onChange={(e) =>
             setBaseRequest({ ...baseRequest, command: e.target.value })
@@ -219,7 +224,7 @@ function CreateTerminalLayout({
         onClick={() => mutate(finalize(baseRequest))}
         leftSection={<ICONS.Create size="1rem" />}
       >
-        Create
+        {t("Create")}
       </Button>
     </Stack>
   );
@@ -236,6 +241,7 @@ function CreateServerTerminal({
   opened: boolean;
   close: () => void;
 }) {
+  const t = useT();
   const nav = useNavigate();
   const firstServer =
     (useRead("ListServers", {
@@ -270,7 +276,7 @@ function CreateServerTerminal({
       }}
       nodes={[
         {
-          label: "Server",
+          label: t("Server"),
           node: (
             <ResourceSelector
               type="Server"
@@ -283,7 +289,7 @@ function CreateServerTerminal({
           ),
         },
       ]}
-      commandPlaceholder="bash (Optional)"
+      commandPlaceholder={t("bash (Optional)")}
     />
   );
 }
@@ -299,6 +305,7 @@ function CreateContainerTerminal({
   opened: boolean;
   close: () => void;
 }) {
+  const t = useT();
   const nav = useNavigate();
   const firstServer =
     (useRead("ListServers", {
@@ -338,7 +345,7 @@ function CreateContainerTerminal({
       }}
       nodes={[
         {
-          label: "Server",
+          label: t("Server"),
           node: (
             <ResourceSelector
               type="Server"
@@ -351,7 +358,7 @@ function CreateContainerTerminal({
           ),
         },
         {
-          label: "Container",
+          label: t("Container"),
           node: (
             <ContainerSelector
               serverId={params.server}
@@ -380,6 +387,7 @@ function CreateStackServiceTerminal({
   opened: boolean;
   close: () => void;
 }) {
+  const t = useT();
   const nav = useNavigate();
   const firstStack =
     (useRead("ListStacks", {
@@ -423,7 +431,7 @@ function CreateStackServiceTerminal({
       }}
       nodes={[
         {
-          label: "Stack",
+          label: t("Stack"),
           node: (
             <ResourceSelector
               type="Stack"
@@ -436,7 +444,7 @@ function CreateStackServiceTerminal({
           ),
         },
         {
-          label: "Service",
+          label: t("Service"),
           node: (
             <StackServiceSelector
               stackId={params.stack}
@@ -465,6 +473,7 @@ function CreateDeploymentTerminal({
   opened: boolean;
   close: () => void;
 }) {
+  const t = useT();
   const nav = useNavigate();
   const firstDeployment =
     (useRead("ListDeployments", {
@@ -507,7 +516,7 @@ function CreateDeploymentTerminal({
       }}
       nodes={[
         {
-          label: "Deployment",
+          label: t("Deployment"),
           node: (
             <ResourceSelector
               type="Deployment"

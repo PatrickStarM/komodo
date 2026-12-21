@@ -8,6 +8,7 @@ import { ICONS } from "@/lib/icons";
 import TerminalSection from "@/components/terminal/section";
 import LogSection from "@/components/log-section";
 import InspectSection from "@/components/inspect-section";
+import { useT } from "@/lib/i18n";
 
 export type ContainerTabsView = "Log" | "Inspect" | "Terminals";
 
@@ -26,6 +27,7 @@ export default function ContainerTabs({
   intent,
   inspect,
 }: ContainerTabsProps) {
+  const t = useT();
   const { specificLogs, specificInspect, specificTerminal } = usePermissions({
     type: "Server",
     id: server,
@@ -54,6 +56,7 @@ export default function ContainerTabs({
   const tabs: ViewTab<ContainerTabsView>[] = [
     {
       value: "Log",
+      label: t("Log"),
       hidden: !specificLogs,
       disabled: logDisabled,
       icon: ICONS.Log,
@@ -67,6 +70,7 @@ export default function ContainerTabs({
     },
     {
       value: "Inspect",
+      label: t("Inspect"),
       hidden: !specificInspect,
       disabled: inspectDisabled,
       icon: ICONS.Inspect,
@@ -76,6 +80,7 @@ export default function ContainerTabs({
     },
     {
       value: "Terminals",
+      label: t("Terminals"),
       hidden: !specificTerminal,
       disabled: terminalDisabled,
       icon: ICONS.Terminal,

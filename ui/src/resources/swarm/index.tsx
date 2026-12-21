@@ -19,6 +19,7 @@ import BatchExecutions from "@/resources/batch-executions";
 import SwarmHeaderInfo from "./header-info";
 import { HoverError } from "mogh_ui";
 import { hexColorByIntention } from "mogh_ui";
+import { useT } from "@/lib/i18n";
 
 export function useSwarm(
   id: string | undefined,
@@ -43,27 +44,31 @@ export const SwarmComponents: RequiredResourceComponents<
   useResourceLinks: (swarm) => swarm?.config?.links,
 
   useDashboardSummaryData: () => {
+    const t = useT();
     const summary = useRead(
       "GetSwarmsSummary",
       {},
       { refetchInterval: 10_000 },
     ).data;
     return [
-      { intention: "Good", value: summary?.healthy ?? 0, title: "Healthy" },
+      { intention: "Good", value: summary?.healthy ?? 0, title: t("Healthy") },
       {
         intention: "Critical",
         value: (summary?.unhealthy ?? 0) + (summary?.down ?? 0),
-        title: "Unhealthy",
+        title: t("Unhealthy"),
       },
       {
         intention: "Unknown",
         value: summary?.unknown ?? 0,
-        title: "Unknown",
+        title: t("Unknown"),
       },
     ];
   },
 
-  Description: () => <>Control and monitor docker swarms.</>,
+  Description: () => {
+    const t = useT();
+    return <>{t("Control and monitor docker swarms.")}</>;
+  },
 
   New: () => <NewResource type="Swarm" />,
 
@@ -100,6 +105,7 @@ export const SwarmComponents: RequiredResourceComponents<
   },
   Info: {
     Join: ({ id }) => {
+      const t = useT();
       const [opened, { open, close }] = useDisclosure();
       const { level, specificInspect } = usePermissions({ type: "Swarm", id });
       // The join tokens let any machine which reaches a manager join the
@@ -110,7 +116,7 @@ export const SwarmComponents: RequiredResourceComponents<
       return (
         <Box>
           <Modal
-            title={<Text fz="h3">Join Commands</Text>}
+            title={<Text fz="h3">{t("Join Commands")}</Text>}
             opened={opened}
             onClose={close}
             size="auto"
@@ -125,10 +131,10 @@ export const SwarmComponents: RequiredResourceComponents<
             title={
               specificInspect
                 ? undefined
-                : "Needs the Inspect permission on the Swarm"
+                : t("Needs the Inspect permission on the Swarm")
             }
           >
-            Join
+            {t("Join")}
           </Button>
         </Box>
       );
@@ -184,25 +190,31 @@ export const SwarmComponents: RequiredResourceComponents<
       );
     },
     Configs: ({ id }) => {
+      const t = useT();
       return (
         <SwarmHeaderInfo<Types.SwarmConfigListItem>
           swarmId={id}
           type="Config"
           resourceId={(config) => config.Name}
           resourceName={(config) => config.Name}
-          resourceState={(config) => (config.InUse ? "In Use" : "Unused")}
+          resourceState={(config) =>
+            config.InUse ? t("In Use") : t("Unused")
+          }
           resourceStateIntent={(config) => (config.InUse ? "Good" : "Critical")}
         />
       );
     },
     Secrets: ({ id }) => {
+      const t = useT();
       return (
         <SwarmHeaderInfo<Types.SwarmSecretListItem>
           swarmId={id}
           type="Secret"
           resourceId={(secret) => secret.Name}
           resourceName={(secret) => secret.Name}
-          resourceState={(secret) => (secret.InUse ? "In Use" : "Unused")}
+          resourceState={(secret) =>
+            secret.InUse ? t("In Use") : t("Unused")
+          }
           resourceStateIntent={(secret) => (secret.InUse ? "Good" : "Critical")}
         />
       );

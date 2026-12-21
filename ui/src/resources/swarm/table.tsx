@@ -5,6 +5,7 @@ import { Types } from "komodo_client";
 import { SwarmComponents } from ".";
 import TableTags from "@/components/tags/table";
 import { BoxProps } from "@mantine/core";
+import { useT } from "@/lib/i18n";
 
 const SORT_KEYS = ["Name", "State"];
 
@@ -18,6 +19,7 @@ export default function SwarmTable({
    * and sort updates are passed to this callback. */
   onServerSort?: (sort: { sort_by?: string; sort_desc?: boolean }) => void;
 } & BoxProps) {
+  const t = useT();
   return (
     <ResourceDataTable
       {...boxProps}
@@ -29,7 +31,7 @@ export default function SwarmTable({
       columns={[
         {
           header: ({ column }) => (
-            <SortableHeader column={column} title="Name" />
+            <SortableHeader column={column} title={t("Name")} />
           ),
           id: "Name",
           accessorKey: "name",
@@ -37,14 +39,14 @@ export default function SwarmTable({
         },
         {
           header: ({ column }) => (
-            <SortableHeader column={column} title="State" />
+            <SortableHeader column={column} title={t("State")} />
           ),
           id: "State",
           accessorKey: "info.state",
           cell: ({ row }) => <SwarmComponents.State id={row.original.id} />,
         },
         {
-          header: "Tags",
+          header: t("Tags"),
           cell: ({ row }) => <TableTags tagIds={row.original.tags} />,
         },
       ]}

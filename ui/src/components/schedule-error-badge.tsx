@@ -1,4 +1,5 @@
 import { updateLogToHtml } from "@/lib/log-html";
+import { useT } from "@/lib/i18n";
 import { Badge, HoverCard, Text } from "@mantine/core";
 
 /**
@@ -13,12 +14,13 @@ export default function ScheduleErrorBadge({
 }: {
   error: string | undefined;
 }) {
+  const t = useT();
   if (!error) return null;
   return (
     <HoverCard position="bottom-start">
       <HoverCard.Target>
         <Badge color="red" component="button" type="button">
-          Schedule Error
+          {t("Schedule Error")}
         </Badge>
       </HoverCard.Target>
       <HoverCard.Dropdown maw="min(600px, 90vw)">

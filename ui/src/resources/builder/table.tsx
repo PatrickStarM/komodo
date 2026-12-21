@@ -5,6 +5,7 @@ import { Types } from "komodo_client";
 import ResourceLink from "@/resources/link";
 import TableTags from "@/components/tags/table";
 import BuilderInstanceType from "./instance-type";
+import { useT } from "@/lib/i18n";
 
 const SORT_KEYS = ["Name", "Provider", "InstanceType"];
 
@@ -18,6 +19,7 @@ export default function BuilderTable({
    * and sort updates are passed to this callback. */
   onServerSort?: (sort: { sort_by?: string; sort_desc?: boolean }) => void;
 } & BoxProps) {
+  const t = useT();
   return (
     <ResourceDataTable
       {...boxProps}
@@ -31,7 +33,7 @@ export default function BuilderTable({
           id: "Name",
           accessorKey: "name",
           header: ({ column }) => (
-            <SortableHeader column={column} title="Name" />
+            <SortableHeader column={column} title={t("Name")} />
           ),
           cell: ({ row }) => (
             <ResourceLink type="Builder" id={row.original.id} />
@@ -41,19 +43,19 @@ export default function BuilderTable({
           id: "Provider",
           accessorKey: "info.builder_type",
           header: ({ column }) => (
-            <SortableHeader column={column} title="Provider" />
+            <SortableHeader column={column} title={t("Provider")} />
           ),
         },
         {
           id: "InstanceType",
           accessorKey: "info.instance_type",
           header: ({ column }) => (
-            <SortableHeader column={column} title="Instance Type" />
+            <SortableHeader column={column} title={t("Instance Type")} />
           ),
           cell: ({ row }) => <BuilderInstanceType id={row.original.id} />,
         },
         {
-          header: "Tags",
+          header: t("Tags"),
           cell: ({ row }) => <TableTags tagIds={row.original.tags} />,
         },
       ]}

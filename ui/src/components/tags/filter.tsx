@@ -3,9 +3,11 @@ import { ActionIcon, Group, Stack } from "@mantine/core";
 import Tags from ".";
 import TagSelector from "./selector";
 import { ICONS } from "@/lib/icons";
+import { useT } from "@/lib/i18n";
 import { useShiftKeyListener } from "mogh_ui";
 
 export default function TagsFilter() {
+  const t = useT();
   const { tags, add_tag, remove_tag, clear_tags } = useTags();
   const otherTags = useRead("ListTags", {}).data?.filter(
     (tag) => !tags.includes(tag._id!.$oid),
@@ -15,7 +17,7 @@ export default function TagsFilter() {
     <>
       <Group gap="xs" visibleFrom="xs">
         <TagSelector
-          title="Tag Filter"
+          title={t("Tag Filter")}
           tags={otherTags}
           onSelect={(tagId) => add_tag(tagId)}
           shiftKey="T"
@@ -36,7 +38,7 @@ export default function TagsFilter() {
       </Group>
       <Stack hiddenFrom="xs" w="100%">
         <TagSelector
-          title="Tag Filter"
+          title={t("Tag Filter")}
           tags={otherTags}
           onSelect={(tagId) => add_tag(tagId)}
           shiftKey="T"

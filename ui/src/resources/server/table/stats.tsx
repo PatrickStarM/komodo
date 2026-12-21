@@ -7,6 +7,7 @@ import { useServerStats, useServerThresholds } from "@/resources/server/hooks";
 import { StatCell } from "mogh_ui";
 import ServerVersion from "@/resources/server/version";
 import ServerDiskUsage from "../diskUsage";
+import { useT } from "@/lib/i18n";
 
 const SORT_KEYS = ["Name", "Cpu", "Memory", "Disk", "LoadAverage", "Network"];
 
@@ -22,6 +23,7 @@ export default function StatsServerTable({
   onServerSort?: (sort: { sort_by?: string; sort_desc?: boolean }) => void;
   disableSorting?: boolean;
 } & BoxProps) {
+  const t = useT();
   return (
     <ResourceDataTable
       {...boxProps}
@@ -40,7 +42,7 @@ export default function StatsServerTable({
           header: ({ column }) => (
             <SortableHeader
               column={column}
-              title="Name"
+              title={t("Name")}
               disabled={disableSorting}
             />
           ),
@@ -57,7 +59,7 @@ export default function StatsServerTable({
           header: ({ column }) => (
             <SortableHeader
               column={column}
-              title="CPU"
+              title={t("CPU")}
               disabled={disableSorting}
             />
           ),
@@ -70,7 +72,7 @@ export default function StatsServerTable({
           header: ({ column }) => (
             <SortableHeader
               column={column}
-              title="Memory"
+              title={t("Memory")}
               disabled={disableSorting}
             />
           ),
@@ -83,7 +85,7 @@ export default function StatsServerTable({
           header: ({ column }) => (
             <SortableHeader
               column={column}
-              title="Disk"
+              title={t("Disk")}
               disabled={disableSorting}
             />
           ),
@@ -96,7 +98,7 @@ export default function StatsServerTable({
           header: ({ column }) => (
             <SortableHeader
               column={column}
-              title="Load Avg"
+              title={t("Load Avg")}
               disabled={disableSorting}
             />
           ),
@@ -109,14 +111,14 @@ export default function StatsServerTable({
           header: ({ column }) => (
             <SortableHeader
               column={column}
-              title="Net"
+              title={t("Net")}
               disabled={disableSorting}
             />
           ),
           cell: ({ row }) => <NetCell server={row.original} />,
         },
         {
-          header: "Version",
+          header: t("Version"),
           cell: ({ row }) => <ServerVersion id={row.original.id} />,
         },
       ]}
@@ -179,6 +181,7 @@ function DiskUsageInfo({ id }: { id: string }) {
 }
 
 function LoadAvgCell({ server }: { server: Types.ServerListItem }) {
+  const t = useT();
   const stats = server.info.stats;
   const one = stats?.load_average?.one;
   const five = stats?.load_average?.five;
@@ -213,7 +216,10 @@ function LoadAvgCell({ server }: { server: Types.ServerListItem }) {
       </Group>
       {logicalCores && (
         <Text c="dimmed" size="sm">
-          {logicalCores} / {physicalCores} Core{logicalCores === 1 ? "" : "s"}
+          {t("{logical} / {physical} Cores", {
+            logical: logicalCores,
+            physical: physicalCores ?? 0,
+          })}
         </Text>
       )}
     </Group>

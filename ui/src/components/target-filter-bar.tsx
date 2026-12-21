@@ -1,5 +1,6 @@
 import ResourceTypeSelector from "@/components/resource-type-selector";
 import { ICONS } from "@/lib/icons";
+import { useT } from "@/lib/i18n";
 import { resourceTypeParam } from "@/lib/targets";
 import ResourceSelector from "@/resources/selector";
 import { ActionIcon, Group, Pagination, Select } from "@mantine/core";
@@ -39,6 +40,7 @@ export default function TargetFilterBar({
   setPage,
   hasNextPage,
 }: TargetFilterBarProps) {
+  const t = useT();
   const type = resourceTypeParam(params) ?? null;
   const id = params.get("id");
   const value = params.get(valueKey);
@@ -81,13 +83,13 @@ export default function TargetFilterBar({
       {/* OPERATION / ALERT TYPE */}
       <Select
         value={value}
-        placeholder={valuePlaceholder}
+        placeholder={t(valuePlaceholder)}
         onChange={(value) =>
           update((p) => (value ? p.set(valueKey, value) : p.delete(valueKey)))
         }
         data={values.map((value) => ({
           value,
-          label: fmtUpperCamelcase(value),
+          label: t(fmtUpperCamelcase(value)),
         }))}
         w={{ base: "100%", xs: 250 }}
         searchable
@@ -102,7 +104,7 @@ export default function TargetFilterBar({
         variant="filled"
         color="red"
         disabled={!params.size}
-        aria-label="Reset filters"
+        aria-label={t("Reset filters")}
       >
         <ICONS.Clear size="1rem" />
       </ActionIcon>

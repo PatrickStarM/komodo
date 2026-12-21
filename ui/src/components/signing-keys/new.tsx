@@ -1,5 +1,6 @@
 import { useInvalidate, useWrite } from "@/lib/hooks";
 import { ICONS } from "@/lib/icons";
+import { useT } from "@/lib/i18n";
 import {
   ENROLLED_LABEL,
   newSigningKeyRequest,
@@ -55,6 +56,7 @@ const KEY_HINTS = publicKeyHints("komodo.key");
  * enrolled, the browser makes it and gives Core the public key alone
  * (`newSigningKeyRequest`). */
 export default function NewSigningKey({ userId }: NewSigningKeyProps) {
+  const t = useT();
   const [opened, { open, close: _close }] = useDisclosure();
   const [name, setName] = useState("");
   const [expires, setExpires] = useState<ExpiryDays>(90);
@@ -148,8 +150,10 @@ export default function NewSigningKey({ userId }: NewSigningKeyProps) {
         title={
           <Text size="lg">
             {!created &&
-              "Create Signing Key" + (userId ? " for Service User" : "")}
-            {created && "Signing Key Created"}
+              (userId
+                ? t("Create Signing Key for Service User")
+                : t("Create Signing Key"))}
+            {created && t("Signing Key Created")}
           </Text>
         }
       >
@@ -157,11 +161,11 @@ export default function NewSigningKey({ userId }: NewSigningKeyProps) {
           {!created && (
             <>
               <Group justify="space-between">
-                <Text>Name</Text>
+                <Text>{t("Name")}</Text>
                 <TextInput
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  placeholder="Optional"
+                  placeholder={t("Optional")}
                   error={nameError}
                   w={{ base: 200, lg: 300 }}
                 />
@@ -174,15 +178,17 @@ export default function NewSigningKey({ userId }: NewSigningKeyProps) {
               />
 
               <CidrWhitelistInput
-                label="Source IP whitelist"
-                description="CIDR ranges or ips requests signed with the key are accepted from. Empty allows all ips."
+                label={t("Source IP whitelist")}
+                description={t(
+                  "CIDR ranges or ips requests signed with the key are accepted from. Empty allows all ips.",
+                )}
                 value={cidrWhitelist}
                 onChange={setCidrWhitelist}
               />
 
               <Textarea
-                label="Public key"
-                description={`${PUBLIC_KEY_FINGERPRINT_DESCRIPTION} Empty: a new pair is made, and its private key shown once.`}
+                label={t("Public key")}
+                description={`${t(PUBLIC_KEY_FINGERPRINT_DESCRIPTION)} ${t("Empty: a new pair is made, and its private key shown once.")}`}
                 placeholder="MCowBQYDK2VwAyEA…(.<fingerprint>) or -----BEGIN PUBLIC KEY-----"
                 value={publicKey}
                 onChange={(e) => {
@@ -198,8 +204,10 @@ export default function NewSigningKey({ userId }: NewSigningKeyProps) {
 
               {newPair && (
                 <Switch
-                  label={ENROLLED_LABEL}
-                  description="Only disable for clients which cannot sign with ML-DSA-65."
+                  label={t(ENROLLED_LABEL)}
+                  description={t(
+                    "Only disable for clients which cannot sign with ML-DSA-65.",
+                  )}
                   checked={enrolled}
                   onChange={(e) => {
                     setEnrolled(e.currentTarget.checked);
@@ -218,7 +226,7 @@ export default function NewSigningKey({ userId }: NewSigningKeyProps) {
                   loading={creating}
                   disabled={!!keyError || !!nameError}
                 >
-                  Create
+                  {t("Create")}
                 </Button>
               </Group>
             </>
@@ -233,7 +241,7 @@ export default function NewSigningKey({ userId }: NewSigningKeyProps) {
       </Modal>
 
       <Button leftSection={<ICONS.Create size="1rem" />} onClick={open}>
-        New Signing Key
+        {t("New Signing Key")}
       </Button>
     </>
   );
@@ -248,6 +256,7 @@ function CreatedSigningKey({
   created: Types.CreateSigningKeyResponse;
   close: () => void;
 }) {
+  const t = useT();
   const privateKey = created.private_key || undefined;
   const snippet = signingKeySnippet({
     address: location.origin,
@@ -259,22 +268,23 @@ function CreatedSigningKey({
       message={
         privateKey ? (
           <>
-            Copy the private key. <b>It will not be shown again:</b> Komodo only
-            keeps the public key.
+            {t("Copy the private key.")}{" "}
+            <b>{t("It will not be shown again:")}</b>{" "}
+            {t("Komodo only keeps the public key.")}
           </>
         ) : (
-          "Komodo stored your public key. Sign requests with its private key."
+          t("Komodo stored your public key. Sign requests with its private key.")
         )
       }
       values={
         privateKey
-          ? [{ label: "Private key", value: privateKey, monospace: true }]
+          ? [{ label: t("Private key"), value: privateKey, monospace: true }]
           : []
       }
       onDone={close}
     >
       <Group justify="end">
-        <CopyButton content={snippet} label="snippet" />
+        <CopyButton content={snippet} label={t("snippet")} />
       </Group>
       {/* Unwrapped (scrolling): a wrapped key would read as two. */}
       <Code block style={{ overflowX: "auto" }}>

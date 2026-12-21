@@ -1,4 +1,5 @@
 import { useInvalidate, usePermissions, useWrite } from "@/lib/hooks";
+import { useT } from "@/lib/i18n";
 import { UsableResource } from "@/resources";
 import { LabelledSwitch } from "mogh_ui";
 import { notifications } from "@mantine/notifications";
@@ -13,20 +14,24 @@ export default function TemplateSwitch({
   id: string;
   resource: Types.ResourceListItem<unknown> | undefined;
 }) {
+  const t = useT();
   const inv = useInvalidate();
   const { canWrite } = usePermissions({ type, id });
   const { mutate, isPending } = useWrite("UpdateResourceMeta", {
     onSuccess: () => {
       inv([`List${type}s`], [`Get${type}`]);
       notifications.show({
-        message: `Updated is template on ${type} ${resource?.name}`,
+        message: t("Updated is template on {type} {name}", {
+          type: t(type),
+          name: resource?.name ?? "",
+        }),
         color: "green",
       });
     },
   });
   return (
     <LabelledSwitch
-      label="Template"
+      label={t("Template")}
       checked={resource?.template}
       // It looked toggleable and silently did nothing without Write.
       disabled={!canWrite || isPending}

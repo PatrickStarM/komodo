@@ -10,6 +10,7 @@ import {
 } from "mogh_ui";
 import NewApiKey from "./new";
 import { useInvalidate, useRead, useWrite } from "@/lib/hooks";
+import { useT } from "@/lib/i18n";
 import { keyNameError } from "@/lib/key-name";
 import { notifications } from "@mantine/notifications";
 import { Types } from "komodo_client";
@@ -36,12 +37,18 @@ function apiKeyRow(key: Types.ApiKey): ApiKeyRow {
   };
 }
 
-const KEY_COLUMN: CredentialKeyColumn<ApiKeyRow> = {
-  header: "Key",
-  id: "key",
-  accessorKey: "key",
-  cell: ({ row }) => <CopyText content={row.original.key} label="API key" />,
-};
+function keyColumn(
+  t: (key: string) => string,
+): CredentialKeyColumn<ApiKeyRow> {
+  return {
+    header: t("Key"),
+    id: "key",
+    accessorKey: "key",
+    cell: ({ row }) => (
+      <CopyText content={row.original.key} label={t("API key")} />
+    ),
+  };
+}
 
 /** The user's api keys (or a service user's, for an admin): created,
  * renamed, disabled and enabled, held to source ips, and deleted. */
@@ -49,6 +56,7 @@ export default function ApiKeysSection({
   userId,
   ...sectionProps
 }: ApiKeysSectionProps) {
+  const t = useT();
   const { data: keys, isPending } = useRead(
     userId ? "ListApiKeysForServiceUser" : "ListApiKeys",
     userId
@@ -71,7 +79,7 @@ export default function ApiKeysSection({
   return (
     <Section
       isPending={isPending}
-      title="API Keys"
+      title={t("API Keys")}
       titleFz="h3"
       icon={<ICONS.Key size="1.2rem" />}
       withBorder
@@ -79,11 +87,11 @@ export default function ApiKeysSection({
     >
       {rows && (
         <CredentialKeysTable
-          entity="API Key"
+          entity={t("API Key")}
           tableKey={userId ? "service-user-api-keys" : "api-keys"}
           noBorder
           data={rows}
-          keyColumn={KEY_COLUMN}
+          keyColumn={keyColumn(t)}
           nameError={keyNameError}
           update={({ id, ...changes }) => updateKey({ key: id, ...changes })}
           onDelete={async (keys) => {
@@ -91,7 +99,10 @@ export default function ApiKeysSection({
               await (userId ? serviceDelete({ key }) : regularDelete({ key }));
             }
             notifications.show({
-              message: `Deleted ${keys.length} API key${keys.length === 1 ? "" : "s"}.`,
+              message:
+                keys.length === 1
+                  ? t("Deleted 1 API key.")
+                  : t("Deleted {count} API keys.", { count: keys.length }),
               color: "green",
             });
             refresh();

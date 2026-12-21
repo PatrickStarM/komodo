@@ -21,6 +21,7 @@ import { ICONS } from "@/lib/icons";
 import ConfirmModalWithDisable from "@/components/confirm-modal-with-disable";
 import { hexColorByIntention } from "mogh_ui";
 import { updateRedeployServices } from "@/lib/stack-actions";
+import { useT } from "@/lib/i18n";
 
 /** The Stack's list item info when it is up (an update can apply). */
 function useUpStackInfo(id: string) {
@@ -48,6 +49,7 @@ export function StackUpdateAvailableBadge({ id }: { id: string }) {
  * who may execute the Stack, else the badge.
  */
 export default function StackUpdateAvailable({ id }: { id: string }) {
+  const t = useT();
   const { canExecute } = usePermissions({ type: "Stack", id });
   const { mutateAsync: deploy, isPending } = useExecute("DeployStack");
   const inv = useInvalidate();
@@ -55,7 +57,7 @@ export default function StackUpdateAvailable({ id }: { id: string }) {
     "CheckStackForUpdate",
     {
       onSuccess: () => {
-        notifications.show({ message: "Checked for updates", color: "blue" });
+        notifications.show({ message: t("Checked for updates"), color: "blue" });
         inv(["ListStacks"]);
       },
     },
@@ -93,7 +95,7 @@ export default function StackUpdateAvailable({ id }: { id: string }) {
           <ConfirmModalWithDisable
             title={
               <>
-                Confirm <b>Redeploy</b>
+                {t("Confirm")} <b>{t("Redeploy")}</b>
               </>
             }
             confirmText={stack.name}
@@ -110,33 +112,34 @@ export default function StackUpdateAvailable({ id }: { id: string }) {
               (!info.auto_update_all_services || !!info.swarm_id) && (
                 <Stack className="bordered-light" p="md" bdrs="md" gap="sm">
                   <Text size="lg">
-                    Service
-                    {servicesWithUpdate.length === 1 ? "" : "s"} with update:
+                    {servicesWithUpdate.length === 1
+                      ? t("Service with update:")
+                      : t("Services with update:")}
                   </Text>
                   <Services services={info.services} />
                   {!!info.swarm_id && (
                     <Text c="dimmed">
-                      In Swarm mode the whole Stack is redeployed.
+                      {t("In Swarm mode the whole Stack is redeployed.")}
                     </Text>
                   )}
                 </Stack>
               )
             }
           >
-            Update Available
+            {t("Update Available")}
           </ConfirmModalWithDisable>
         </Box>
       )}
       <Box>
         <Button
-          title="Check for updates"
+          title={t("Check for updates")}
           variant="outline"
           c="dimmed"
           rightSection={<ICONS.UpdateAvailable size="1rem" />}
           onClick={() => checkForUpdate({ stack: id })}
           loading={checkPending}
         >
-          Check
+          {t("Check")}
         </Button>
       </Box>
     </>
@@ -150,6 +153,7 @@ function UpdateAvailableHoverCard({
   services: Types.StackServiceWithUpdate[];
   small?: boolean;
 }) {
+  const t = useT();
   const updates = services.filter((s) => s.update_available).length;
   return (
     <Box>
@@ -160,7 +164,7 @@ function UpdateAvailableHoverCard({
               variant="outline"
               bd={"1px solid " + hexColorByIntention("Neutral")}
               size="md"
-              aria-label="Update available"
+              aria-label={t("Update available")}
             >
               <ICONS.UpdateAvailable size="1rem" />
             </ActionIcon>
@@ -170,7 +174,9 @@ function UpdateAvailableHoverCard({
               bd={"1px solid " + hexColorByIntention("Neutral")}
               leftSection={<ICONS.UpdateAvailable size="1rem" />}
             >
-              Update{updates > 1 ? "s" : ""} Available
+              {updates > 1
+                ? t("Updates Available")
+                : t("Update Available")}
             </Button>
           )}
         </HoverCard.Target>

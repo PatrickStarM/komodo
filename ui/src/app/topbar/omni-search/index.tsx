@@ -2,6 +2,7 @@ import { ActionIcon, Badge, Button, Group, Switch } from "@mantine/core";
 import { Spotlight } from "@mantine/spotlight";
 import { spotlight, spotlightStore, useOmniSearch } from "./hooks";
 import { ICONS } from "@/lib/icons";
+import { useT } from "@/lib/i18n";
 import { useShiftKeyListener } from "mogh_ui";
 import classes from "./index.module.scss";
 import { useLocalStorage } from "@mantine/hooks";
@@ -9,12 +10,13 @@ import { useState } from "react";
 
 /** The search icon which opens the omni search (small screens). */
 export function OmniSearchIcon() {
+  const t = useT();
   return (
     <ActionIcon
       variant="subtle"
       onClick={() => spotlight.open()}
       size="xl"
-      aria-label="Search"
+      aria-label={t("Search")}
     >
       <ICONS.Search size="1.3rem" />
     </ActionIcon>
@@ -23,6 +25,7 @@ export function OmniSearchIcon() {
 
 /** The search button which opens the omni search (large screens). */
 export function OmniSearchButton() {
+  const t = useT();
   return (
     <Button
       justify="space-between"
@@ -36,7 +39,7 @@ export function OmniSearchButton() {
     >
       <Group>
         <ICONS.Search size="1rem" />
-        Search
+        {t("Search")}
       </Group>
     </Button>
   );
@@ -49,6 +52,7 @@ export function OmniSearchButton() {
  * own first-result selection moving the visible one's.
  */
 export default function OmniSearch() {
+  const t = useT();
   const [opened, setOpened] = useState(false);
   const { search, setSearch, actions } = useOmniSearch(opened);
   useShiftKeyListener("S", () => spotlight.open());
@@ -69,11 +73,11 @@ export default function OmniSearch() {
       >
         <Spotlight.Search
           leftSection={<ICONS.Search size="1.3rem" />}
-          placeholder="search..."
+          placeholder={t("search...")}
         />
         <Group justify="flex-end" p="0.5rem 1rem">
           <Switch
-            label="Clear on close"
+            label={t("Clear on close")}
             labelPosition="left"
             checked={clearOnClose}
             onChange={(e) => setClearOnClose(e.currentTarget.checked)}
@@ -92,7 +96,7 @@ export default function OmniSearch() {
             </Spotlight.ActionsGroup>
           ))}
           {actions.length === 0 && (
-            <Spotlight.Empty>Nothing found...</Spotlight.Empty>
+            <Spotlight.Empty>{t("Nothing found...")}</Spotlight.Empty>
           )}
         </Spotlight.ActionsList>
       </Spotlight.Root>

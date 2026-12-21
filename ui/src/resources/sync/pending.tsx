@@ -15,6 +15,7 @@ import { SquarePlay } from "lucide-react";
 import { MonacoDiffEditor } from "mogh_ui";
 import { MonacoEditor } from "@/components/monaco-editor";
 import { diffTypeIntention } from "@/lib/color";
+import { useT } from "@/lib/i18n";
 
 export default function ResourceSyncPending({
   id,
@@ -23,6 +24,7 @@ export default function ResourceSyncPending({
   id: string;
   titleOther: ReactNode;
 }) {
+  const t = useT();
   const syncing = useRead("GetResourceSyncActionState", { sync: id }).data
     ?.syncing;
   const sync = useFullResourceSync(id);
@@ -40,15 +42,17 @@ export default function ResourceSyncPending({
     <Section titleOther={titleOther} mih={500}>
       {/* INFO ON EXECUTE / COMMIT MODE */}
       <Group>
-        <Text c="dimmed">{view} Mode:</Text>
+        <Text c="dimmed">{t("{mode} Mode:", { mode: t(view) })}</Text>
         {view === "Execute" && (
           <Text>
-            Update resources in the <b>UI</b> to match the <b>file changes.</b>
+            {t("Update resources in the")} <b>{t("UI")}</b>{" "}
+            {t("to match the")} <b>{t("file changes.")}</b>
           </Text>
         )}
         {view === "Commit" && (
           <Text>
-            Update resources in the <b>file</b> to match the <b>UI changes.</b>
+            {t("Update resources in the")} <b>{t("file")}</b>{" "}
+            {t("to match the")} <b>{t("UI changes.")}</b>
           </Text>
         )}
       </Group>
@@ -57,7 +61,7 @@ export default function ResourceSyncPending({
       {!!sync?.info?.pending_error && (
         <Stack className="bordered-light" bdrs="md" p="xl">
           <Text c="red" ff="monospace">
-            Error
+            {t("Error")}
           </Text>
           <Code
             component="pre"
@@ -75,7 +79,7 @@ export default function ResourceSyncPending({
       {view === "Execute" && !!sync?.info?.pending_deploy_error && (
         <Stack className="bordered-light" bdrs="md" p="xl">
           <Text c="red" ff="monospace">
-            Deploy Error
+            {t("Deploy Error")}
           </Text>
           <Code
             component="pre"
@@ -93,8 +97,13 @@ export default function ResourceSyncPending({
       {view === "Execute" && !!sync?.info?.pending_deploys?.length && (
         <Stack className="bordered-light" bdrs="md" p="xl">
           <Text c="yellow" ff="monospace">
-            Deploy {sync.info.pending_deploys.length} Resource
-            {sync.info.pending_deploys.length === 1 ? "" : "s"}
+            {sync.info.pending_deploys.length === 1
+              ? t("Deploy {count} Resource", {
+                  count: sync.info.pending_deploys.length,
+                })
+              : t("Deploy {count} Resources", {
+                  count: sync.info.pending_deploys.length,
+                })}
           </Text>
           {sync.info.pending_deploys.map(
             ({ target: { type, id }, reason, after }) => (
@@ -112,14 +121,14 @@ export default function ResourceSyncPending({
                   mah={500}
                   dangerouslySetInnerHTML={{
                     __html:
-                      '<span style="color: var(--mantine-color-dimmed)">Reason:</span> ' +
+                      `<span style="color: var(--mantine-color-dimmed)">${t("Reason:")}</span> ` +
                       sanitizeOnlySpan(reason),
                   }}
                   style={{ overflowY: "auto" }}
                 />
                 {after.length > 0 && (
                   <Group gap="xs">
-                    <Text c="dimmed">After: </Text>
+                    <Text c="dimmed">{t("After:")} </Text>
                     {after.map(({ type, id }) => (
                       <ResourceLink
                         key={type + id}
@@ -152,10 +161,12 @@ export default function ResourceSyncPending({
                   ff="monospace"
                   c={diffTypeIntention(update.data.type, view === "Commit")}
                 >
-                  {view === "Commit"
-                    ? reversePendingType(update.data.type)
-                    : update.data.type}{" "}
-                  {update.target.type}
+                  {t(
+                    view === "Commit"
+                      ? reversePendingType(update.data.type)
+                      : update.data.type,
+                  )}{" "}
+                  {t(update.target.type)}
                 </Text>
                 {update.data.type === "Create" ? (
                   <Text>{update.data.data.name}</Text>
@@ -200,7 +211,7 @@ export default function ResourceSyncPending({
                     }
                     loading={loading}
                   >
-                    Execute Change
+                    {t("Execute Change")}
                   </ConfirmButton>
                 )}
             </Group>
@@ -256,8 +267,10 @@ export default function ResourceSyncPending({
               ff="monospace"
               c={diffTypeIntention(data.type, view === "Commit")}
             >
-              {view === "Commit" ? reversePendingType(data.type) : data.type}{" "}
-              Variable
+              {t(
+                view === "Commit" ? reversePendingType(data.type) : data.type,
+              )}{" "}
+              {t("Variable")}
             </Text>
             {data.type === "Create" && (
               <MonacoEditor
@@ -309,8 +322,10 @@ export default function ResourceSyncPending({
               ff="monospace"
               c={diffTypeIntention(data.type, view === "Commit")}
             >
-              {view === "Commit" ? reversePendingType(data.type) : data.type}{" "}
-              User Group
+              {t(
+                view === "Commit" ? reversePendingType(data.type) : data.type,
+              )}{" "}
+              {t("User Group")}
             </Text>
             {data.type === "Create" && (
               <MonacoEditor
@@ -385,16 +400,17 @@ function ExecuteDeleteChange({
   onConfirm: () => Promise<unknown>;
   loading: boolean | undefined;
 }) {
+  const t = useT();
   const name = useListItem(type, id)?.name;
   if (!name) return null;
   return (
     <ConfirmModal
       title={
         <>
-          Confirm <b>Delete</b> {type} <b>{name}</b>
+          {t("Confirm")} <b>{t("Delete")}</b> {t(type)} <b>{name}</b>
         </>
       }
-      confirmButtonContent="Execute Delete"
+      confirmButtonContent={t("Execute Delete")}
       icon={<ICONS.Delete size="1rem" />}
       confirmText={name}
       onConfirm={onConfirm}
@@ -402,7 +418,7 @@ function ExecuteDeleteChange({
       targetProps={{ color: "red", variant: "filled" }}
       confirmProps={{ variant: "filled", color: "red" }}
     >
-      Execute Delete
+      {t("Execute Delete")}
     </ConfirmModal>
   );
 }

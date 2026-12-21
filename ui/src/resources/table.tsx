@@ -23,6 +23,7 @@ import {
 } from "@/lib/hooks";
 import ServerShowStats from "./server/show-stats";
 import ExportToml from "@/components/export-toml";
+import { useT } from "@/lib/i18n";
 
 export interface ResourceTableProps extends StackProps {
   type: UsableResource;
@@ -42,6 +43,7 @@ export default function ResourceTable({
   specific,
   ...stackProps
 }: ResourceTableProps) {
+  const t = useT();
   // Mirrors the backend create permission for this resource type.
   const canCreate = useCanCreate(type);
 
@@ -167,7 +169,7 @@ export default function ResourceTable({
         {showAvailableUpdatesQuery &&
           (type === "Stack" || type === "Deployment") && (
             <LabelledSwitch
-              label="Pending Update"
+              label={t("Pending Update")}
               checked={filterUpdateAvailable}
               onCheckedChange={toggleFilterUpdateAvailable}
               opacity={0.7}

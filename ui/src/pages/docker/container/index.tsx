@@ -21,8 +21,10 @@ import DockerLabelsSection from "@/components/docker/labels-section";
 import ContainerTabs from "./tabs";
 import ResourceLink from "@/resources/link";
 import ResourceSubPage from "@/resources/sub-page";
+import { useT } from "@/lib/i18n";
 
 export default function Container() {
+  const t = useT();
   const {
     type,
     id: serverId,
@@ -35,7 +37,9 @@ export default function Container() {
   if (type !== "servers") {
     return (
       <Center h="50vh">
-        <Text>This resource type does not have any containers.</Text>
+        <Text>
+          {t("This resource type does not have any containers.")}
+        </Text>
       </Center>
     );
   }
@@ -49,8 +53,9 @@ function ContainerInner({
   serverId: string;
   containerName: string;
 }) {
+  const t = useT();
   const server = useServer(serverId);
-  useSetTitle(`${server?.name} | Container | ${containerName}`);
+  useSetTitle(`${server?.name} | ${t("Container")} | ${containerName}`);
   const { specific } = usePermissions({
     type: "Server",
     id: serverId,
@@ -83,7 +88,7 @@ function ContainerInner({
 
   return (
     <ResourceSubPage
-      entityTypeName="Container"
+      entityTypeName={t("Container")}
       parentType="Server"
       parentId={serverId}
       name={listContainer?.name}
@@ -155,25 +160,25 @@ function ContainerInner({
 
       {/* TOP LEVEL CONTAINER INFO */}
       {listContainer && (
-        <Section title="Details" icon={<ICONS.Info size="1.3rem" />}>
+        <Section title={t("Details")} icon={<ICONS.Info size="1.3rem" />}>
           <DataTable
             tableKey="container-info"
             data={[listContainer]}
             columns={[
               {
-                header: "ID",
+                header: t("ID"),
                 accessorKey: "id",
               },
               {
-                header: "Image",
+                header: t("Image"),
                 accessorKey: "image",
               },
               {
-                header: "Network Mode",
+                header: t("Network Mode"),
                 accessorKey: "network_mode",
               },
               {
-                header: "Networks",
+                header: t("Networks"),
                 accessorKey: "networks",
               },
             ]}

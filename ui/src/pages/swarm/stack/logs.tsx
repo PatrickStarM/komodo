@@ -3,6 +3,7 @@ import { SectionProps } from "mogh_ui";
 import { Select } from "@mantine/core";
 import { Types } from "komodo_client";
 import { useState } from "react";
+import { useT } from "@/lib/i18n";
 
 export interface SwarmStackLogsSectionProps extends SectionProps {
   swarmId: string;
@@ -16,6 +17,7 @@ export default function SwarmStackLogsSection({
   disabled,
   ...sectionProps
 }: SwarmStackLogsSectionProps) {
+  const t = useT();
   const [selected, setSelected] = useState<string>();
   // Docker can list a stack without services (eg. while it is removed).
   const service = selected ?? stack.Services[0]?.Name ?? "";
@@ -26,7 +28,7 @@ export default function SwarmStackLogsSection({
       disabled={disabled || !service}
       extraController={
         <Select
-          placeholder="Select service"
+          placeholder={t("Select service")}
           value={service}
           onChange={(service) => service && setSelected(service)}
           data={stack.Services.map((s) => s.Name).filter((s) => s!) as string[]}

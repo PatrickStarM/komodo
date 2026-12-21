@@ -8,6 +8,7 @@ import { DataTable, SortableHeader } from "mogh_ui";
 import SwarmResourceLink from "@/components/swarm/link";
 import { SearchInput } from "mogh_ui";
 import NewSwarmSecretOrConfig from "@/resources/swarm/new/secret-or-config";
+import { translate, useT } from "@/lib/i18n";
 
 /** What the secrets and configs tables show of a list item. */
 interface SecretOrConfig {
@@ -44,7 +45,7 @@ export function SwarmConfigs(props: SectionProps) {
 }
 
 const fmtTime = (time: string | undefined) =>
-  time ? new Date(time).toLocaleString() : "Unknown";
+  time ? new Date(time).toLocaleString() : translate("Unknown");
 
 /**
  * The secrets or the configs of a Swarm, one table for both kinds (two
@@ -60,13 +61,14 @@ function SwarmSecretsOrConfigs({
   kind: "Secret" | "Config";
   items: SecretOrConfig[] | undefined;
 }) {
+  const t = useT();
   const [search, setSearch] = useSwarmDockerSearch();
   const filtered = filterBySplit(
     items ?? [],
     search,
     (item) => item.Name ?? item.ID ?? "Unknown",
   );
-  const none = <div className="text-muted-foreground">None</div>;
+  const none = <div className="text-muted-foreground">{t("None")}</div>;
 
   return (
     <Section
@@ -85,7 +87,7 @@ function SwarmSecretsOrConfigs({
           {
             accessorKey: "Name",
             header: ({ column }) => (
-              <SortableHeader column={column} title="Name" />
+              <SortableHeader column={column} title={t("Name")} />
             ),
             cell: ({ row }) => (
               <SwarmResourceLink
@@ -96,7 +98,7 @@ function SwarmSecretsOrConfigs({
                 extra={
                   !row.original.InUse && (
                     <Badge variant="filled" color="red">
-                      Unused
+                      {t("Unused")}
                     </Badge>
                   )
                 }
@@ -106,35 +108,35 @@ function SwarmSecretsOrConfigs({
           {
             accessorKey: "ID",
             header: ({ column }) => (
-              <SortableHeader column={column} title="ID" />
+              <SortableHeader column={column} title={t("ID")} />
             ),
-            cell: ({ row }) => row.original.ID ?? "Unknown",
+            cell: ({ row }) => row.original.ID ?? t("Unknown"),
           },
           kind === "Secret" && {
             accessorKey: "Driver",
             header: ({ column }) => (
-              <SortableHeader column={column} title="Driver" />
+              <SortableHeader column={column} title={t("Driver")} />
             ),
             cell: ({ row }) => row.original.Driver ?? none,
           },
           kind === "Secret" && {
             accessorKey: "Templating",
             header: ({ column }) => (
-              <SortableHeader column={column} title="Templating" />
+              <SortableHeader column={column} title={t("Templating")} />
             ),
             cell: ({ row }) => row.original.Templating ?? none,
           },
           {
             accessorKey: "UpdatedAt",
             header: ({ column }) => (
-              <SortableHeader column={column} title="Updated" />
+              <SortableHeader column={column} title={t("Updated")} />
             ),
             cell: ({ row }) => fmtTime(row.original.UpdatedAt),
           },
           {
             accessorKey: "CreatedAt",
             header: ({ column }) => (
-              <SortableHeader column={column} title="Created" />
+              <SortableHeader column={column} title={t("Created")} />
             ),
             cell: ({ row }) => fmtTime(row.original.CreatedAt),
           },

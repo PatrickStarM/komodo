@@ -1,5 +1,6 @@
 import { useSetTitle } from "@/lib/hooks";
 import { SupporterKeyConfig } from "mogh_ui";
+import { useT } from "@/lib/i18n";
 
 /**
  * The Mogh supporter key of this instance, which shows the badge in
@@ -7,6 +8,7 @@ import { SupporterKeyConfig } from "mogh_ui";
  * kept on the database, encrypted: it is no config setting.
  */
 export default function SettingsSupporter() {
-  useSetTitle("Supporter");
+  const t = useT();
+  useSetTitle(t("Supporter"));
   return <SupporterKeyConfig titleFz="h2" />;
 }

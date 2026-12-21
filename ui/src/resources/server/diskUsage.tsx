@@ -4,6 +4,7 @@ import { useServerThresholds } from "@/resources/server/hooks";
 import { hexColorByIntention } from "mogh_ui";
 import { ICONS } from "@/lib/icons";
 import { usagePercent } from "@/lib/stats";
+import { useT } from "@/lib/i18n";
 
 export default function ServerDiskUsage({
   id,
@@ -14,6 +15,7 @@ export default function ServerDiskUsage({
   stats: Types.SystemStats | undefined;
   withHeader?: boolean;
 }) {
+  const t = useT();
   const used = stats?.disks?.reduce((acc, d) => acc + (d.used_gb || 0), 0) ?? 0;
   const total =
     stats?.disks?.reduce((acc, d) => acc + (d.total_gb || 0), 0) ?? 0;
@@ -36,9 +38,9 @@ export default function ServerDiskUsage({
     >
       {withHeader && (
         <Group justify="space-between">
-          <Text fz="lg">Disk Usage</Text>
+          <Text fz="lg">{t("Disk Usage")}</Text>
           <Group gap="xs">
-            <Text c="dimmed">Combined usage:</Text>
+            <Text c="dimmed">{t("Combined usage:")}</Text>
             {perc === undefined ? (
               <Text c="dimmed" fz="lg">
                 N/A
@@ -61,15 +63,15 @@ export default function ServerDiskUsage({
           bdrs="sm"
         >
           <Group>
-            <Text c="dimmed">Mount:</Text>{" "}
+            <Text c="dimmed">{t("Mount:")}</Text>{" "}
             <Text ff="monospace" bg="accent.6" px="xs" bdrs="sm">
               {disk.mount}
             </Text>
           </Group>
           <Text>-</Text>
           <Group gap="0.4rem">
-            {disk.used_gb.toFixed(1)} GB <Text c="dimmed">of</Text>{" "}
-            {disk.total_gb.toFixed(1)} GB <Text c="dimmed">in use</Text> (
+            {disk.used_gb.toFixed(1)} GB <Text c="dimmed">{t("of")}</Text>{" "}
+            {disk.total_gb.toFixed(1)} GB <Text c="dimmed">{t("in use")}</Text> (
             {usagePercent(disk.used_gb, disk.total_gb)?.toFixed(1) ?? "N/A"} %)
           </Group>
         </Group>

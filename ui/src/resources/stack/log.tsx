@@ -5,12 +5,14 @@ import { ICONS } from "@/lib/icons";
 import { MultiSelect, Select } from "@mantine/core";
 import { useLocalStorage } from "@mantine/hooks";
 import { useStack } from ".";
+import { useT } from "@/lib/i18n";
 
 export interface StackLogProps extends Omit<LogSectionProps, "target"> {
   id: string;
 }
 
 export default function StackLog({ id, ...props }: StackLogProps) {
+  const t = useT();
   const isSwarm = !!useStack(id)?.info.swarm_id;
   const [selectedServices, setServices] = useLocalStorage<string[]>({
     key: `stack-${id}-log-services-v1`,
@@ -33,7 +35,9 @@ export default function StackLog({ id, ...props }: StackLogProps) {
     <LogSection
       disabled={isSwarm && !swarmService}
       disabledText={
-        allServices ? "The Stack has no services" : "Loading the services..."
+        allServices
+          ? t("The Stack has no services")
+          : t("Loading the services...")
       }
       target={{
         type: "Stack",
@@ -48,7 +52,9 @@ export default function StackLog({ id, ...props }: StackLogProps) {
         isSwarm ? (
           <Select
             leftSection={<ICONS.Service size="1rem" />}
-            placeholder={selectedServices?.length ? undefined : "All services"}
+            placeholder={
+              selectedServices?.length ? undefined : t("All services")
+            }
             value={swarmService ?? null}
             data={allServices}
             onChange={(service) => service && setServices([service])}
@@ -58,7 +64,9 @@ export default function StackLog({ id, ...props }: StackLogProps) {
         ) : (
           <MultiSelect
             leftSection={<ICONS.Service size="1rem" />}
-            placeholder={selectedServices?.length ? undefined : "All services"}
+            placeholder={
+              selectedServices?.length ? undefined : t("All services")
+            }
             value={selectedServices}
             data={allServices}
             onChange={setServices}

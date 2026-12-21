@@ -8,6 +8,7 @@ import { SortableHeader } from "mogh_ui";
 import { DeploymentComponents } from ".";
 import ResourceLink from "@/resources/link";
 import { DeploymentUpdateAvailableBadge } from "./update-available";
+import { useT } from "@/lib/i18n";
 
 const SORT_KEYS = ["Name", "Image", "Host", "State"];
 
@@ -21,6 +22,7 @@ export default function DeploymentTable({
    * and sort updates are passed to this callback. */
   onServerSort?: (sort: { sort_by?: string; sort_desc?: boolean }) => void;
 } & BoxProps) {
+  const t = useT();
   return (
     <ResourceDataTable
       {...boxProps}
@@ -34,7 +36,7 @@ export default function DeploymentTable({
           id: "Name",
           accessorKey: "name",
           header: ({ column }) => (
-            <SortableHeader column={column} title="Name" />
+            <SortableHeader column={column} title={t("Name")} />
           ),
           cell: ({ row }) => (
             <Group wrap="nowrap">
@@ -47,7 +49,7 @@ export default function DeploymentTable({
           id: "Image",
           accessorKey: "info.image",
           header: ({ column }) => (
-            <SortableHeader column={column} title="Image" />
+            <SortableHeader column={column} title={t("Image")} />
           ),
           cell: ({
             row: {
@@ -59,7 +61,7 @@ export default function DeploymentTable({
         },
         {
           header: ({ column }) => (
-            <SortableHeader column={column} title="Host" />
+            <SortableHeader column={column} title={t("Host")} />
           ),
           id: "Host",
           accessorKey: "info.server_id",
@@ -74,14 +76,14 @@ export default function DeploymentTable({
           id: "State",
           accessorKey: "info.state",
           header: ({ column }) => (
-            <SortableHeader column={column} title="State" />
+            <SortableHeader column={column} title={t("State")} />
           ),
           cell: ({ row }) => (
             <DeploymentComponents.State id={row.original.id} />
           ),
         },
         {
-          header: "Tags",
+          header: t("Tags"),
           cell: ({ row }) => <TableTags tagIds={row.original.tags} />,
         },
       ]}

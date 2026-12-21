@@ -7,10 +7,12 @@ import { swarmStateIntention } from "@/lib/color";
 import SwarmDockerResources from "./docker";
 import InspectSection from "@/components/inspect-section";
 import SwarmHostedResourcesSection from "./resources";
+import { useT } from "@/lib/i18n";
 
 type SwarmTabsView = "Config" | "Docker" | "Resources" | "Inspect";
 
 export default function SwarmTabs({ id }: { id: string }) {
+  const t = useT();
   const { specificInspect } = usePermissions({ type: "Swarm", id });
 
   const swarmInfo = useSwarm(id)?.info;
@@ -31,11 +33,13 @@ export default function SwarmTabs({ id }: { id: string }) {
   const tabs: ViewTab<SwarmTabsView>[] = [
     {
       value: "Config",
+      label: t("Config"),
       icon: ICONS.Settings,
       render: (selector) => <SwarmConfig id={id} titleOther={selector} />,
     },
     {
       value: "Docker",
+      label: t("Docker"),
       icon: ICONS.Docker,
       render: (selector) => (
         <SwarmDockerResources id={id} titleOther={selector} />
@@ -43,6 +47,7 @@ export default function SwarmTabs({ id }: { id: string }) {
     },
     {
       value: "Inspect",
+      label: t("Inspect"),
       disabled: !specificInspect,
       icon: ICONS.Inspect,
       render: (selector) => (
@@ -57,6 +62,7 @@ export default function SwarmTabs({ id }: { id: string }) {
     },
     {
       value: "Resources",
+      label: t("Resources"),
       icon: ICONS.Resources,
       disabled: noResources,
       render: (selector) => (

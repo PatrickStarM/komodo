@@ -1,4 +1,5 @@
 import { Checkbox, Code, Stack, TextInput } from "@mantine/core";
+import { useT } from "@/lib/i18n";
 import { Types } from "komodo_client";
 import { MonacoEditor } from "@/components/monaco-editor";
 
@@ -13,14 +14,17 @@ export default function SystemCommand({
   disabled,
   set,
 }: SystemCommandProps) {
+  const t = useT();
   const placeholder = value?.shell_mode
-    ? "  # Add a command to run.\n  "
-    : "  # Add multiple commands on new lines. Supports comments and escaped newlines.\n  ";
+    ? t("  # Add a command to run.\n  ")
+    : t(
+        "  # Add multiple commands on new lines. Supports comments and escaped newlines.\n  ",
+      );
   return (
     <Stack>
       <TextInput
-        label="Path"
-        placeholder="Command working directory"
+        label={t("Path")}
+        placeholder={t("Command working directory")}
         value={value?.path}
         w={{ base: "85%", sm: 300 }}
         onChange={(e) => set({ ...(value || {}), path: e.target.value })}
@@ -29,11 +33,11 @@ export default function SystemCommand({
       <Checkbox
         label={
           <>
-            Run in shell mode (
+            {t("Run in shell mode (")}
             <Code fz="sm" p="0">
               sh -c
             </Code>
-            ){" "}
+            {t(")")}{" "}
           </>
         }
         checked={value?.shell_mode ?? false}

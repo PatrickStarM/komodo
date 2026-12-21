@@ -1,6 +1,7 @@
 import { SearchPicker } from "mogh_ui";
 import { useSettingsView } from "@/lib/hooks";
 import { ICONS } from "@/lib/icons";
+import { useT } from "@/lib/i18n";
 import { filterBySplit } from "mogh_ui";
 import { Button, Combobox, ComboboxProps } from "@mantine/core";
 import { copyToClipboard, useSearchCombobox } from "mogh_ui";
@@ -21,6 +22,7 @@ export default function SecretSelector({
   disabled,
   ...comboboxProps
 }: SecretSelectorProps) {
+  const t = useT();
   const nav = useNavigate();
   const [, setSettingsView] = useSettingsView();
   const picker = useSearchCombobox({
@@ -49,7 +51,7 @@ export default function SecretSelector({
         } else if (variable) {
           // mogh_ui's copy: it says so where the clipboard can't be
           // written (plain http), where this failed silently.
-          copyToClipboard("[[" + variable + "]]", "the secret key");
+          copyToClipboard("[[" + variable + "]]", t("the secret key"));
         }
       }}
       width={300}
@@ -60,7 +62,11 @@ export default function SecretSelector({
           disabled={disabled}
           onClick={() => combobox.toggleDropdown()}
         >
-          {type}s
+          {type === "Variable"
+            ? t("Variables")
+            : type === "Secret"
+              ? t("Secrets")
+              : t("Run Values")}
         </Button>
       }
     >
@@ -70,7 +76,7 @@ export default function SecretSelector({
         </Combobox.Option>
       ))}
       {type !== "Run Value" && (
-        <Combobox.Option value="Show All">Show All</Combobox.Option>
+        <Combobox.Option value="Show All">{t("Show All")}</Combobox.Option>
       )}
     </SearchPicker>
   );

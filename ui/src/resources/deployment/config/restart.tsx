@@ -2,6 +2,7 @@ import { fmtUpperCamelcase } from "mogh_ui";
 import { ConfigItem } from "mogh_ui";
 import { Select } from "@mantine/core";
 import { Types } from "komodo_client";
+import { useT } from "@/lib/i18n";
 
 export interface DeploymentRestartSelectorProps {
   selected: Types.RestartMode | undefined;
@@ -14,10 +15,11 @@ export default function DeploymentRestartSelector({
   set,
   disabled,
 }: DeploymentRestartSelectorProps) {
+  const t = useT();
   return (
     <ConfigItem
-      label="Restart Mode"
-      description="Configure the --restart behavior."
+      label={t("Restart Mode")}
+      description={t("Configure the --restart behavior.")}
     >
       <Select
         value={selected || undefined}
@@ -25,7 +27,7 @@ export default function DeploymentRestartSelector({
           restart && set({ restart: restart as Types.RestartMode })
         }
         disabled={disabled}
-        placeholder="Select Mode"
+        placeholder={t("Select Mode")}
         data={Object.entries(Types.RestartMode).map(([label, value]) => ({
           label: fmtUpperCamelcase(label),
           value,

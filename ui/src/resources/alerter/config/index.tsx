@@ -6,8 +6,10 @@ import AlerterConfigAlertTypes from "./alert-types";
 import AlerterConfigResources from "./resources";
 import ConfigMaintenanceWindows from "@/components/maintenance-windows";
 import { useFullAlerter } from "..";
+import { useT } from "@/lib/i18n";
 
 export default function AlerterConfig({ id }: { id: string }) {
+  const t = useT();
   const canWrite = useConfigCanWrite({ type: "Alerter", id });
   const config = useFullAlerter(id)?.config;
   const { mutateAsync } = useWrite("UpdateAlerter");
@@ -33,16 +35,16 @@ export default function AlerterConfig({ id }: { id: string }) {
       groups={{
         "": [
           {
-            label: "Enabled",
+            label: t("Enabled"),
             labelHidden: true,
             fields: {
               enabled: {
-                description: "Whether to send alerts to the endpoint.",
+                description: t("Whether to send alerts to the endpoint."),
               },
             },
           },
           {
-            label: "Endpoint",
+            label: t("Endpoint"),
             labelHidden: true,
             fields: {
               endpoint: (endpoint, set) => (
@@ -55,7 +57,7 @@ export default function AlerterConfig({ id }: { id: string }) {
             },
           },
           {
-            label: "Filter",
+            label: t("Filter"),
             labelHidden: true,
             fields: {
               alert_types: (alertTypes, set) => (
@@ -84,14 +86,9 @@ export default function AlerterConfig({ id }: { id: string }) {
             },
           },
           {
-            label: "Maintenance",
-            description: (
-              <>
-                Configure maintenance windows to temporarily disable alerts
-                during scheduled maintenance periods. When a maintenance window
-                is active, alerts which would be sent by this alerter will be
-                suppressed.
-              </>
+            label: t("Maintenance"),
+            description: t(
+              "Configure maintenance windows to temporarily disable alerts during scheduled maintenance periods. When a maintenance window is active, alerts which would be sent by this alerter will be suppressed.",
             ),
             fields: {
               maintenance_windows: (values, set) => {

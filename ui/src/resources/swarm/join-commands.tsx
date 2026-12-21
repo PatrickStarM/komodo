@@ -4,6 +4,7 @@ import { CopyButton, ShowHideButton } from "mogh_ui";
 import { Button, Center, Group, Loader, Stack, Text } from "@mantine/core";
 import { Types } from "komodo_client";
 import { useState } from "react";
+import { useT } from "@/lib/i18n";
 
 export default function JoinSwarmCommands({
   id,
@@ -12,6 +13,7 @@ export default function JoinSwarmCommands({
   id: string;
   close: () => void;
 }) {
+  const t = useT();
   const nodes = useRead("ListSwarmNodes", { swarm: id });
   const addr = nodes.data?.find(
     (node) => node.State === Types.NodeState.READY && node.ManagerAddr,
@@ -20,13 +22,13 @@ export default function JoinSwarmCommands({
   const tokens = inspect.data?.JoinTokens;
   // Why there are no commands to show, once loaded.
   const missing = inspect.isError
-    ? "Failed to inspect the Swarm."
+    ? t("Failed to inspect the Swarm.")
     : nodes.isError
-      ? "Failed to list the Swarm nodes."
+      ? t("Failed to list the Swarm nodes.")
       : inspect.data && !tokens
-        ? "The join commands need Write permission on the Swarm."
+        ? t("The join commands need Write permission on the Swarm.")
         : nodes.data && !addr
-          ? "There is no ready manager node to join through."
+          ? t("There is no ready manager node to join through.")
           : undefined;
   // The join tokens are credentials (a manager token joins a node as
   // a manager): hidden until shown, and never in a tooltip.
@@ -38,7 +40,9 @@ export default function JoinSwarmCommands({
     <Stack>
       <Group justify="space-between">
         <Text c="dimmed">
-          Copy a command below and run it on the target host to join the swarm.
+          {t(
+            "Copy a command below and run it on the target host to join the swarm.",
+          )}
         </Text>
         <ShowHideButton show={show} setShow={setShow} />
       </Group>
@@ -52,7 +56,7 @@ export default function JoinSwarmCommands({
             ] as const
           ).map(([label, token]) => (
             <Group key={label} justify="space-between" gap="sm">
-              <Text>{label}</Text>
+              <Text>{t(label)}</Text>
               <Group gap="sm" wrap="nowrap">
                 <Text
                   ff="monospace"
@@ -67,7 +71,9 @@ export default function JoinSwarmCommands({
                 </Text>
                 <CopyButton
                   content={command(token, true)}
-                  label={`join command (${label.toLowerCase()})`}
+                  label={t("Join command ({role})", {
+                    role: label.toLowerCase(),
+                  })}
                 />
               </Group>
             </Group>
@@ -83,7 +89,7 @@ export default function JoinSwarmCommands({
 
       <Group justify="end">
         <Button leftSection={<ICONS.Check size="1rem" />} onClick={close}>
-          Close
+          {t("Close")}
         </Button>
       </Group>
     </Stack>

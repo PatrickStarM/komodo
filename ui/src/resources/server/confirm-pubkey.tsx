@@ -6,8 +6,10 @@ import { usePermissions, useWrite } from "@/lib/hooks";
 import { attemptedKeyNote, removesPostQuantumKey } from "@/lib/server-identity";
 import { ConfirmModal } from "mogh_ui";
 import { useServer } from ".";
+import { useT } from "@/lib/i18n";
 
 export default function ConfirmServerPubkey({ id }: { id: string }) {
+  const t = useT();
   const server = useServer(id);
   const { canWrite } = usePermissions({ type: "Server", id });
   // The key the dialog was opened on. Each refused login records the
@@ -19,7 +21,7 @@ export default function ConfirmServerPubkey({ id }: { id: string }) {
     {
       onSuccess: () => {
         notifications.show({
-          message: "Confirmed Server public key",
+          message: t("Confirmed Server public key"),
           color: "green",
         });
       },
@@ -48,32 +50,35 @@ export default function ConfirmServerPubkey({ id }: { id: string }) {
         disabled={!canWrite || !attempted}
         color="red"
       >
-        Invalid Pubkey
+        {t("Invalid Pubkey")}
       </Button>
       <ConfirmModal
         opened={shown !== undefined}
         onClose={() => setShown(undefined)}
         disabled={!canWrite}
-        title="Confirm Public Key"
-        confirmButtonContent="Confirm"
+        title={t("Confirm Public Key")}
+        confirmButtonContent={t("Confirm")}
         confirmText={server.name}
         icon={<CircleOff size="1rem" />}
         topAdditonal={
           <Stack gap="xs">
-            <Text c="dimmed">Public Key:</Text>
+            <Text c="dimmed">{t("Public Key:")}</Text>
             {/* With its fingerprint the key is longer than the dialog is wide. */}
             <Text style={{ overflowWrap: "anywhere" }}>{key}</Text>
             {note && <Text c="yellow">{note}</Text>}
             {attempted && attempted !== key && (
               <Text c="yellow">
-                Another key was tried since this dialog opened. Close it to see
-                that one.
+                {t(
+                  "Another key was tried since this dialog opened. Close it to see that one.",
+                )}
               </Text>
             )}
           </Stack>
         }
         additional={
-          <Text>Note. May take a few moments for status to update.</Text>
+          <Text>
+            {t("Note. May take a few moments for status to update.")}
+          </Text>
         }
         onConfirm={() =>
           confirm({
@@ -89,7 +94,7 @@ export default function ConfirmServerPubkey({ id }: { id: string }) {
         }
         loading={isPending}
       >
-        Invalid Pubkey
+        {t("Invalid Pubkey")}
       </ConfirmModal>
     </>
   );

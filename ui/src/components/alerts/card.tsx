@@ -3,6 +3,7 @@ import { Types } from "komodo_client";
 import { AlertTriangle, Check } from "lucide-react";
 import { fmtDate, fmtUpperCamelcase } from "mogh_ui";
 import { ICONS } from "@/lib/icons";
+import { useT } from "@/lib/i18n";
 import { useAlertDetails } from "./details";
 import AlertLevel from "./level";
 import ResourceLink from "@/resources/link";
@@ -21,6 +22,7 @@ export default function AlertCard({
   onClick?: () => void;
   large?: boolean;
 }) {
+  const t = useT();
   const { open: openDetails } = useAlertDetails();
 
   const FirstRow = (flexProps: FlexProps) => (
@@ -62,7 +64,7 @@ export default function AlertCard({
             {alert.target.type === "System" ? (
               <>
                 <ICONS.System size="1rem" />
-                System
+                {t("System")}
               </>
             ) : (
               <ResourceLink

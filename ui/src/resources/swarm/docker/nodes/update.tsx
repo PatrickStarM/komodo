@@ -17,6 +17,7 @@ import { useMemo, useState } from "react";
 import { Types } from "komodo_client";
 import { ICONS } from "@/lib/icons";
 import { LabelsGroup } from "mogh_ui";
+import { useT } from "@/lib/i18n";
 
 export interface UpdateSwarmNodeProps {
   swarm: string;
@@ -31,6 +32,7 @@ export default function UpdateSwarmNodes({
   nodes,
   labels,
 }: UpdateSwarmNodeProps) {
+  const t = useT();
   const [opened, { open, close }] = useDisclosure();
   const { canExecute } = usePermissions({ type: "Swarm", id: swarm });
   const { data: inspect, isPending } = useRead(
@@ -94,7 +96,11 @@ export default function UpdateSwarmNodes({
           close();
           resetForm();
         }}
-        title={`Update Node${nodes.length === 1 ? "" : "s"}: ${labels.join(", ")}`}
+        title={
+          nodes.length === 1
+            ? t("Update Node: {names}", { names: labels.join(", ") })
+            : t("Update Nodes: {names}", { names: labels.join(", ") })
+        }
         size="xl"
       >
         {nodes.length === 1 && isPending ? (
@@ -105,16 +111,16 @@ export default function UpdateSwarmNodes({
           <Stack>
             <SimpleGrid cols={{ base: 1, sm: 2 }}>
               <Select
-                label="Role"
+                label={t("Role")}
                 placeholder={
                   (nodes.length === 1 &&
                     currentRole &&
-                    `Current: ${currentRole}`) ||
-                  "Select role"
+                    t("Current: {value}", { value: currentRole })) ||
+                  t("Select role")
                 }
                 data={[
-                  { value: "worker", label: "Worker" },
-                  { value: "manager", label: "Manager" },
+                  { value: "worker", label: t("Worker") },
+                  { value: "manager", label: t("Manager") },
                 ]}
                 value={role}
                 onChange={setRole}
@@ -122,17 +128,17 @@ export default function UpdateSwarmNodes({
               />
 
               <Select
-                label="Availability"
+                label={t("Availability")}
                 placeholder={
                   (nodes.length === 1 &&
                     currentAvailability &&
-                    `Current: ${currentAvailability}`) ||
-                  "Select availability"
+                    t("Current: {value}", { value: currentAvailability })) ||
+                  t("Select availability")
                 }
                 data={[
-                  { value: "active", label: "Active" },
-                  { value: "pause", label: "Pause" },
-                  { value: "drain", label: "Drain" },
+                  { value: "active", label: t("Active") },
+                  { value: "pause", label: t("Pause") },
+                  { value: "drain", label: t("Drain") },
                 ]}
                 value={availability}
                 onChange={setAvailability}
@@ -140,7 +146,7 @@ export default function UpdateSwarmNodes({
               />
 
               <TagsInput
-                label="Labels to Add. Press enter to add multiple."
+                label={t("Labels to Add. Press enter to add multiple.")}
                 placeholder="key=value"
                 value={labelsToAdd}
                 onChange={setLabelsToAdd}
@@ -148,7 +154,7 @@ export default function UpdateSwarmNodes({
               />
 
               <TagsInput
-                label="Labels to Remove"
+                label={t("Labels to Remove")}
                 placeholder="key"
                 data={currentLabels.map(([key]) => key)}
                 value={labelsToRemove}
@@ -159,7 +165,7 @@ export default function UpdateSwarmNodes({
               {currentLabels.length > 0 && (
                 <Stack gap="0.25rem" style={{ gridColumn: `span ${tagSpan}` }}>
                   <Text size="sm" fw={500}>
-                    Current Labels
+                    {t("Current Labels")}
                   </Text>
                   <LabelsGroup labels={currentLabels} />
                 </Stack>
@@ -173,10 +179,10 @@ export default function UpdateSwarmNodes({
                   resetForm();
                 }}
               >
-                Cancel
+                {t("Cancel")}
               </Button>
               <Button onClick={onSubmit} loading={updatePending}>
-                Update
+                {t("Update")}
               </Button>
             </Group>
           </Stack>
@@ -190,7 +196,7 @@ export default function UpdateSwarmNodes({
         justify="space-between"
         w={{ base: "100%", xs: 190 }}
       >
-        Update Node{nodes.length === 1 ? "" : "s"}
+        {nodes.length === 1 ? t("Update Node") : t("Update Nodes")}
       </Button>
     </>
   );

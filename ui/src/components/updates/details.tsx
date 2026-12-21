@@ -15,6 +15,7 @@ import {
 import ErrorBoundary from "@/components/error-boundary";
 import UserAvatar from "@/components/user-avatar";
 import { ICONS } from "@/lib/icons";
+import { useT } from "@/lib/i18n";
 import { Clock, Link2, SquarePen } from "lucide-react";
 import {
   CopyButton,
@@ -46,6 +47,7 @@ export default function UpdateDetails({
 }: {
   updateId?: string;
 }) {
+  const t = useT();
   const { updateId: _updateId, close } = useUpdateDetails();
   const updateId = __updateId ?? _updateId;
   // https://github.com/remix-run/react-router/discussions/9788#discussioncomment-4604278
@@ -74,7 +76,7 @@ export default function UpdateDetails({
           resetKey={updateId}
           actions={
             <Button variant="outline" onClick={onClose}>
-              Close
+              {t("Close")}
             </Button>
           }
         >
@@ -100,6 +102,7 @@ export function UpdateDetailsContent({
   close?: () => void;
   onNavigate?: () => void;
 }) {
+  const t = useT();
   const { close: _close } = useUpdateDetails();
   const close = __close ?? _close;
   // Each message about this Update invalidates it (lib/socket.tsx).
@@ -126,7 +129,7 @@ export function UpdateDetailsContent({
           {update.no_op && (
             <Text span c="dimmed" fz="h4">
               {" "}
-              no-op
+              {t("no-op")}
             </Text>
           )}
         </Text>
@@ -151,7 +154,7 @@ export function UpdateDetailsContent({
           ) : (
             <Group gap="xs" wrap="nowrap">
               <ICONS.Settings size="1rem" />
-              System
+              {t("System")}
             </Group>
           )}
 
@@ -173,12 +176,12 @@ export function UpdateDetailsContent({
             <Clock size="1rem" />
             {update.end_ts
               ? fmtDuration(update.start_ts, update.end_ts)
-              : "ongoing"}
+              : t("ongoing")}
           </Group>
           <CopyButton
             content={`${location.origin}/updates/${update._id?.$oid}`}
             icon={<Link2 size="1rem" />}
-            label="shareable link"
+            label={t("shareable link")}
           />
         </Group>
       </Stack>
@@ -187,7 +190,7 @@ export function UpdateDetailsContent({
         {/** CONFIG CHANGE DIFF */}
         {update.prev_toml && update.current_toml && (
           <Section
-            title="Changes Made"
+            title={t("Changes Made")}
             titleFz="h3"
             icon={<SquarePen size="1.2rem" />}
             withBorder
@@ -211,7 +214,10 @@ export function UpdateDetailsContent({
             description={
               <Group c="dimmed" gap="xs">
                 <Text>
-                  Stage {i + 1} of {update.logs.length}
+                  {t("Stage {current} of {total}", {
+                    current: i + 1,
+                    total: update.logs.length,
+                  })}
                 </Text>
                 <Text>|</Text>
                 <Clock size="1rem" />
@@ -223,7 +229,7 @@ export function UpdateDetailsContent({
           >
             {log.command && (
               <Stack className="bordered-light" bdrs="md" p="md">
-                <Text fw="bold">command</Text>
+                <Text fw="bold">{t("command")}</Text>
                 <Code
                   fz="sm"
                   mah={500}
@@ -237,13 +243,13 @@ export function UpdateDetailsContent({
             )}
             {log.stdout && (
               <Stack className="bordered-light" bdrs="md" p="md">
-                <Text fw="bold">stdout</Text>
+                <Text fw="bold">{t("stdout")}</Text>
                 <UpdateLog log={log.stdout} />
               </Stack>
             )}
             {log.stderr && (
               <Stack className="bordered-light" bdrs="md" p="md">
-                <Text fw="bold">stderr</Text>
+                <Text fw="bold">{t("stderr")}</Text>
                 <UpdateLog log={log.stderr} />
               </Stack>
             )}

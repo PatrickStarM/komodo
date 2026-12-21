@@ -8,8 +8,10 @@ import { ShowHideButton } from "mogh_ui";
 import { TableSkeleton } from "mogh_ui";
 import { Group } from "@mantine/core";
 import { useState } from "react";
+import { useT } from "@/lib/i18n";
 
 export default function ServerProcesses({ id }: { id: string }) {
+  const t = useT();
   const [show, setShow] = useState(false);
   const [search, setSearch] = useState("");
 
@@ -26,7 +28,7 @@ export default function ServerProcesses({ id }: { id: string }) {
   return (
     <Section
       withBorder
-      title="Processes"
+      title={t("Processes")}
       icon={<ICONS.Process size="1.3rem" />}
       titleRight={
         <Group ml={{ sm: "xl" }}>
@@ -49,11 +51,11 @@ export default function ServerProcesses({ id }: { id: string }) {
           data={filtered ?? []}
           columns={[
             {
-              header: "Name",
+              header: t("Name"),
               accessorKey: "name",
             },
             {
-              header: "Exe",
+              header: t("Exe"),
               accessorKey: "exe",
               cell: ({ row }) => (
                 <div className="overflow-hidden overflow-ellipsis">
@@ -64,14 +66,14 @@ export default function ServerProcesses({ id }: { id: string }) {
             {
               accessorKey: "cpu_perc",
               header: ({ column }) => (
-                <SortableHeader column={column} title="CPU" sortDescFirst />
+                <SortableHeader column={column} title={t("CPU")} sortDescFirst />
               ),
               cell: ({ row }) => <>{row.original.cpu_perc.toFixed(2)}%</>,
             },
             {
               accessorKey: "mem_mb",
               header: ({ column }) => (
-                <SortableHeader column={column} title="Memory" sortDescFirst />
+                <SortableHeader column={column} title={t("Memory")} sortDescFirst />
               ),
               cell: ({ row }) => (
                 <>

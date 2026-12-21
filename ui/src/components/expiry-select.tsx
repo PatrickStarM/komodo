@@ -1,4 +1,5 @@
 import { ExpiryDays, expiryLabel } from "@/lib/expiry";
+import { useT } from "@/lib/i18n";
 import { Group, Select, Text } from "@mantine/core";
 
 /** The "Expiry" row of a new credential dialog. */
@@ -11,10 +12,11 @@ export default function ExpirySelect({
   value: ExpiryDays;
   onChange: (days: ExpiryDays) => void;
 }) {
+  const t = useT();
   const labels = options.map(expiryLabel);
   return (
     <Group justify="space-between">
-      <Text>Expiry</Text>
+      <Text>{t("Expiry")}</Text>
       <Select
         value={expiryLabel(value)}
         onChange={(label) => {

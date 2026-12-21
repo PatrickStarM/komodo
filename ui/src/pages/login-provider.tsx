@@ -7,17 +7,19 @@ import {
 import { useParams } from "react-router-dom";
 import { useEffect } from "react";
 import LoginRecordsTable from "@/components/login-records/table";
+import { useT } from "@/lib/i18n";
 
 /**
  * One external login provider, managed over the auth api (super admin
  * only). The page is mogh_ui's, with the logins through it listed below.
  */
 export default function LoginProvider() {
+  const t = useT();
   const superAdmin = !!useUser().data?.super_admin;
   return (
     <PageGuard
       error={
-        !superAdmin ? "This page is only for super admin users." : undefined
+        !superAdmin ? t("This page is only for super admin users.") : undefined
       }
     >
       <ProviderPage />
@@ -26,6 +28,7 @@ export default function LoginProvider() {
 }
 
 function ProviderPage() {
+  const t = useT();
   const id = useParams().id as string;
   // The back button leads to the Settings Login tab.
   const [, setSettingsView] = useSettingsView();
@@ -33,7 +36,9 @@ function ProviderPage() {
   const name = useExternalLoginProviders().data?.find(
     (item) => item.provider.id === id,
   )?.provider.name;
-  useSetTitle(name ? `${name} | Login Provider` : "Login Provider");
+  useSetTitle(
+    name ? `${name} | ${t("Login Provider")}` : t("Login Provider"),
+  );
   return (
     <LoginProviderPage id={id} backTo="/settings">
       <LoginRecordsTable providerId={id} />

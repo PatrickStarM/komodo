@@ -1,4 +1,5 @@
 import { useInvalidate, useRead, useWrite } from "@/lib/hooks";
+import { useT } from "@/lib/i18n";
 import { levelSortingFn } from "@/lib/utils";
 import {
   RESOURCE_TARGETS,
@@ -24,6 +25,7 @@ export default function BasePermissionsSection({
   userTarget,
   ...sectionProps
 }: BasePermissionsSectionProps) {
+  const t = useT();
   const [showAll, setShowAll] = useState(false);
   const [search, setSearch] = useState("");
 
@@ -42,7 +44,7 @@ export default function BasePermissionsSection({
   const { mutate: update } = useWrite("UpdatePermissionOnResourceType", {
     onSuccess: () => {
       notifications.show({
-        message: "Updated permissions on target.",
+        message: t("Updated permissions on target."),
         color: "green",
       });
       if (userTarget.type === "User") {
@@ -76,13 +78,13 @@ export default function BasePermissionsSection({
       error={
         userTarget.type === "User"
           ? !user
-            ? "No user matching ID"
+            ? t("No user matching ID")
             : undefined
           : !group
-            ? "No group matching ID"
+            ? t("No group matching ID")
             : undefined
       }
-      title="Base Permissions on Resource Types"
+      title={t("Base Permissions on Resource Types")}
       titleFz="h3"
       actions={
         <Group>
@@ -90,7 +92,7 @@ export default function BasePermissionsSection({
           <LabelledSwitch
             checked={showAll}
             onCheckedChange={setShowAll}
-            label="Show All"
+            label={t("Show All")}
           />
         </Group>
       }
@@ -104,7 +106,7 @@ export default function BasePermissionsSection({
           {
             accessorKey: "type",
             header: ({ column }) => (
-              <SortableHeader column={column} title="Resource Type" />
+              <SortableHeader column={column} title={t("Resource Type")} />
             ),
             cell: ({ row }) => {
               const RC =
@@ -122,7 +124,7 @@ export default function BasePermissionsSection({
             sortFn: (a, b) =>
               levelSortingFn(a.original.level, b.original.level),
             header: ({ column }) => (
-              <SortableHeader column={column} title="Level" />
+              <SortableHeader column={column} title={t("Level")} />
             ),
             cell: ({ row }) => (
               <PermissionLevelSelector
@@ -141,7 +143,7 @@ export default function BasePermissionsSection({
             ),
           },
           {
-            header: "Specific",
+            header: t("Specific"),
             cell: ({ row }) => {
               return (
                 <SpecificPermissionSelector

@@ -3,6 +3,7 @@ import { ConfigItem } from "mogh_ui";
 import { Group, Pill, Select } from "@mantine/core";
 import { Types } from "komodo_client";
 import { alertTypesOf } from "@/lib/targets";
+import { useT } from "@/lib/i18n";
 
 // Every alert type an Alerter can filter on (a test alert goes to the
 // Alerter tested whatever its filter), from the type checked map.
@@ -17,14 +18,15 @@ export default function AlerterConfigAlertTypes({
   set: (alertTypes: Types.AlertData["type"][]) => void;
   disabled: boolean;
 }) {
+  const t = useT();
   return (
     <ConfigItem
-      label="Alert Types"
-      description="Only send alerts of certain types."
+      label={t("Alert Types")}
+      description={t("Only send alerts of certain types.")}
     >
       <Group wrap="nowrap">
         <Select
-          placeholder="Add Filter"
+          placeholder={t("Add Filter")}
           disabled={disabled}
           value={null}
           onChange={(type) =>
@@ -46,7 +48,9 @@ export default function AlerterConfigAlertTypes({
               withRemoveButton={!disabled}
               onRemove={() => set(alertTypes.filter((t) => t !== type))}
               removeButtonProps={{
-                "aria-label": `Remove ${fmtUpperCamelcase(type)}`,
+                "aria-label": t("Remove {type}", {
+                  type: fmtUpperCamelcase(type),
+                }),
               }}
             >
               {fmtUpperCamelcase(type)}

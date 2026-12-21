@@ -6,6 +6,7 @@ import { useState } from "react";
 import SwarmNodeTasksSection from "./tasks";
 import { ICONS } from "@/lib/icons";
 import InspectSection from "@/components/inspect-section";
+import { useT } from "@/lib/i18n";
 
 type SwarmNodeTabsView = "Tasks" | "Inspect";
 
@@ -22,6 +23,7 @@ export default function SwarmNodeTabs({
   nodeId,
   intent,
 }: SwarmNodeTabsProps) {
+  const t = useT();
   const { specificInspect } = usePermissions({
     type: "Swarm",
     id: swarm.id,
@@ -31,6 +33,7 @@ export default function SwarmNodeTabs({
   const tabs: ViewTab<SwarmNodeTabsView>[] = [
     {
       value: "Tasks",
+      label: t("Tasks"),
       icon: ICONS.SwarmTask,
       render: (selector) => (
         <SwarmNodeTasksSection
@@ -43,6 +46,7 @@ export default function SwarmNodeTabs({
     },
     {
       value: "Inspect",
+      label: t("Inspect"),
       icon: ICONS.Inspect,
       disabled: !specificInspect,
       render: (selector) => (

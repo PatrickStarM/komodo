@@ -13,6 +13,7 @@ import { Check, Minus, X } from "lucide-react";
 import { fmtVersion } from "@/lib/formatting";
 import { versionIsNone } from "@/lib/utils";
 import { ICONS } from "@/lib/icons";
+import { useT } from "@/lib/i18n";
 import UserAvatar from "@/components/user-avatar";
 import { useUpdateDetails } from "./details";
 import ResourceLink from "@/resources/link";
@@ -31,6 +32,7 @@ export default function UpdateCard({
   onClick?: () => void;
   large?: boolean;
 }) {
+  const t = useT();
   const { open: openDetails } = useUpdateDetails();
 
   const FirstRow = (flexProps: FlexProps) => (
@@ -42,7 +44,7 @@ export default function UpdateCard({
       <Group wrap="nowrap" gap="xs">
         <Icon update={update} />
         {fmtUpperCamelcase(update.operation)}
-        {update.no_op && <Text c="dimmed">no-op</Text>}
+        {update.no_op && <Text c="dimmed">{t("no-op")}</Text>}
         {!versionIsNone(update.version) && (
           <Group c="dimmed" gap="xs">
             <ICONS.Version size="1rem" />
@@ -82,7 +84,7 @@ export default function UpdateCard({
             {update.target.type === "System" ? (
               <>
                 <ICONS.System size="1rem" />
-                System
+                {t("System")}
               </>
             ) : (
               <ResourceLink

@@ -8,6 +8,7 @@ import { themeAdditionalColors } from "@/lib/color";
 import { Notifications } from "@mantine/notifications";
 import { clearLocalDrafts } from "@/lib/utils";
 import { clearStaleViewKeys } from "@/lib/tabs";
+import { initI18n } from "@/lib/i18n";
 
 import "@mantine/core/styles.css";
 // ‼️ import extra package styles after core package styles
@@ -25,6 +26,7 @@ import "mogh_ui/index.scss";
 // Drafts are stored under their user (`useLocalDraft`). The ones stored
 // before that don't tell whose they are: drop them rather than show them
 // to whoever signs in.
+initI18n();
 clearLocalDrafts({ unscopedOnly: true });
 
 // Tab views are remembered per page kind now: drop the per entity keys

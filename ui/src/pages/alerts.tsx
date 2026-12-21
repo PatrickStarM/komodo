@@ -15,8 +15,10 @@ import { Types } from "komodo_client";
 import { keepPreviousData } from "@tanstack/react-query";
 import { useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "react-router-dom";
+import { useT } from "@/lib/i18n";
 
 export default function Alerts() {
+  const t = useT();
   const [page, setPage] = useState(0);
   const [params, setParams] = useSearchParams();
   const { open: openDetails } = useAlertDetails();
@@ -57,9 +59,9 @@ export default function Alerts() {
 
   return (
     <Page
-      title="Alerts"
+      title={t("Alerts")}
       icon={ICONS.Alert}
-      description="View historical alerts"
+      description={t("View historical alerts")}
     >
       <Stack>
         {/* QUERY */}
@@ -67,14 +69,14 @@ export default function Alerts() {
           params={params}
           setParams={setParams}
           valueKey="alertType"
-          valuePlaceholder="Select alert type"
+          valuePlaceholder={t("Select alert type")}
           values={alertTypesOf(type)}
           page={page}
           setPage={setPage}
           hasNextPage={!!alerts?.next_page}
         >
           <LabelledSwitch
-            label="Only Open"
+            label={t("Only Open")}
             checked={!!open}
             onCheckedChange={() => {
               const p = new URLSearchParams(params.toString());
@@ -89,7 +91,7 @@ export default function Alerts() {
           data={alerts?.alerts ?? []}
           columns={[
             {
-              header: "Details",
+              header: t("Details"),
               cell: () => {
                 return (
                   <ActionIcon>
@@ -99,7 +101,7 @@ export default function Alerts() {
               },
             },
             !params.get("id") && {
-              header: "Resource",
+              header: t("Resource"),
               // A System alert (eg. AwsBuilderTerminationFailed, open
               // until an admin closes it) targets no resource.
               cell: ({ row }) =>
@@ -113,11 +115,13 @@ export default function Alerts() {
                 ),
             },
             {
-              header: "Status",
+              header: t("Status"),
               cell: ({ row }) => {
                 return (
                   <StatusBadge
-                    text={row.original.resolved ? "RESOLVED" : "OPEN"}
+                    text={
+                      row.original.resolved ? t("RESOLVED") : t("OPEN")
+                    }
                     intent={
                       row.original.resolved
                         ? "Good"
@@ -128,15 +132,15 @@ export default function Alerts() {
               },
             },
             {
-              header: "Level",
+              header: t("Level"),
               cell: ({ row }) => <AlertLevel level={row.original.level} />,
             },
             {
-              header: "Alert Type",
+              header: t("Alert Type"),
               accessorKey: "data.type",
             },
             {
-              header: "Time",
+              header: t("Time"),
               accessorFn: ({ ts }) => fmtDateWithMinutes(new Date(ts)),
             },
           ]}

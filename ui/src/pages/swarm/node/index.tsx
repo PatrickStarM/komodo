@@ -9,8 +9,10 @@ import SwarmNodeTabs from "./tabs";
 import { PageGuard } from "mogh_ui";
 import UpdateSwarmNodes from "@/resources/swarm/docker/nodes/update";
 import { swarmNodeLabels } from "@/lib/swarm-nodes";
+import { useT } from "@/lib/i18n";
 
 export default function SwarmNode() {
+  const t = useT();
   const { id: swarmId, node: __node } = useParams() as {
     id: string;
     node: string;
@@ -29,7 +31,9 @@ export default function SwarmNode() {
     // Accept short ids too
     nodes?.find((node) => _node && node.ID?.startsWith(_node));
   const state = node?.State;
-  useSetTitle(`${swarm?.name} | Node | ${node?.Hostname ?? "Unknown"}`);
+  useSetTitle(
+    `${swarm?.name} | ${t("Node")} | ${node?.Hostname ?? t("Unknown")}`,
+  );
 
   const intent = swarmNodeStateIntention(state);
 
@@ -38,14 +42,14 @@ export default function SwarmNode() {
       isPending={isPending}
       error={
         isError
-          ? "Failed to list swarm nodes."
+          ? t("Failed to list swarm nodes.")
           : !node
-            ? `No swarm node found with given id: ${_node}`
+            ? t("No swarm node found with given id: {id}", { id: _node })
             : undefined
       }
     >
       <ResourceSubPage
-        entityTypeName="Swarm Node"
+        entityTypeName={t("Swarm Node")}
         parentType="Swarm"
         parentId={swarmId}
         name={node?.Hostname}

@@ -16,6 +16,7 @@ import ActionLastRun from "./last-run";
 import SecretsSearch from "@/components/config/secrets-search";
 import SecretSelector from "@/components/config/secret-selector";
 import { useFullAction } from ".";
+import { useT } from "@/lib/i18n";
 
 const ACTION_GIT_PROVIDER = "Action";
 
@@ -27,6 +28,7 @@ const ACTION_RUN_VALUES = [
 ];
 
 export default function ActionConfig({ id }: { id: string }) {
+  const t = useT();
   const [branch, setBranch] = useState("main");
   const canWrite = useConfigCanWrite({ type: "Action", id });
   const action = useFullAction(id);
@@ -59,8 +61,8 @@ export default function ActionConfig({ id }: { id: string }) {
       groups={{
         "": [
           {
-            label: "Action File",
-            description: "Manage the action file contents here.",
+            label: t("Action File"),
+            description: t("Manage the action file contents here."),
             fields: {
               file_contents(value, set) {
                 return (
@@ -78,7 +80,7 @@ export default function ActionConfig({ id }: { id: string }) {
                         />
                       </Group>
                       <Group visibleFrom="lg">
-                        <Text c="dimmed">Docs</Text>
+                        <Text c="dimmed">{t("Docs")}</Text>
                         {["read", "execute", "write"].map((api) => (
                           <Anchor
                             key={api}
@@ -103,8 +105,8 @@ export default function ActionConfig({ id }: { id: string }) {
             },
           },
           {
-            label: "Arguments",
-            description: "Manage the action file default arguments.",
+            label: t("Arguments"),
+            description: t("Manage the action file default arguments."),
             fields: {
               arguments(args, set) {
                 const format =
@@ -117,7 +119,7 @@ export default function ActionConfig({ id }: { id: string }) {
                     <Group>
                       <SecretsSearch />
                       <Select
-                        placeholder="Select format"
+                        placeholder={t("Select format")}
                         value={format}
                         onChange={(format) =>
                           format &&
@@ -146,11 +148,11 @@ export default function ActionConfig({ id }: { id: string }) {
             },
           },
           {
-            label: "Alert",
+            label: t("Alert"),
             labelHidden: true,
             fields: {
               failure_alert: {
-                description: "Send an alert any time the Action fails",
+                description: t("Send an alert any time the Action fails"),
               },
             },
           },
@@ -161,24 +163,26 @@ export default function ActionConfig({ id }: { id: string }) {
             disabled,
           }),
           {
-            label: "Startup",
+            label: t("Startup"),
             labelHidden: true,
             fields: {
               run_at_startup: {
-                label: "Run on Startup",
-                description:
+                label: t("Run on Startup"),
+                description: t(
                   "Run this action on completion of startup of Komodo Core",
+                ),
               },
             },
           },
           {
-            label: "Reload",
+            label: t("Reload"),
             labelHidden: true,
             fields: {
               reload_deno_deps: {
-                label: "Reload Dependencies",
-                description:
+                label: t("Reload Dependencies"),
+                description: t(
                   "Whether deno will be instructed to reload all dependencies. This can usually be kept disabled outside of development.",
+                ),
               },
             },
           },

@@ -6,6 +6,7 @@ import { useFullSwarm } from ".";
 import { Types } from "komodo_client";
 import { Config, ConfigItem } from "mogh_ui";
 import ConfigMaintenanceWindows from "@/components/maintenance-windows";
+import { useT } from "@/lib/i18n";
 
 export default function SwarmConfig({
   id,
@@ -14,6 +15,7 @@ export default function SwarmConfig({
   id: string;
   titleOther: ReactNode;
 }) {
+  const t = useT();
   const canWrite = useConfigCanWrite({ type: "Swarm", id });
   const swarm = useFullSwarm(id);
   const config = swarm?.config;
@@ -40,13 +42,15 @@ export default function SwarmConfig({
       groups={{
         "": [
           {
-            label: "Managers",
+            label: t("Managers"),
             labelHidden: true,
             fields: {
               server_ids: (serverIds, set) => (
                 <ServerIdsField
-                  label="Manager Nodes"
-                  description="Select the Servers which have joined the Swarm as Manager Nodes."
+                  label={t("Manager Nodes")}
+                  description={t(
+                    "Select the Servers which have joined the Swarm as Manager Nodes.",
+                  )}
                   serverIds={serverIds}
                   set={(server_ids) => set({ server_ids })}
                   disabled={disabled}
@@ -55,24 +59,19 @@ export default function SwarmConfig({
             },
           },
           {
-            label: "Alerts",
+            label: t("Alerts"),
             labelHidden: true,
             fields: {
               send_unhealthy_alerts: {
-                description: "Send alerts when the Swarm is unhealthy",
+                description: t("Send alerts when the Swarm is unhealthy"),
               },
               maintenance_windows: (values, set) => {
                 return (
                   <ConfigItem
-                    label="Maintenance"
-                    description={
-                      <>
-                        Configure maintenance windows to temporarily disable
-                        alerts during scheduled maintenance periods. When a
-                        maintenance window is active, alerts from this swarm
-                        will be suppressed.
-                      </>
-                    }
+                    label={t("Maintenance")}
+                    description={t(
+                      "Configure maintenance windows to temporarily disable alerts during scheduled maintenance periods. When a maintenance window is active, alerts from this swarm will be suppressed.",
+                    )}
                   >
                     <ConfigMaintenanceWindows
                       windows={values ?? []}

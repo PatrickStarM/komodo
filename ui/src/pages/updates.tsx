@@ -19,9 +19,11 @@ import { Types } from "komodo_client";
 import { keepPreviousData } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
+import { useT } from "@/lib/i18n";
 
 export default function Updates() {
-  useSetTitle("Updates");
+  const t = useT();
+  useSetTitle(t("Updates"));
   const [page, setPage] = useState(0);
   const [params, setParams] = useSearchParams();
   const { open: openDetails } = useUpdateDetails();
@@ -58,9 +60,9 @@ export default function Updates() {
 
   return (
     <Page
-      title="Updates"
+      title={t("Updates")}
       icon={ICONS.Update}
-      description="View historical updates"
+      description={t("View historical updates")}
     >
       <Stack>
         {/* QUERY */}
@@ -68,14 +70,14 @@ export default function Updates() {
           params={params}
           setParams={setParams}
           valueKey="operation"
-          valuePlaceholder="Select operation"
+          valuePlaceholder={t("Select operation")}
           values={operationsOf(type ?? undefined)}
           page={page}
           setPage={setPage}
           hasNextPage={!!updates?.next_page}
         >
           <LabelledSwitch
-            label="Hide No-ops"
+            label={t("Hide No-ops")}
             checked={hideNoOp}
             onCheckedChange={() => {
               const p = new URLSearchParams(params.toString());
@@ -90,7 +92,7 @@ export default function Updates() {
           data={updates?.updates ?? []}
           columns={[
             {
-              header: "Details",
+              header: t("Details"),
               cell: () => {
                 return (
                   <ActionIcon>
@@ -100,7 +102,7 @@ export default function Updates() {
               },
             },
             !params.get("id") && {
-              header: "Resource",
+              header: t("Resource"),
               cell: ({ row }) =>
                 row.original.target.type === "System" ? (
                   <SystemTarget />
@@ -112,14 +114,14 @@ export default function Updates() {
                 ),
             },
             {
-              header: "Operation",
+              header: t("Operation"),
               accessorKey: "operation",
               cell: ({ row }) => {
                 const more =
                   row.original.status === Types.UpdateStatus.InProgress
-                    ? "in progress"
+                    ? t("in progress")
                     : row.original.status === Types.UpdateStatus.Queued
-                      ? "queued"
+                      ? t("queued")
                       : undefined;
                 return (
                   <Group gap="xs" wrap="nowrap">
@@ -130,28 +132,28 @@ export default function Updates() {
               },
             },
             {
-              header: "Result",
+              header: t("Result"),
               cell: ({ row }) => {
                 const { success, status, no_op } = row.original;
                 const [intent, text] =
                   status !== Types.UpdateStatus.Complete
-                    ? (["None", "Processing"] as const)
+                    ? (["None", t("Processing")] as const)
                     : no_op
                       ? // The run found nothing to do.
-                        (["None", "No-op"] as const)
+                        (["None", t("No-op")] as const)
                       : success
-                        ? (["Good", "Success"] as const)
-                        : (["Critical", "Failed"] as const);
+                        ? (["Good", t("Success")] as const)
+                        : (["Critical", t("Failed")] as const);
                 return <StatusBadge intent={intent} text={text} />;
               },
             },
             {
-              header: "Start Time",
+              header: t("Start Time"),
               accessorFn: ({ start_ts }) =>
                 fmtDateWithMinutes(new Date(start_ts)),
             },
             {
-              header: "Operator",
+              header: t("Operator"),
               accessorKey: "operator",
               cell: ({ row }) => (
                 <UserAvatar userId={row.original.operator} fz="md" />

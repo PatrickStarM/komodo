@@ -15,6 +15,7 @@ import { Section, SectionProps } from "mogh_ui";
 import { Button, Group, Loader } from "@mantine/core";
 import { notifications } from "@mantine/notifications";
 import { useRef, useState } from "react";
+import { useT } from "@/lib/i18n";
 
 export interface SwarmConfigEditProps extends SectionProps {
   swarm: string;
@@ -26,6 +27,7 @@ export default function SwarmConfigEditSection({
   config,
   ...sectionProps
 }: SwarmConfigEditProps) {
+  const t = useT();
   const [{ edit }, setEdit] = useLocalDraft<{ edit: string | undefined }>({
     key: `swarm-${swarm}-config-${config}-edit-v2`,
     defaultValue: { edit: undefined },
@@ -60,26 +62,29 @@ export default function SwarmConfigEditSection({
     const update = await rotate({ swarm, config: name, data: rotated });
     // The rotation runs after this answers, and updates every service
     // using the config: keep the draft until it is done.
-    notifications.show({ message: "Rotating config..." });
+    notifications.show({ message: t("Rotating config...") });
     setRotating(true);
     waitForUpdate(update)
       .then((done) => {
         if (done.success) {
-          notifications.show({ message: "Config rotated.", color: "green" });
+          notifications.show({ message: t("Config rotated."), color: "green" });
           // Unless edited again meanwhile.
           if (editRef.current === rotated) setEdit({ edit: undefined });
           refetch();
         } else {
           notifications.show({
-            message:
+            message: t(
               "Failed to rotate config, see the Update for details. The draft is kept to try again.",
+            ),
             color: "red",
           });
         }
       })
       .catch((e) =>
         notifications.show({
-          message: `Failed to follow the rotation: ${requestErrorMessage(e)}`,
+          message: t("Failed to follow the rotation: {error}", {
+            error: requestErrorMessage(e),
+          }),
           color: "red",
         }),
       )
@@ -91,9 +96,11 @@ export default function SwarmConfigEditSection({
       isPending={isPending}
       error={
         isError
-          ? "Failed to inspect swarm config."
+          ? t("Failed to inspect swarm config.")
           : !inspect
-            ? `No swarm config found with given name: ${config}`
+            ? t("No swarm config found with given name: {name}", {
+                name: config,
+              })
             : undefined
       }
       actions={
@@ -111,7 +118,7 @@ export default function SwarmConfigEditSection({
               leftSection={<ICONS.History size="1rem" />}
               w={100}
             >
-              Reset
+              {t("Reset")}
             </Button>
             <ConfirmUpdate
               original={{ contents: data }}
@@ -127,7 +134,7 @@ export default function SwarmConfigEditSection({
       {...sectionProps}
     >
       <MonacoEditor
-        value={edit ?? data ?? "Failed to retrieve config data"}
+        value={edit ?? data ?? t("Failed to retrieve config data")}
         language={language}
         onValueChange={(edit) => setEdit({ edit })}
         readOnly={!canExecute}

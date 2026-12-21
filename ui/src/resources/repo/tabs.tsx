@@ -5,10 +5,12 @@ import { repoStateIntention } from "@/lib/color";
 import RepoConfig from "./config";
 import { useRead } from "@/lib/hooks";
 import RepoLinkedResourcesSection from "./resources";
+import { useT } from "@/lib/i18n";
 
 type RepoTabsView = "Config" | "Resources";
 
 export default function RepoTabs({ id }: { id: string }) {
+  const t = useT();
   const info = useRepo(id)?.info;
   const stacks = useRead("ListStacks", {
     query: { specific: { linked_repos: [id] } },
@@ -35,11 +37,13 @@ export default function RepoTabs({ id }: { id: string }) {
   const tabs: ViewTab<RepoTabsView>[] = [
     {
       value: "Config",
+      label: t("Config"),
       icon: ICONS.Config,
       render: (selector) => <RepoConfig id={id} titleOther={selector} />,
     },
     {
       value: "Resources",
+      label: t("Resources"),
       icon: ICONS.Resources,
       disabled: noResources,
       render: (selector) => (

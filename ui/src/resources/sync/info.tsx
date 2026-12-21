@@ -11,6 +11,7 @@ import { Section } from "mogh_ui";
 import { Group, Text } from "@mantine/core";
 import { DividedChildren } from "mogh_ui";
 import { RemoteFileCard, RemoteFileErrorCard } from "../remote-file";
+import { useT } from "@/lib/i18n";
 
 export default function ResourceSyncInfo({
   id,
@@ -19,6 +20,7 @@ export default function ResourceSyncInfo({
   id: string;
   titleOther: ReactNode;
 }) {
+  const t = useT();
   const [edits, setEdits] = useLocalDraft<Record<string, string | undefined>>(
     { key: `sync-${id}-edits-v1`, defaultValue: {} },
   );
@@ -32,8 +34,8 @@ export default function ResourceSyncInfo({
       onSuccess: (res) => {
         notifications.show({
           message: res.success
-            ? "Contents written."
-            : "Failed to write contents.",
+            ? t("Contents written.")
+            : t("Failed to write contents."),
           color: res.success ? "green" : "red",
         });
       },
@@ -91,12 +93,12 @@ export default function ResourceSyncInfo({
                 <DividedChildren ff="monospace">
                   {content.resource_path && (
                     <Group gap="xs">
-                      <Text c="dimmed">Folder:</Text>
+                      <Text c="dimmed">{t("Folder:")}</Text>
                       {content.resource_path}
                     </Group>
                   )}
                   <Group gap="xs">
-                    <Text c="dimmed">File:</Text>
+                    <Text c="dimmed">{t("File:")}</Text>
                     {content.path}
                   </Group>
                 </DividedChildren>

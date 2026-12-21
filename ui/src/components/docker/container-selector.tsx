@@ -8,6 +8,7 @@ import {
 } from "@mantine/core";
 import { Types } from "komodo_client";
 import { useRead } from "@/lib/hooks";
+import { useT } from "@/lib/i18n";
 import {
   SearchPicker,
   filterBySplit,
@@ -42,6 +43,7 @@ export default function ContainerSelector({
   clearable,
   ...comboboxProps
 }: ContainerSelectorProps) {
+  const t = useT();
   const containers = useRead("ListContainers", {
     server: serverId,
   }).data?.filter((container) => !state || container.state === state);
@@ -66,7 +68,7 @@ export default function ContainerSelector({
       }}
       onClear={clearable ? () => onSelect?.("") : undefined}
       canClear={!!selected}
-      clearLabel="Clear the container"
+      clearLabel={t("Clear the container")}
       disabled={disabled}
       empty={filtered.length === 0}
       target={
@@ -79,7 +81,7 @@ export default function ContainerSelector({
           <Group gap="xs" wrap="nowrap">
             <DOCKER_LINK_ICONS.Container serverId={serverId} name={selected} />
             <Text className="text-ellipsis">
-              {name || (placeholder ?? "Select container")}
+              {name || (placeholder ?? t("Select container"))}
             </Text>
           </Group>
         </Button>

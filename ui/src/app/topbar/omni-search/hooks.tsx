@@ -6,6 +6,7 @@ import {
   useUser,
 } from "@/lib/hooks";
 import { ICONS } from "@/lib/icons";
+import { translate, useT } from "@/lib/i18n";
 import { termMatchesTypeKeyword, usableResourcePath } from "@/lib/utils";
 import { containerLink, stackServiceLink, terminalLink } from "@/lib/links";
 import { RESOURCE_TARGETS, ResourceComponents } from "@/resources";
@@ -29,6 +30,7 @@ const ITEM_LIMIT = 7;
 export const [spotlightStore, spotlight] = createSpotlight();
 
 export function useOmniSearch(opened: boolean) {
+  const t = useT();
   const navigate = useNavigate();
   const nav = useCallback(
     (to: string) => {
@@ -116,7 +118,7 @@ export function useOmniSearch(opened: boolean) {
         actions: [
           {
             id: "Dashboard",
-            label: "Dashboard",
+            label: t("Dashboard"),
             leftSection: <ICONS.Dashboard size="1.3rem" />,
             onClick: () => nav("/"),
           },
@@ -126,7 +128,7 @@ export function useOmniSearch(opened: boolean) {
             const Components = ResourceComponents[_type];
             return {
               id: type + "s",
-              label: type + "s",
+              label: t(type + "s"),
               leftSection: <Components.Icon size="1.3rem" />,
               onClick: () => {
                 if (type === "Builder" || type === "Alerter") {
@@ -141,31 +143,31 @@ export function useOmniSearch(opened: boolean) {
 
           {
             id: "Containers",
-            label: "Containers",
+            label: t("Containers"),
             leftSection: <ICONS.Container size="1.3rem" />,
             onClick: () => nav("/containers"),
           },
           {
             id: "Terminals",
-            label: "Terminals",
+            label: t("Terminals"),
             leftSection: <ICONS.Terminal size="1.3rem" />,
             onClick: () => nav("/terminals"),
           },
           {
             id: "Stats",
-            label: "Stats",
+            label: t("Stats"),
             leftSection: <ICONS.Stats size="1.3rem" />,
             onClick: () => nav("/stats"),
           },
           {
             id: "Schedules",
-            label: "Schedules",
+            label: t("Schedules"),
             leftSection: <ICONS.Schedule size="1.3rem" />,
             onClick: () => nav("/schedules"),
           },
           {
             id: "Variables",
-            label: "Variables",
+            label: t("Variables"),
             leftSection: <ICONS.Variable size="1.3rem" />,
             onClick: () => {
               setSettingsView("Variables");
@@ -174,7 +176,7 @@ export function useOmniSearch(opened: boolean) {
           },
           user?.admin && {
             id: "Users",
-            label: "Users",
+            label: t("Users"),
             leftSection: <ICONS.User size="1.3rem" />,
             onClick: () => {
               setSettingsView("Users");
@@ -183,7 +185,7 @@ export function useOmniSearch(opened: boolean) {
           },
           user?.admin && {
             id: "Onboard",
-            label: "Onboard",
+            label: t("Onboard"),
             leftSection: <ICONS.OnboardingKey size="1.3rem" />,
             onClick: () => {
               setSettingsView("Onboard");
@@ -192,7 +194,7 @@ export function useOmniSearch(opened: boolean) {
           },
         ].filter((item) => {
           if (!item) return;
-          const label = item.label.toLowerCase();
+          const label = `${item.label} ${item.id}`.toLowerCase();
           return (
             searchTerms.length === 0 ||
             searchTerms.every((term) => label.includes(term))
@@ -206,7 +208,7 @@ export function useOmniSearch(opened: boolean) {
         const typeKeyword = type.toLowerCase() + "s";
         const Components = ResourceComponents[_type];
         return {
-          group: type + "s",
+          group: t(type + "s"),
           actions:
             resources[_type]
               ?.filter((resource) => {
@@ -239,9 +241,9 @@ export function useOmniSearch(opened: boolean) {
                     <TemplateMarker type={_type} />
                   ),
                   description: info.swarm_id
-                    ? "Swarm: " + info.swarm_name
+                    ? t("Swarm: {name}", { name: info.swarm_name ?? "" })
                     : info.server_id
-                      ? "Server: " + info.server_name
+                      ? t("Server: {name}", { name: info.server_name ?? "" })
                       : undefined,
                 };
               }) ?? [],
@@ -249,7 +251,7 @@ export function useOmniSearch(opened: boolean) {
       }),
 
       {
-        group: "Services",
+        group: t("Services"),
         actions:
           services?.map((service) => {
             const intention = service?.swarm_service?.State
@@ -262,7 +264,9 @@ export function useOmniSearch(opened: boolean) {
             return {
               id: service.stack_id + " " + service.service,
               label: service.service,
-              description: "Stack: " + service.stack_name,
+              description: t("Stack: {name}", {
+                name: service.stack_name ?? "",
+              }),
               onClick: () =>
                 nav(stackServiceLink(service.stack_id, service.service)),
               leftSection: <ICONS.Service size="1.3rem" color={color} />,
@@ -271,12 +275,14 @@ export function useOmniSearch(opened: boolean) {
       },
 
       {
-        group: "Containers",
+        group: t("Containers"),
         actions:
           containers?.map((container) => ({
             id: (container.server_id ?? "") + " " + container.name,
             label: container.name,
-            description: "Server: " + container.server_name,
+            description: t("Server: {name}", {
+              name: container.server_name ?? "",
+            }),
             onClick: () =>
               nav(containerLink(container.server_id ?? "", container.name)),
             leftSection: (
@@ -290,7 +296,7 @@ export function useOmniSearch(opened: boolean) {
       },
 
       {
-        group: "Terminals",
+        group: t("Terminals"),
         actions:
           terminals?.map((terminal) => ({
             id: JSON.stringify(terminal.target) + " " + terminal.name,
@@ -313,6 +319,7 @@ export function useOmniSearch(opened: boolean) {
     user,
     nav,
     setSettingsView,
+    t,
   ]);
 
   useEffect(() => {
@@ -368,14 +375,18 @@ function terminalTargetDescription(
 ) {
   switch (target.type) {
     case "Server":
-      return "Server: " + target_name;
+      return translate("Server: {name}", { name: target_name ?? "" });
     case "Container":
-      return (
-        "Server: " + target_name + ", Container: " + target.params.container
-      );
+      return translate("Server: {name}, Container: {container}", {
+        name: target_name ?? "",
+        container: target.params.container,
+      });
     case "Stack":
-      return "Stack: " + target_name + ", Service: " + target.params.service;
+      return translate("Stack: {name}, Service: {service}", {
+        name: target_name ?? "",
+        service: target.params.service ?? "",
+      });
     case "Deployment":
-      return "Deployment: " + target_name;
+      return translate("Deployment: {name}", { name: target_name ?? "" });
   }
 }

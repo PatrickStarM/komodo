@@ -9,6 +9,7 @@ import { ServerLoadAverage } from "./load-average";
 import ServerNetworkUsage from "./network-usage";
 import { Clock } from "lucide-react";
 import { ServerRamUsage } from "./ram";
+import { useT } from "@/lib/i18n";
 
 export default function ServerCurrentStats({
   id,
@@ -17,16 +18,17 @@ export default function ServerCurrentStats({
   id: string;
   stats: Types.SystemStats | undefined;
 }) {
+  const t = useT();
   const server = useFullServer(id);
   const usedDisk = stats?.disks.reduce((acc, curr) => acc + curr.used_gb, 0);
   const totalDisk = stats?.disks.reduce((acc, curr) => acc + curr.total_gb, 0);
   return (
-    <Section title="Current" icon={<Clock size="1.3rem" />}>
+    <Section title={t("Current")} icon={<Clock size="1.3rem" />}>
       <Group align="stretch">
         <ServerLoadAverage id={id} stats={stats} />
         <Stack w={{ base: "100%", lg: "auto" }}>
           <StatBar
-            title="CPU Usage"
+            title={t("CPU Usage")}
             icon={<ICONS.Cpu size="1.3rem" />}
             percentage={stats?.cpu_perc}
             warning={server?.config?.cpu_warning}
@@ -37,13 +39,13 @@ export default function ServerCurrentStats({
         </Stack>
         <Stack w={{ base: "100%", lg: "auto" }}>
           <StatBar
-            title="Disk Usage"
+            title={t("Disk Usage")}
             icon={<ICONS.Disk size="1.3rem" />}
             description={
               !!totalDisk && (
                 <>
-                  <b>{(usedDisk ?? 0).toFixed(1)} GB</b> of{" "}
-                  <b>{totalDisk.toFixed(1)} GB</b> in use
+                  <b>{(usedDisk ?? 0).toFixed(1)} GB</b> {t("of")}{" "}
+                  <b>{totalDisk.toFixed(1)} GB</b> {t("in use")}
                 </>
               )
             }

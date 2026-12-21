@@ -32,6 +32,7 @@ import { CheckCircle } from "lucide-react";
 import { FC, useEffect, useMemo, useState } from "react";
 import { quote as shellQuote } from "shell-quote";
 import TagMultiSelector from "@/components/tags/multi-selector";
+import { useT } from "@/lib/i18n";
 
 export type ExecutionType = Types.Execution["type"];
 
@@ -108,13 +109,18 @@ function ExecutionParamsJson({
   setParams,
   disabled,
 }: ExecutionEditorProps & { type: ExecutionType }) {
+  const t = useT();
   return (
     <JsonObjectEditor
-      title={`${fmtUpperCamelcase(type)} (JSON)`}
-      note="There is no editor for this execution here, its params are shown as JSON."
+      title={t("{type} (JSON)", { type: fmtUpperCamelcase(type) })}
+      note={t(
+        "There is no editor for this execution here, its params are shown as JSON.",
+      )}
       // Not labelled with the params: they can hold secrets (eg.
       // `CreateSwarmSecret`).
-      buttonLabel={`${disabled ? "View" : "Edit"} Params (JSON)`}
+      buttonLabel={
+        disabled ? t("View Params (JSON)") : t("Edit Params (JSON)")
+      }
       value={params}
       onUpdate={(params) => setParams(params as Types.Execution["params"])}
       disabled={disabled}
@@ -143,6 +149,7 @@ function JsonObjectEditor({
   onUpdate: (value: Record<string, unknown>) => void;
   disabled: boolean;
 }) {
+  const t = useT();
   const [opened, { open, close }] = useDisclosure();
   const [text, setText] = useState("");
   const [error, setError] = useState<string>();
@@ -151,11 +158,15 @@ function JsonObjectEditor({
     try {
       parsed = JSON.parse(text);
     } catch (e) {
-      setError(`Invalid JSON: ${e instanceof Error ? e.message : e}`);
+      setError(
+        t("Invalid JSON: {error}", {
+          error: e instanceof Error ? e.message : String(e),
+        }),
+      );
       return;
     }
     if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
-      setError("This must be a JSON object");
+      setError(t("This must be a JSON object"));
       return;
     }
     onUpdate(parsed as Record<string, unknown>);
@@ -195,7 +206,7 @@ function JsonObjectEditor({
                 leftSection={<CheckCircle size="1rem" />}
                 onClick={update}
               >
-                Update
+                {t("Update")}
               </Button>
             </Group>
           )}
@@ -277,28 +288,31 @@ function batchEditor<T extends ProcedureMinExecutionType>(
     params,
     setParams,
     disabled,
-  }: SharedEditorProps<{ pattern?: string; tags?: string[] }>) => (
-    <Group>
-      <TextUpdateModal
-        title={`Match ${noun}`}
-        value={
-          params.pattern ||
-          `# Match ${noun} by name, id, wildcard, or \\regex\\.\n`
-        }
-        onUpdate={(pattern) => setParams({ ...params, pattern })}
-        disabled={disabled}
-        useMonaco
-        monacoLanguage="string_list"
-      />
-      <TagMultiSelector
-        title="Match Tags"
-        value={params.tags ?? []}
-        onChange={(tags) => setParams({ ...params, tags })}
-        disabled={disabled}
-        useName
-      />
-    </Group>
-  );
+  }: SharedEditorProps<{ pattern?: string; tags?: string[] }>) => {
+    const t = useT();
+    return (
+      <Group>
+        <TextUpdateModal
+          title={t("Match {noun}", { noun: t(noun) })}
+          value={
+            params.pattern ||
+            `# Match ${noun} by name, id, wildcard, or \\regex\\.\n`
+          }
+          onUpdate={(pattern) => setParams({ ...params, pattern })}
+          disabled={disabled}
+          useMonaco
+          monacoLanguage="string_list"
+        />
+        <TagMultiSelector
+          title={t("Match Tags")}
+          value={params.tags ?? []}
+          onChange={(tags) => setParams({ ...params, tags })}
+          disabled={disabled}
+          useName
+        />
+      </Group>
+    );
+  };
   return {
     params: { pattern: "", tags: [] },
     Component,
@@ -316,6 +330,7 @@ function StackServicesEditor({
   setParams,
   disabled,
 }: SharedEditorProps<{ stack?: string; services?: string[] }>) {
+  const t = useT();
   const allServices = useRead(
     "ListStackServices",
     { stack: params.stack ?? "" },
@@ -337,7 +352,9 @@ function StackServicesEditor({
       />
       <MultiSelect
         leftSection={<ICONS.Service size="1rem" />}
-        placeholder={params.services?.length ? undefined : "All services"}
+        placeholder={
+          params.services?.length ? undefined : t("All services")
+        }
         value={params.services ?? []}
         data={allServices ?? []}
         onChange={(services) => setParams({ ...params, services })}
@@ -346,7 +363,7 @@ function StackServicesEditor({
         searchable
         clearable
         disabled={disabled}
-        aria-label="Services"
+        aria-label={t("Services")}
       />
     </Group>
   );
@@ -414,23 +431,26 @@ export const PROCEDURE_EXECUTIONS: ProcedureExecutions = {
   // Action
   RunAction: {
     params: { action: "", args: {} },
-    Component: ({ params, setParams, disabled }) => (
-      <Group>
-        <ResourceSelector
-          type="Action"
-          selected={params.action}
-          onSelect={(action) => setParams({ ...params, action })}
-          disabled={disabled}
-        />
-        <JsonObjectEditor
-          title="Action Arguments (JSON)"
-          buttonLabel="Arguments"
-          value={params.args}
-          onUpdate={(args) => setParams({ ...params, args })}
-          disabled={disabled}
-        />
-      </Group>
-    ),
+    Component: ({ params, setParams, disabled }) => {
+      const t = useT();
+      return (
+        <Group>
+          <ResourceSelector
+            type="Action"
+            selected={params.action}
+            onSelect={(action) => setParams({ ...params, action })}
+            disabled={disabled}
+          />
+          <JsonObjectEditor
+            title={t("Action Arguments (JSON)")}
+            buttonLabel={t("Arguments")}
+            value={params.args}
+            onUpdate={(args) => setParams({ ...params, args })}
+            disabled={disabled}
+          />
+        </Group>
+      );
+    },
   },
   BatchRunAction: batchEditor<"BatchRunAction">("actions"),
   // Build
@@ -498,6 +518,7 @@ export const PROCEDURE_EXECUTIONS: ProcedureExecutions = {
       pull: undefined,
     },
     Component: ({ params, setParams, disabled }) => {
+      const t = useT();
       const [opened, { open, close }] = useDisclosure();
       // local mirrors to allow cancel without committing
       const [stack, setStack] = useState(params.stack ?? "");
@@ -566,18 +587,18 @@ export const PROCEDURE_EXECUTIONS: ProcedureExecutions = {
 
       return (
         <>
-          <Button onClick={open}>Configure</Button>
+          <Button onClick={open}>{t("Configure")}</Button>
 
           <Modal
             opened={opened}
             onClose={close}
-            title="Run Stack Service"
+            title={t("Run Stack Service")}
             size="lg"
           >
             <Stack gap="lg">
               <SimpleGrid cols={{ base: 1, sm: 2 }}>
                 <Stack gap="0">
-                  <Text>Stack</Text>
+                  <Text>{t("Stack")}</Text>
                   <ResourceSelector
                     type="Stack"
                     selected={stack}
@@ -589,7 +610,7 @@ export const PROCEDURE_EXECUTIONS: ProcedureExecutions = {
                 </Stack>
 
                 <Stack gap="0">
-                  <Text>Service</Text>
+                  <Text>{t("Service")}</Text>
                   <StackServiceSelector
                     stackId={stack}
                     selected={service}
@@ -602,11 +623,11 @@ export const PROCEDURE_EXECUTIONS: ProcedureExecutions = {
               </SimpleGrid>
 
               <Stack gap="0">
-                <Text>Command</Text>
+                <Text>{t("Command")}</Text>
                 {/* Multiline, so a saved argument with a newline (eg. a
                     `sh -c` script) shows and saves as it is. */}
                 <Textarea
-                  placeholder="Enter command (Optional)"
+                  placeholder={t("Enter command (Optional)")}
                   value={commandText}
                   onChange={(e) => setCommand(e.target.value)}
                   disabled={disabled}
@@ -616,15 +637,14 @@ export const PROCEDURE_EXECUTIONS: ProcedureExecutions = {
                   error={parsedCommand.error}
                 />
                 <Text size="sm" c="dimmed" mt="0.25rem">
-                  Split into arguments like a shell does, but nothing is
-                  expanded: <Code>$VAR</Code>, <Code>*</Code> and <Code>#</Code>{" "}
-                  are passed as written. No shell runs the command, use eg.{" "}
-                  <Code>sh -c '...'</Code> for one.
+                  {t(
+                    "Split into arguments like a shell does, but nothing is expanded: $VAR, * and # are passed as written. No shell runs the command, use eg. sh -c '...' for one.",
+                  )}
                 </Text>
                 {!!parsedCommand.args?.length && (
                   <Group gap="0.3rem" mt="0.4rem">
                     <Text size="sm" c="dimmed">
-                      Arguments:
+                      {t("Arguments:")}
                     </Text>
                     {parsedCommand.args.map((arg, i) => (
                       <Code key={i} style={{ whiteSpace: "pre-wrap" }}>
@@ -637,18 +657,18 @@ export const PROCEDURE_EXECUTIONS: ProcedureExecutions = {
 
               <SimpleGrid cols={{ base: 1, sm: 2 }}>
                 <Stack gap="0">
-                  <Text>Working Directory</Text>
+                  <Text>{t("Working Directory")}</Text>
                   <TextInput
-                    placeholder="/work/dir (Optional)"
+                    placeholder={t("/work/dir (Optional)")}
                     value={workdir}
                     onChange={(e) => setWorkdir(e.target.value)}
                     disabled={disabled}
                   />
                 </Stack>
                 <Stack gap="0">
-                  <Text>User</Text>
+                  <Text>{t("User")}</Text>
                   <TextInput
-                    placeholder="uid:gid or user (Optional)"
+                    placeholder={t("uid:gid or user (Optional)")}
                     value={user}
                     onChange={(e) => setUser(e.target.value)}
                     disabled={disabled}
@@ -657,9 +677,9 @@ export const PROCEDURE_EXECUTIONS: ProcedureExecutions = {
               </SimpleGrid>
 
               <Stack gap="0">
-                <Text>Entrypoint</Text>
+                <Text>{t("Entrypoint")}</Text>
                 <TextInput
-                  placeholder="Custom entrypoint (Optional)"
+                  placeholder={t("Custom entrypoint (Optional)")}
                   value={entrypoint}
                   onChange={(e) => setEntrypoint(e.target.value)}
                   disabled={disabled}
@@ -667,10 +687,11 @@ export const PROCEDURE_EXECUTIONS: ProcedureExecutions = {
               </Stack>
 
               <Stack gap="0">
-                <Text>Extra Env</Text>
+                <Text>{t("Extra Env")}</Text>
                 <Text size="sm" c="dimmed">
-                  One <Code>KEY=value</Code> per line, the value as written
-                  (quotes included).
+                  {t(
+                    "One KEY=value per line, the value as written (quotes included).",
+                  )}
                 </Text>
                 <MonacoEditor
                   value={envText}
@@ -681,7 +702,7 @@ export const PROCEDURE_EXECUTIONS: ProcedureExecutions = {
               </Stack>
 
               <Stack gap="0">
-                <Text>Options</Text>
+                <Text>{t("Options")}</Text>
                 <SimpleGrid
                   cols={{ base: 1, sm: 2 }}
                   className="accent-hover-light"
@@ -690,7 +711,7 @@ export const PROCEDURE_EXECUTIONS: ProcedureExecutions = {
                   style={{ placeItems: "center" }}
                 >
                   <EnableSwitch
-                    label="No TTY"
+                    label={t("No TTY")}
                     checked={no_tty}
                     onCheckedChange={setNoTty}
                     disabled={disabled}
@@ -700,7 +721,7 @@ export const PROCEDURE_EXECUTIONS: ProcedureExecutions = {
                     }}
                   />
                   <EnableSwitch
-                    label="No Dependencies"
+                    label={t("No Dependencies")}
                     checked={no_deps}
                     onCheckedChange={setNoDeps}
                     disabled={disabled}
@@ -710,7 +731,7 @@ export const PROCEDURE_EXECUTIONS: ProcedureExecutions = {
                     }}
                   />
                   <EnableSwitch
-                    label="Detach"
+                    label={t("Detach")}
                     checked={detach}
                     onCheckedChange={setDetach}
                     disabled={disabled}
@@ -720,7 +741,7 @@ export const PROCEDURE_EXECUTIONS: ProcedureExecutions = {
                     }}
                   />
                   <EnableSwitch
-                    label="Service Ports"
+                    label={t("Service Ports")}
                     checked={service_ports}
                     onCheckedChange={setServicePorts}
                     disabled={disabled}
@@ -730,7 +751,7 @@ export const PROCEDURE_EXECUTIONS: ProcedureExecutions = {
                     }}
                   />
                   <EnableSwitch
-                    label="Pull Image"
+                    label={t("Pull Image")}
                     checked={pull}
                     onCheckedChange={setPull}
                     disabled={disabled}
@@ -748,7 +769,7 @@ export const PROCEDURE_EXECUTIONS: ProcedureExecutions = {
                   leftSection={<CheckCircle />}
                   disabled={parsedCommand.error !== undefined}
                 >
-                  Confirm
+                  {t("Confirm")}
                 </Button>
               )}
             </Stack>
@@ -808,16 +829,19 @@ export const PROCEDURE_EXECUTIONS: ProcedureExecutions = {
     params: { skip_auto_update: false },
     // A labelled switch (keyboard and screen readers reach it), it was
     // a Switch without onChange in a clickable group.
-    Component: ({ params, setParams, disabled }) => (
-      <Switch
-        label="Skip redeploy"
-        checked={!!params.skip_auto_update}
-        onChange={(e) =>
-          setParams({ ...params, skip_auto_update: e.currentTarget.checked })
-        }
-        disabled={disabled}
-      />
-    ),
+    Component: ({ params, setParams, disabled }) => {
+      const t = useT();
+      return (
+        <Switch
+          label={t("Skip redeploy")}
+          checked={!!params.skip_auto_update}
+          onChange={(e) =>
+            setParams({ ...params, skip_auto_update: e.currentTarget.checked })
+          }
+          disabled={disabled}
+        />
+      );
+    },
   },
   RotateAllServerKeys: {
     params: {},
@@ -825,17 +849,20 @@ export const PROCEDURE_EXECUTIONS: ProcedureExecutions = {
   },
   RotateCoreKeys: {
     params: {},
-    Component: ({ params, setParams, disabled }) => (
-      <Switch
-        label="Force"
-        labelPosition="left"
-        checked={!!params.force}
-        onChange={(e) =>
-          setParams({ ...params, force: e.currentTarget.checked })
-        }
-        disabled={disabled}
-      />
-    ),
+    Component: ({ params, setParams, disabled }) => {
+      const t = useT();
+      return (
+        <Switch
+          label={t("Force")}
+          labelPosition="left"
+          checked={!!params.force}
+          onChange={(e) =>
+            setParams({ ...params, force: e.currentTarget.checked })
+          }
+          disabled={disabled}
+        />
+      );
+    },
   },
   RotateEncryptionKey: {
     params: {},
@@ -845,11 +872,12 @@ export const PROCEDURE_EXECUTIONS: ProcedureExecutions = {
   SendAlert: {
     params: { message: "" },
     Component: ({ params, setParams, disabled }) => {
+      const t = useT();
       const admin = !!useUser().data?.admin;
       return (
         <Group>
           <Select
-            aria-label="Alert level"
+            aria-label={t("Alert level")}
             value={params.level ?? Types.SeverityLevel.Ok}
             onChange={(level) =>
               level &&
@@ -860,25 +888,25 @@ export const PROCEDURE_EXECUTIONS: ProcedureExecutions = {
             w={130}
           />
           <TextUpdateModal
-            title="Alert message"
+            title={t("Alert message")}
             value={params.message}
-            placeholder="Configure custom alert message"
+            placeholder={t("Configure custom alert message")}
             onUpdate={(message) => setParams({ ...params, message })}
             disabled={disabled}
             useMonaco
             monacoLanguage={undefined}
           />
           <TextUpdateModal
-            title="Alert details"
+            title={t("Alert details")}
             value={params.details}
-            placeholder="Optional details"
+            placeholder={t("Optional details")}
             onUpdate={(details) => setParams({ ...params, details })}
             disabled={disabled}
             useMonaco
             monacoLanguage={undefined}
             target={(open) => (
               <Button variant="outline" onClick={open}>
-                Details
+                {t("Details")}
               </Button>
             )}
           />
@@ -888,7 +916,9 @@ export const PROCEDURE_EXECUTIONS: ProcedureExecutions = {
             value={params.alerters ?? []}
             onChange={(alerters) => setParams({ ...params, alerters })}
             placeholder={
-              admin ? "Alerters with Custom alerts" : "Alerters to send to"
+              admin
+                ? t("Alerters with Custom alerts")
+                : t("Alerters to send to")
             }
             disabled={disabled}
             byId
@@ -896,7 +926,7 @@ export const PROCEDURE_EXECUTIONS: ProcedureExecutions = {
             // configure: Core refuses the save.
             error={
               sendAlertAlertersRequired(params.alerters, admin)
-                ? "Required"
+                ? t("Required")
                 : undefined
             }
           />
@@ -911,19 +941,22 @@ export const PROCEDURE_EXECUTIONS: ProcedureExecutions = {
     // isn't saved, and a focus / blur alone writes nothing (the hand
     // written field wrote the stage on every blur, took 1.5, which then
     // failed the save, and flagged the default 0 as invalid).
-    Component: ({ params, setParams, disabled }) => (
-      <ConfigNumberInput
-        value={params.duration_ms}
-        onValueChange={(duration_ms) => setParams({ ...params, duration_ms })}
-        min={0}
-        max={Number.MAX_SAFE_INTEGER}
-        allowDecimal={false}
-        rightSection="ms"
-        placeholder="Duration in milliseconds"
-        aria-label="Sleep duration in milliseconds"
-        disabled={disabled}
-        w={200}
-      />
-    ),
+    Component: ({ params, setParams, disabled }) => {
+      const t = useT();
+      return (
+        <ConfigNumberInput
+          value={params.duration_ms}
+          onValueChange={(duration_ms) => setParams({ ...params, duration_ms })}
+          min={0}
+          max={Number.MAX_SAFE_INTEGER}
+          allowDecimal={false}
+          rightSection={t("ms")}
+          placeholder={t("Duration in milliseconds")}
+          aria-label={t("Sleep duration in milliseconds")}
+          disabled={disabled}
+          w={200}
+        />
+      );
+    },
   },
 };

@@ -15,6 +15,7 @@ import { Types } from "komodo_client";
 import { ChevronsUpDown } from "lucide-react";
 import { fmtDate, useSearchCombobox } from "mogh_ui";
 import { parseVersion } from "@/lib/utils";
+import { useT } from "@/lib/i18n";
 
 export interface DeploymentImageConfigProps {
   image: Types.DeploymentImage | undefined;
@@ -27,6 +28,7 @@ export default function DeploymentImageConfig({
   setUpdate,
   disabled,
 }: DeploymentImageConfigProps) {
+  const t = useT();
   return (
     <Group>
       <ImageTypeSelector
@@ -91,7 +93,7 @@ export default function DeploymentImageConfig({
               },
             })
           }
-          placeholder="image name"
+          placeholder={t("image name")}
           disabled={disabled}
           w={{ base: 200, lg: 300, xl: 400 }}
         />
@@ -109,6 +111,7 @@ function ImageTypeSelector({
   onSelect: (type: Types.DeploymentImage["type"]) => void;
   disabled: boolean;
 }) {
+  const t = useT();
   return (
     <Select
       disabled={disabled}
@@ -116,7 +119,10 @@ function ImageTypeSelector({
       onChange={(selected) =>
         selected && onSelect(selected as Types.DeploymentImage["type"])
       }
-      data={["Image", "Build"]}
+      data={[
+        { value: "Image", label: t("Image") },
+        { value: "Build", label: t("Build") },
+      ]}
       w={100}
     />
   );
@@ -133,6 +139,7 @@ function BuildVersionSelector({
   selected: Types.Version | undefined;
   onSelect: (version: Types.Version) => void;
 }) {
+  const t = useT();
   const versions = useRead(
     "ListBuildVersions",
     { build: buildId!, limit: 50 },
@@ -166,11 +173,11 @@ function BuildVersionSelector({
           rightSection={<ChevronsUpDown size="0.9rem" />}
           disabled={disabled}
         >
-          {selected ? fmtVersion(selected) : "Latest"}
+          {selected ? fmtVersion(selected) : t("Latest")}
         </Button>
       }
     >
-      <Combobox.Option value="Latest">Latest</Combobox.Option>
+      <Combobox.Option value="Latest">{t("Latest")}</Combobox.Option>
       {filtered.map((v) => {
         const version = fmtVersion(v.version);
         return (

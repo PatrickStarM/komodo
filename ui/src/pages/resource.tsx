@@ -23,6 +23,7 @@ import { resourceTypeCrumb, usableResourcePath } from "@/lib/utils";
 import ResourceDescription from "@/resources/description";
 import ResourceNotFound from "@/resources/not-found";
 import NewResource from "@/resources/new";
+import { useT } from "@/lib/i18n";
 
 export default function Resource() {
   const type = useResourceParamType();
@@ -41,6 +42,7 @@ export default function Resource() {
 }
 
 function ResourceInner({ type, id }: { type: UsableResource; id: string }) {
+  const t = useT();
   const RC = ResourceComponents[type];
   // Same query as `useListItem` under the hood, so they share the cache entry.
   // Used to distinguish "still loading" from "resource doesn't exist".
@@ -85,7 +87,7 @@ function ResourceInner({ type, id }: { type: UsableResource; id: string }) {
         <PageBreadcrumbs
           items={[
             ...(SETTINGS_RESOURCES.includes(type)
-              ? [{ label: "Settings", to: "/settings" }]
+              ? [{ label: t("Settings"), to: "/settings" }]
               : []),
             resourceTypeCrumb(type),
             { label: resource.name },
@@ -132,6 +134,7 @@ function ResourceInner({ type, id }: { type: UsableResource; id: string }) {
 }
 
 function ResourceHeader({ type, id }: { type: UsableResource; id: string }) {
+  const t = useT();
   const RC = ResourceComponents[type];
   const resource = RC.useFull(id);
   const links = RC.useResourceLinks(resource);
@@ -184,7 +187,7 @@ function ResourceHeader({ type, id }: { type: UsableResource; id: string }) {
         <Group px="md" gap="sm">
           {!resource?.tags?.length && (
             <Text c="dimmed" fz="sm">
-              Tags:
+              {t("Tags:")}
             </Text>
           )}
           <ResourceTags

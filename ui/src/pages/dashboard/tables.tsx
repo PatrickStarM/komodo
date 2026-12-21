@@ -24,6 +24,7 @@ import DashboardNoResources from "./no-resources";
 import { ShowHideButton } from "mogh_ui";
 import { SearchInput } from "mogh_ui";
 import TemplateQuerySelector from "@/components/template-query-selector";
+import { resourceTypeLabel } from "@/lib/i18n";
 
 export default function DashboardTables() {
   const { search, setSearch, terms } = useDebouncedTermSearch();
@@ -122,7 +123,7 @@ function TableSection({
             <Link to={`/${usableResourcePath(type)}`} {...props} />
           )}
         >
-          {type + "s"}
+          {resourceTypeLabel(type, true)}
         </Text>
       }
       titleRight={

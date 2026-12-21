@@ -6,6 +6,7 @@ import { ICONS } from "@/lib/icons";
 import { Button, Combobox, ComboboxProps } from "@mantine/core";
 import { notifications } from "@mantine/notifications";
 import { useSearchCombobox } from "mogh_ui";
+import { useT } from "@/lib/i18n";
 
 export interface UserGroupAddUserProps extends ComboboxProps {
   groupId: string;
@@ -16,6 +17,7 @@ export default function UserGroupAddUser({
   position = "bottom-start",
   ...comboboxProps
 }: UserGroupAddUserProps) {
+  const t = useT();
   const picker = useSearchCombobox();
   const { search, combobox } = picker;
 
@@ -36,7 +38,7 @@ export default function UserGroupAddUser({
     onSuccess: () => {
       inv(["ListUserGroups"]);
       notifications.show({
-        message: "Added User to User Group",
+        message: t("Added User to User Group"),
         color: "green",
       });
     },
@@ -57,14 +59,14 @@ export default function UserGroupAddUser({
       }}
       {...comboboxProps}
       empty={filtered.length === 0}
-      searchPlaceholder="search..."
+      searchPlaceholder={t("search...")}
       target={
         <Button
           onClick={() => combobox.toggleDropdown()}
           leftSection={<ICONS.Add size="1rem" />}
           loading={isPending}
         >
-          Add User
+          {t("Add User")}
         </Button>
       }
     >

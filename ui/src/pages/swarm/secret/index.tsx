@@ -7,8 +7,10 @@ import { PageGuard } from "mogh_ui";
 import { Badge } from "@mantine/core";
 import { useParams } from "react-router-dom";
 import SwarmSecretTabs from "./tabs";
+import { useT } from "@/lib/i18n";
 
 export default function SwarmSecret() {
+  const t = useT();
   const { id: swarmId, secret: __secret } = useParams() as {
     id: string;
     secret: string;
@@ -26,7 +28,9 @@ export default function SwarmSecret() {
     (secret) => secret.ID === _secret || secret.Name === _secret,
   );
   const inUse = secret?.InUse;
-  useSetTitle(`${swarm?.name} | Secret | ${secret?.Name ?? "Unknown"}`);
+  useSetTitle(
+    `${swarm?.name} | ${t("Secret")} | ${secret?.Name ?? t("Unknown")}`,
+  );
 
   const intent = inUse ? "Good" : "Critical";
 
@@ -35,14 +39,16 @@ export default function SwarmSecret() {
       isPending={isPending}
       error={
         isError
-          ? "Failed to list swarm secrets."
+          ? t("Failed to list swarm secrets.")
           : !secret
-            ? `No swarm secret found with given name: ${_secret}`
+            ? t("No swarm secret found with given name: {name}", {
+                name: _secret,
+              })
             : undefined
       }
     >
       <ResourceSubPage
-        entityTypeName="Swarm Secret"
+        entityTypeName={t("Swarm Secret")}
         parentType="Swarm"
         parentId={swarmId}
         name={secret?.Name}
@@ -51,7 +57,7 @@ export default function SwarmSecret() {
         state={
           !inUse && (
             <Badge variant="filled" color="red">
-              Unused
+              {t("Unused")}
             </Badge>
           )
         }

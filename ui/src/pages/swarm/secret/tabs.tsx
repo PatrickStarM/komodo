@@ -8,6 +8,7 @@ import SwarmSecretServicesSection from "./services";
 import SwarmSecretTasksSection from "./tasks";
 import SwarmSecretEditSection from "./edit";
 import InspectSection from "@/components/inspect-section";
+import { useT } from "@/lib/i18n";
 
 type SwarmSecretTabsView = "Edit" | "Services" | "Tasks" | "Inspect";
 
@@ -22,6 +23,7 @@ export default function SwarmSecretTabs({
   secret,
   intent,
 }: SwarmSecretTabsProps) {
+  const t = useT();
   const { specificInspect } = usePermissions({
     type: "Swarm",
     id: swarm.id,
@@ -31,6 +33,7 @@ export default function SwarmSecretTabs({
   const tabs: ViewTab<SwarmSecretTabsView>[] = [
     {
       value: "Edit",
+      label: t("Edit"),
       icon: ICONS.Edit,
       render: (selector) => (
         <SwarmSecretEditSection
@@ -42,6 +45,7 @@ export default function SwarmSecretTabs({
     },
     {
       value: "Services",
+      label: t("Services"),
       icon: ICONS.SwarmService,
       render: (selector) => (
         <SwarmSecretServicesSection
@@ -54,6 +58,7 @@ export default function SwarmSecretTabs({
     },
     {
       value: "Tasks",
+      label: t("Tasks"),
       icon: ICONS.SwarmTask,
       render: (selector) => (
         <SwarmSecretTasksSection
@@ -66,6 +71,7 @@ export default function SwarmSecretTabs({
     },
     {
       value: "Inspect",
+      label: t("Inspect"),
       icon: ICONS.Inspect,
       disabled: !specificInspect,
       render: (selector) => (

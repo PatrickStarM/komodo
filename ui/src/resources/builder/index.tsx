@@ -12,6 +12,7 @@ import BuilderConfig from "./config";
 import BatchExecutions from "@/resources/batch-executions";
 import { useState } from "react";
 import { Group, Select } from "@mantine/core";
+import { translate, useT } from "@/lib/i18n";
 
 export function useBuilder(
   id: string | undefined,
@@ -42,12 +43,22 @@ export const BuilderComponents: RequiredResourceComponents<
       {},
       { refetchInterval: 10_000 },
     ).data;
-    return [{ intention: "Good", value: summary?.total ?? 0, title: "Total" }];
+    return [
+      {
+        intention: "Good",
+        value: summary?.total ?? 0,
+        title: translate("Total"),
+      },
+    ];
   },
 
-  Description: () => <>Build on your servers, or single-use AWS instances.</>,
+  Description: () => {
+    const t = useT();
+    return <>{t("Build on your servers, or single-use AWS instances.")}</>;
+  },
 
   New: () => {
+    const t = useT();
     const [type, setType] = useState<Types.BuilderConfig["type"]>("Server");
     return (
       // Empty params: Core fills in the defaults of the builder type.
@@ -60,12 +71,16 @@ export const BuilderComponents: RequiredResourceComponents<
         extraInputs={
           <Select
             w="100%"
-            label="Builder Type"
+            label={t("Builder Type")}
             value={type}
             onChange={(type) =>
               type && setType(type as Types.BuilderConfig["type"])
             }
-            data={["Server", "Url", "Aws"]}
+            data={[
+              { value: "Server", label: t("Server") },
+              { value: "Url", label: t("Url") },
+              { value: "Aws", label: t("Aws") },
+            ]}
           />
         }
       />

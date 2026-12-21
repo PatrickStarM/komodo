@@ -5,6 +5,7 @@ import { Box, Group, Text } from "@mantine/core";
 import { useNavigate } from "react-router-dom";
 import UserAddUserGroup from "./add-group";
 import { notifications } from "@mantine/notifications";
+import { useT } from "@/lib/i18n";
 
 export default function UserMemberGroups({
   userId,
@@ -14,6 +15,7 @@ export default function UserMemberGroups({
   /** For workload users, whose groups are defined by their rule. */
   readOnly?: boolean;
 }) {
+  const t = useT();
   const allGroups = useRead("ListUserGroups", {}).data;
   const groups = allGroups?.filter((group) => group.users?.includes(userId));
   const nav = useNavigate();
@@ -23,7 +25,7 @@ export default function UserMemberGroups({
     {
       onSuccess: () => {
         inv(["ListUserGroups"]);
-        notifications.show({ message: "Removed user from group" });
+        notifications.show({ message: t("Removed user from group") });
       },
     },
   );
@@ -32,7 +34,7 @@ export default function UserMemberGroups({
   }
   return (
     <Section
-      title="Groups"
+      title={t("Groups")}
       icon={<ICONS.UserGroup size="1.2rem" />}
       titleFz="h3"
       titleRight={
@@ -49,7 +51,7 @@ export default function UserMemberGroups({
           {groups?.map((group) => (
             <Group
               key={group._id?.$oid}
-              title={`User Group - ${group.name}`}
+              title={t("User Group - {name}", { name: group.name })}
               onClick={() => nav(`/user-groups/${group._id?.$oid}`)}
               className="accent-hover-light bordered-heavy"
               py="xs"
@@ -67,7 +69,7 @@ export default function UserMemberGroups({
                 <ConfirmIcon
                   variant="filled"
                   color="red"
-                  label="Remove from group"
+                  label={t("Remove from group")}
                   onClick={() => {
                     const groupId = group._id?.$oid;
                     if (groupId) remove({ user_group: groupId, user: userId });

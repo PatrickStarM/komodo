@@ -28,6 +28,7 @@ import ResourceHeader from "../header";
 import BatchExecutions from "@/resources/batch-executions";
 import NewResourceWithDeployTarget from "../new-with-deploy-target";
 import { hexColorByIntention } from "mogh_ui";
+import { useT } from "@/lib/i18n";
 
 export function useDeployment(
   id: string | undefined,
@@ -65,6 +66,7 @@ export const DeploymentComponents: RequiredResourceComponents<
   useResourceLinks: (deployment) => deployment?.config?.links,
 
   useDashboardSummaryData: () => {
+    const t = useT();
     const summary = useRead(
       "GetDeploymentsSummary",
       {},
@@ -79,30 +81,33 @@ export const DeploymentComponents: RequiredResourceComponents<
     const [running, stopped, unhealthy, unknown] = all;
     return [
       all.every((item) => item === 0) && {
-        title: "Not Deployed",
+        title: t("Not Deployed"),
         intention: "Neutral",
         value: summary?.not_deployed ?? 0,
       },
-      { intention: "Good", value: running, title: "Running" },
+      { intention: "Good", value: running, title: t("Running") },
       {
-        title: "Stopped",
+        title: t("Stopped"),
         intention: "Warning",
         value: stopped,
       },
       {
-        title: "Unhealthy",
+        title: t("Unhealthy"),
         intention: "Critical",
         value: unhealthy,
       },
       {
-        title: "Unknown",
+        title: t("Unknown"),
         intention: "Unknown",
         value: unknown,
       },
     ];
   },
 
-  Description: () => <>Deploy individual containers and swarm services.</>,
+  Description: () => {
+    const t = useT();
+    return <>{t("Deploy individual containers and swarm services.")}</>;
+  },
 
   New: (props) => <NewResourceWithDeployTarget type="Deployment" {...props} />,
 
@@ -164,6 +169,7 @@ export const DeploymentComponents: RequiredResourceComponents<
   },
   Info: {
     DeployTarget: ({ id }) => {
+      const t = useT();
       const info = useDeployment(id)?.info;
       const swarm = useSwarm(info?.swarm_id);
       const server = useServer(info?.server_id);
@@ -174,7 +180,7 @@ export const DeploymentComponents: RequiredResourceComponents<
       ) : (
         <Group gap="xs">
           <ICONS.Server size="1rem" />
-          <Text>Unknown</Text>
+          <Text>{t("Unknown")}</Text>
         </Group>
       );
     },

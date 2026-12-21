@@ -1,6 +1,7 @@
 import ContainerPorts from "@/components/docker/container-ports";
 import DockerResourceLink from "@/components/docker/link";
 import { containerStateIntention } from "@/lib/color";
+import { translate } from "@/lib/i18n";
 import { fmtContainerState } from "@/lib/formatting";
 import ResourceLink from "@/resources/link";
 import { ColumnDef } from "@tanstack/react-table";
@@ -52,7 +53,9 @@ export function containerColumns({
     {
       id: "Name",
       accessorKey: "name",
-      header: ({ column }) => <SortableHeader column={column} title="Name" />,
+      header: ({ column }) => (
+        <SortableHeader column={column} title={translate("Name")} />
+      ),
       cell: ({ row }) => (
         <DockerResourceLink
           type="Container"
@@ -64,7 +67,9 @@ export function containerColumns({
     withServer && {
       id: "Server",
       accessorKey: "server_id",
-      header: ({ column }) => <SortableHeader column={column} title="Server" />,
+      header: ({ column }) => (
+        <SortableHeader column={column} title={translate("Server")} />
+      ),
       cell: ({ row }) => (
         <ResourceLink type="Server" id={server(row.original)} />
       ),
@@ -72,7 +77,9 @@ export function containerColumns({
     {
       id: "State",
       accessorKey: "state",
-      header: ({ column }) => <SortableHeader column={column} title="State" />,
+      header: ({ column }) => (
+        <SortableHeader column={column} title={translate("State")} />
+      ),
       cell: ({ row }) => {
         const { state, health } = row.original;
         return (
@@ -86,7 +93,9 @@ export function containerColumns({
     {
       id: "Image",
       accessorKey: "image",
-      header: ({ column }) => <SortableHeader column={column} title="Image" />,
+      header: ({ column }) => (
+        <SortableHeader column={column} title={translate("Image")} />
+      ),
       cell: ({ row }) => (
         <DockerResourceLink
           type="Image"
@@ -100,7 +109,7 @@ export function containerColumns({
       id: "Networks",
       accessorKey: "networks.0",
       header: ({ column }) => (
-        <SortableHeader column={column} title="Networks" />
+        <SortableHeader column={column} title={translate("Networks")} />
       ),
       cell: ({ row }) =>
         (row.original.networks?.length ?? 0) > 0 ? (
@@ -134,7 +143,9 @@ export function containerColumns({
             return pa === pb ? 0 : pa > pb ? 1 : -1;
           }
         : undefined,
-      header: ({ column }) => <SortableHeader column={column} title="Ports" />,
+      header: ({ column }) => (
+        <SortableHeader column={column} title={translate("Ports")} />
+      ),
       cell: ({ row }) => (
         <ContainerPorts
           ports={row.original.ports ?? []}
@@ -146,7 +157,7 @@ export function containerColumns({
       id: "Volumes",
       accessorKey: "volumes.0",
       header: ({ column }) => (
-        <SortableHeader column={column} title="Volumes" />
+        <SortableHeader column={column} title={translate("Volumes")} />
       ),
       cell: ({ row }) => (
         <DividedChildren wrap="nowrap" gap="xs">

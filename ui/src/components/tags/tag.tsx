@@ -1,4 +1,5 @@
 import { Badge, BadgeProps, Loader } from "@mantine/core";
+import { useT } from "@/lib/i18n";
 import { Types } from "komodo_client";
 import { ReactNode } from "react";
 
@@ -21,6 +22,7 @@ export default function Tag({
   py = "0.3rem",
   ...badgeProps
 }: TagProps) {
+  const t = useT();
   return (
     <Badge
       variant="filled"
@@ -40,7 +42,7 @@ export default function Tag({
       }}
       {...badgeProps}
     >
-      {tag?.name ?? (loading ? <Loader size="0.6rem" /> : "Unknown")}
+      {tag?.name ?? (loading ? <Loader size="0.6rem" /> : t("Unknown"))}
     </Badge>
   );
 }

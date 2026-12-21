@@ -15,8 +15,10 @@ import UserHeader from "@/components/user/header";
 import { ICONS } from "@/lib/icons";
 import { clearLocalDrafts, userPasswordSet } from "@/lib/utils";
 import LoginRecordsTable from "@/components/login-records/table";
+import { useT } from "@/lib/i18n";
 
 export default function Profile() {
+  const t = useT();
   const { data: user, refetch: refetchUser, isPending } = useUser();
   // Ends every login session of the user, this one included.
   const { mutate: endSessions, isPending: endingSessions } = useWrite(
@@ -36,22 +38,22 @@ export default function Profile() {
   return (
     <PageGuard
       isPending={isPending}
-      error={!user ? "User not found" : undefined}
+      error={!user ? t("User not found") : undefined}
     >
       {user && (
         <EntityPage>
           <UserHeader user={user} />
           {user.config.type === "Workload" ? (
             <Section
-              title="Login"
+              title={t("Login")}
               titleFz="h3"
               icon={<ICONS.Key size="1.2rem" />}
               withBorder
             >
               <Text c="dimmed">
-                This is the user of a workload identity rule. Workloads whose
-                token matches the rule act as this user through short lived
-                tokens, it has no login of its own.
+                {t(
+                  "This is the user of a workload identity rule. Workloads whose token matches the rule act as this user through short lived tokens, it has no login of its own.",
+                )}
               </Text>
             </Section>
           ) : (
@@ -75,13 +77,12 @@ export default function Profile() {
                       loading={endingSessions}
                       onClick={() => endSessions({ user: "" })}
                     >
-                      Log Out Everywhere
+                      {t("Log Out Everywhere")}
                     </ConfirmButton>
                     <Text c="dimmed" size="sm">
-                      Ends every login session of this user, this one included.
-                      Changing the password or 2FA, or removing a linked login,
-                      ends the other sessions. Api keys and signing keys keep
-                      working.
+                      {t(
+                        "Ends every login session of this user, this one included. Changing the password or 2FA, or removing a linked login, ends the other sessions. Api keys and signing keys keep working.",
+                      )}
                     </Text>
                   </Group>
                 }
@@ -93,7 +94,7 @@ export default function Profile() {
           )}
 
           <LoginRecordsTable
-            title="Recent Logins"
+            title={t("Recent Logins")}
             titleFz="h3"
             user={user._id?.$oid}
             withBorder

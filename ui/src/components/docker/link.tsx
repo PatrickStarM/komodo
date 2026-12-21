@@ -3,6 +3,7 @@ import { Types } from "komodo_client";
 import { useRead } from "@/lib/hooks";
 import { ICONS } from "@/lib/icons";
 import { containerStateIntention } from "@/lib/color";
+import { translate } from "@/lib/i18n";
 import { Box, Group, Text } from "@mantine/core";
 import { Link } from "react-router-dom";
 import { hexColorByIntention } from "mogh_ui";
@@ -25,13 +26,13 @@ export default function DockerResourceLink({
   extra,
   dimmed,
 }: DockerResourceLinkProps) {
-  if (!name) return "Unknown";
+  if (!name) return translate("Unknown");
 
   const Icon = DOCKER_LINK_ICONS[type];
 
   return (
     <Group
-      title={`${type} - ${name}`}
+      title={`${translate(type)} - ${name}`}
       renderRoot={(props) => (
         <Link
           to={`/servers/${serverId}/${type.toLowerCase()}/${encodeURIComponent(name)}`}

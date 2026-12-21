@@ -1,6 +1,7 @@
 import { ConfigInput, ConfigItem } from "mogh_ui";
 import { PasswordInput, Select } from "@mantine/core";
 import { Types } from "komodo_client";
+import { useT } from "@/lib/i18n";
 
 const ENDPOINT_TYPES: Types.AlerterEndpoint["type"][] = [
   "Custom",
@@ -19,11 +20,12 @@ export default function AlerterConfigEndpoint({
   set: (endpoint: Types.AlerterEndpoint) => void;
   disabled: boolean;
 }) {
+  const t = useT();
   return (
     <>
       <ConfigItem
-        label="Endpoint"
-        description="Configure the endpoint to send the alert to."
+        label={t("Endpoint")}
+        description={t("Configure the endpoint to send the alert to.")}
       >
         <Select
           value={endpoint.type}
@@ -37,7 +39,10 @@ export default function AlerterConfigEndpoint({
             })
           }
           disabled={disabled}
-          data={ENDPOINT_TYPES}
+          data={ENDPOINT_TYPES.map((type) => ({
+            value: type,
+            label: t(type),
+          }))}
           w={{ base: "85%", lg: 400 }}
         />
         {/* Masked: a Slack / Discord / Pushover url is the credential
@@ -53,15 +58,17 @@ export default function AlerterConfigEndpoint({
             })
           }
           disabled={disabled}
-          aria-label="Endpoint url"
+          aria-label={t("Endpoint url")}
           autoComplete="new-password"
           w={{ base: "85%", lg: 600 }}
         />
       </ConfigItem>
       {endpoint.type === "Ntfy" && (
         <ConfigInput
-          label="Email"
-          description="Request Ntfy to send an email to this address. SMTP must be configured on the Ntfy instance. Only one email address per alerter is supported."
+          label={t("Email")}
+          description={t(
+            "Request Ntfy to send an email to this address. SMTP must be configured on the Ntfy instance. Only one email address per alerter is supported.",
+          )}
           placeholder="john@example.com"
           value={endpoint.params.email}
           onValueChange={(email) =>

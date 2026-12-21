@@ -9,8 +9,10 @@ import { useParams } from "react-router-dom";
 import { Types } from "komodo_client";
 import { useMemo } from "react";
 import SwarmStackTabs from "./tabs";
+import { useT } from "@/lib/i18n";
 
 export default function SwarmStack() {
+  const t = useT();
   const { id: swarmId, stack: __stack } = useParams() as {
     id: string;
     stack: string;
@@ -52,7 +54,9 @@ export default function SwarmStack() {
         ) ?? [],
     };
   }, [_stack, stacks, services, tasks]);
-  useSetTitle(`${swarm?.name} | Stack | ${stack?.Name ?? "Unknown"}`);
+  useSetTitle(
+    `${swarm?.name} | ${t("Stack")} | ${stack?.Name ?? t("Unknown")}`,
+  );
 
   const state = stack?.State;
   const intent = swarmStateIntention(state);
@@ -62,21 +66,25 @@ export default function SwarmStack() {
       isPending={isPending}
       error={
         isError
-          ? "Failed to list swarm stacks."
+          ? t("Failed to list swarm stacks.")
           : !stack
-            ? `No swarm stack found with given name: ${_stack}`
+            ? t("No swarm stack found with given name: {name}", {
+                name: _stack,
+              })
             : undefined
       }
     >
       <ResourceSubPage
-        entityTypeName="Swarm Stack"
+        entityTypeName={t("Swarm Stack")}
         parentType="Swarm"
         parentId={swarmId}
         name={stack?.Name}
         icon={ICONS.SwarmStack}
         intent={intent}
         state={state}
-        status={`${stack?.Services.length} Service${stack?.Services.length === 1 ? "" : "s"}`}
+        status={t("{count} Services", {
+          count: stack?.Services.length ?? 0,
+        })}
         executions={
           stack?.Name && (
             <RemoveSwarmResource

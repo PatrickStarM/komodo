@@ -3,6 +3,7 @@ import { Types } from "komodo_client";
 import AlertCard from "./card";
 import { Button, Box, BoxProps, Stack } from "@mantine/core";
 import { ICONS } from "@/lib/icons";
+import { useT } from "@/lib/i18n";
 import { Link } from "react-router-dom";
 
 export interface AlertListProps extends BoxProps {
@@ -23,6 +24,7 @@ export default function AlertList({
   style,
   ...scrollProps
 }: AlertListProps) {
+  const t = useT();
   const alerts = useRead("ListAlerts", {
     query,
   }).data;
@@ -45,7 +47,7 @@ export default function AlertList({
             to={showAllLink}
             fullWidth
           >
-            Show All
+            {t("Show All")}
           </Button>
         )}
       </Stack>

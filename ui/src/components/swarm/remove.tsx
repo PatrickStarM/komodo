@@ -5,6 +5,7 @@ import {
   waitForUpdate,
 } from "@/lib/hooks";
 import { ICONS } from "@/lib/icons";
+import { useT } from "@/lib/i18n";
 import { useNavigate } from "react-router-dom";
 import { notifications } from "@mantine/notifications";
 import { useEffect, useRef, useState } from "react";
@@ -32,6 +33,7 @@ export default function RemoveSwarmResource({
   resourceName,
   disabled,
 }: RemoveSwarmResourceProps) {
+  const t = useT();
   const nav = useNavigate();
   const { canExecute } = usePermissions({ type: "Swarm", id: swarmId });
   const { mutateAsync: remove, isPending } = useExecute(`RemoveSwarm${type}s`);
@@ -55,13 +57,18 @@ export default function RemoveSwarmResource({
         if (mounted.current) nav("/swarms/" + swarmId);
       } else {
         notifications.show({
-          message: `Failed to remove the Swarm ${type.toLowerCase()}, see the Update for details.`,
+          message: t(
+            "Failed to remove the Swarm {type}, see the Update for details.",
+            { type },
+          ),
           color: "red",
         });
       }
     } catch (e) {
       notifications.show({
-        message: `Failed to follow the removal: ${requestErrorMessage(e)}`,
+        message: t("Failed to follow the removal: {error}", {
+          error: requestErrorMessage(e),
+        }),
         color: "red",
       });
     } finally {
@@ -78,7 +85,7 @@ export default function RemoveSwarmResource({
       loading={isPending || waiting}
       onConfirm={onConfirm}
     >
-      Remove
+      {t("Remove")}
     </ConfirmModalWithDisable>
   );
 }

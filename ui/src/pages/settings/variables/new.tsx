@@ -3,8 +3,10 @@ import { CreateModal } from "mogh_ui";
 import { Stack, Switch, Text, Textarea, TextInput } from "@mantine/core";
 import { notifications } from "@mantine/notifications";
 import { useState } from "react";
+import { useT } from "@/lib/i18n";
 
 export default function NewVariable() {
+  const t = useT();
   const invalidate = useInvalidate();
   const [name, setName] = useState("");
   const [value, setValue] = useState("");
@@ -21,7 +23,7 @@ export default function NewVariable() {
   const { mutateAsync: create, isPending } = useWrite("CreateVariable", {
     onSuccess: () => {
       invalidate(["ListVariables"], ["GetVariable"]);
-      notifications.show({ message: "Variable Created" });
+      notifications.show({ message: t("Variable Created") });
       reset();
     },
   });
@@ -29,8 +31,8 @@ export default function NewVariable() {
   const disabled = !user?.admin;
   return (
     <CreateModal
-      entityType="Variable"
-      configureLabel="a unique name and the value"
+      entityType={t("Variable")}
+      configureLabel={t("a unique name and the value")}
       onConfirm={() =>
         create({ name, value, is_secret: isSecret }).then(() => true)
       }
@@ -45,21 +47,23 @@ export default function NewVariable() {
         <Stack gap="sm">
           <TextInput
             autoFocus
-            label="Name"
-            placeholder="variable-name"
+            label={t("Name")}
+            placeholder={t("variable-name")}
             value={name}
             onChange={(e) => setName(e.target.value)}
-            error={!name.trim() && "Enter name"}
+            error={!name.trim() && t("Enter name")}
           />
           <Switch
-            label="Secret"
-            description="Encrypted in the database, hidden from non admins and masked in Updates and logs."
+            label={t("Secret")}
+            description={t(
+              "Encrypted in the database, hidden from non admins and masked in Updates and logs.",
+            )}
             checked={isSecret}
             onChange={(e) => setIsSecret(e.target.checked)}
           />
           <Textarea
-            label="Value"
-            placeholder="Set value"
+            label={t("Value")}
+            placeholder={t("Set value")}
             value={value}
             onChange={(e) => setValue(e.target.value)}
             autosize
@@ -68,8 +72,9 @@ export default function NewVariable() {
           />
           {!isSecret && !!value && (
             <Text size="sm" c="dimmed">
-              A variable which isn't secret is stored and shown in its Updates
-              in plain text.
+              {t(
+                "A variable which isn't secret is stored and shown in its Updates in plain text.",
+              )}
             </Text>
           )}
         </Stack>

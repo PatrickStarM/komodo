@@ -11,6 +11,7 @@ import {
   Text,
 } from "@mantine/core";
 import { fmtResourceType } from "@/lib/formatting";
+import { translate, useT } from "@/lib/i18n";
 import { useDebounce, useSearchCombobox } from "mogh_ui";
 import { SearchPicker, pickerTargetProps } from "mogh_ui";
 import { keepPreviousData } from "@tanstack/react-query";
@@ -50,6 +51,7 @@ export default function ResourceSelector({
   clearable = true,
   ...comboboxProps
 }: ResourceSelectorProps) {
+  const t = useT();
   const picker = useSearchCombobox();
   const { combobox } = picker;
   // Searched by Core (the query's terms), not in the browser.
@@ -120,10 +122,12 @@ export default function ResourceSelector({
       }}
       onClear={clearable ? () => onSelect?.("") : undefined}
       canClear={!!selected}
-      clearLabel={`Clear the ${fmtResourceType(type)}`}
+      clearLabel={t("Clear the {type}", {
+        type: translate(fmtResourceType(type)),
+      })}
       disabled={disabled}
       empty={resources.length === 0}
-      searchPlaceholder="search..."
+      searchPlaceholder={t("search...")}
       target={
         <Button
           w="fit-content"
@@ -136,7 +140,9 @@ export default function ResourceSelector({
           <Group gap="xs" wrap="nowrap">
             <Components.Icon id={selected} />
             <Text className="text-ellipsis">
-              {name || (placeholder ?? `Select ${fmtResourceType(type)}`)}
+              {name ||
+                placeholder ||
+                t("Select {type}", { type: translate(fmtResourceType(type)) })}
             </Text>
           </Group>
         </Button>

@@ -39,10 +39,12 @@ import {
   isNetworkStat,
   STAT_TYPES,
 } from "./charts";
+import { useT } from "@/lib/i18n";
 
 type StatDatapoint = { date: number; value: number };
 
 export default function ServerHistoricalStats({ id }: { id: string }) {
+  const t = useT();
   const [show, setShow] = useLocalStorage({
     key: "server-stats-historical-show-v1",
     defaultValue: true,
@@ -50,7 +52,7 @@ export default function ServerHistoricalStats({ id }: { id: string }) {
   return (
     <Section
       withBorder
-      title="Historical"
+      title={t("Historical")}
       icon={<ChartLine size="1.3rem" />}
       titleRight={
         <Group ml={{ sm: "xl" }} onClick={(e) => e.stopPropagation()}>
@@ -80,6 +82,7 @@ function StatChart({
   type: StatType;
   icon: ReactNode;
 }) {
+  const t = useT();
   const [granularity] = useStatsGranularity();
 
   const { data, isPending } = useRead(
@@ -213,7 +216,7 @@ function StatChart({
       <Group gap="xs">
         {icon}
         <Text fz="xl" fw={500}>
-          {type}
+          {t(type)}
         </Text>
       </Group>
       {isPending ? (

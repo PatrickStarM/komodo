@@ -1,4 +1,5 @@
 import { useRead } from "@/lib/hooks";
+import { useT } from "@/lib/i18n";
 import { ComboboxProps, Group } from "@mantine/core";
 import { Types } from "komodo_client";
 import TagSelector from "./selector";
@@ -16,7 +17,7 @@ export interface TagMultiSelectorProps extends ComboboxProps {
 }
 
 export default function TagMultiSelector({
-  title = "Select Tags",
+  title,
   value,
   onChange,
   useName,
@@ -25,6 +26,7 @@ export default function TagMultiSelector({
   position = "bottom-start",
   ...props
 }: TagMultiSelectorProps) {
+  const t = useT();
   const tags = useRead("ListTags", {}).data;
   const tagValue = (tag: Types.Tag) => (useName ? tag.name : tag._id?.$oid);
   const otherTags = tags?.filter((tag) => {
@@ -35,7 +37,7 @@ export default function TagMultiSelector({
   return (
     <Group>
       <TagSelector
-        title={title}
+        title={t(title ?? "Select Tags")}
         tags={otherTags}
         onSelect={(tag) => onChange([...value, tag])}
         disabled={disabled}

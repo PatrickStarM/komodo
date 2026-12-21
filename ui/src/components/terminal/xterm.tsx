@@ -4,6 +4,7 @@ import type { ITheme, Terminal as XTerm } from "@xterm/xterm";
 import { FitAddon } from "@xterm/addon-fit";
 import { useXTerm, UseXTermProps } from "react-xtermjs";
 import { TerminalCallbacks } from "komodo_client";
+import { translate } from "@/lib/i18n";
 
 const LIGHT_THEME: ITheme = {
   background: "#EDEEEF",
@@ -154,7 +155,9 @@ export default function Terminal({
         });
       },
       on_close: () => {
-        term.writeln("\r\n\x1b[33m[connection closed]\x1b[0m");
+        term.writeln(
+          `\r\n\x1b[33m${translate("[connection closed]")}\x1b[0m`,
+        );
       },
     };
 

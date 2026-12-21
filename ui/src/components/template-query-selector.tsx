@@ -1,4 +1,5 @@
 import { useTemplatesQueryBehavior } from "@/lib/hooks";
+import { useT } from "@/lib/i18n";
 import { Badge, Center, Select } from "@mantine/core";
 import { Types } from "komodo_client";
 import { Ban } from "lucide-react";
@@ -6,6 +7,7 @@ import { Ban } from "lucide-react";
 const BEHAVIORS = Object.keys(Types.TemplatesQueryBehavior);
 
 export default function TemplateQuerySelector() {
+  const t = useT();
   const [value, set] = useTemplatesQueryBehavior();
   const isExclude = value === Types.TemplatesQueryBehavior.Exclude;
   return (
@@ -23,7 +25,10 @@ export default function TemplateQuerySelector() {
         </Badge>
       }
       value={value}
-      data={BEHAVIORS.map((value) => ({ value, label: value + " Templates" }))}
+      data={BEHAVIORS.map((value) => ({
+        value,
+        label: t("{behavior} Templates", { behavior: t(value) }),
+      }))}
       onChange={(value) =>
         set(
           (value as Types.TemplatesQueryBehavior) ??

@@ -14,11 +14,13 @@ import DeleteTerminal from "./delete";
 import BatchDeleteAllTerminals from "./batch-delete";
 import NewTerminal from "./new";
 import { SearchInput } from "mogh_ui";
+import { useT } from "@/lib/i18n";
 
 const TERMINAL_SORT_KEYS = Object.values(Types.TerminalSortBy);
 
 export default function Terminals() {
-  useSetTitle("Terminals");
+  const t = useT();
+  useSetTitle(t("Terminals"));
 
   const [page, setPage] = useState(0);
 
@@ -60,9 +62,9 @@ export default function Terminals() {
 
   return (
     <Page
-      title="Terminals"
+      title={t("Terminals")}
       icon={ICONS.Terminal}
-      description="Manage terminals across all servers."
+      description={t("Manage terminals across all servers.")}
     >
       <Stack>
         <Group justify="space-between">
@@ -105,7 +107,7 @@ export default function Terminals() {
               id: "Name",
               accessorKey: "name",
               header: ({ column }) => (
-                <SortableHeader column={column} title="Name" />
+                <SortableHeader column={column} title={t("Name")} />
               ),
               cell: ({ row }) => (
                 <Link
@@ -125,7 +127,7 @@ export default function Terminals() {
               id: "Target",
               accessorKey: "target",
               header: ({ column }) => (
-                <SortableHeader column={column} title="Target" />
+                <SortableHeader column={column} title={t("Target")} />
               ),
               cell: ({ row }) => (
                 <TerminalTargetLink target={row.original.target} />
@@ -135,7 +137,7 @@ export default function Terminals() {
               id: "Command",
               accessorKey: "command",
               header: ({ column }) => (
-                <SortableHeader column={column} title="Command" />
+                <SortableHeader column={column} title={t("Command")} />
               ),
               cell: ({ row }) => (
                 <Text ff="monospace" fz="sm">
@@ -147,7 +149,7 @@ export default function Terminals() {
               id: "Size",
               accessorKey: "stored_size_kb",
               header: ({ column }) => (
-                <SortableHeader column={column} title="Size" />
+                <SortableHeader column={column} title={t("Size")} />
               ),
               cell: ({
                 row: {
@@ -163,7 +165,7 @@ export default function Terminals() {
               id: "Created",
               accessorKey: "created_at",
               header: ({ column }) => (
-                <SortableHeader column={column} title="Created" />
+                <SortableHeader column={column} title={t("Created")} />
               ),
               cell: ({
                 row: {
@@ -172,7 +174,7 @@ export default function Terminals() {
               }) => fmtDateWithMinutes(new Date(created_at)),
             },
             {
-              header: "Delete",
+              header: t("Delete"),
               cell: ({ row }) => (
                 <DeleteTerminal
                   target={row.original.target}

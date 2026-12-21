@@ -8,6 +8,7 @@ import { useServer } from ".";
 import { ConfirmButton } from "mogh_ui";
 import { ICONS } from "@/lib/icons";
 import ConfirmModalWithDisable from "@/components/confirm-modal-with-disable";
+import { useT } from "@/lib/i18n";
 
 export const Prune = ({
   serverId,
@@ -16,6 +17,7 @@ export const Prune = ({
   serverId: string;
   type: "Containers" | "Networks" | "Images" | "Volumes" | "Buildx" | "System";
 }) => {
+  const t = useT();
   const server = useServer(serverId);
   const { mutateAsync: prune, isPending } = useExecute(
     `Prune${type}`,
@@ -59,7 +61,7 @@ export const Prune = ({
         loading={pending}
         disabled={!canExecute || pending}
       >
-        {`Prune ${type}`}
+        {t("Prune {type}", { type: t(type) })}
       </ConfirmButton>
     );
   } else {
@@ -71,7 +73,7 @@ export const Prune = ({
         loading={pending}
         disabled={!canExecute || pending}
       >
-        {`Prune ${type}`}
+        {t("Prune {type}", { type: t(type) })}
       </ConfirmModalWithDisable>
     );
   }

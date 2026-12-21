@@ -13,8 +13,10 @@ import {
   Text,
 } from "@mantine/core";
 import { useDisclosure } from "@mantine/hooks";
+import { useT } from "@/lib/i18n";
 
 export default function SettingsCoreInfo() {
+  const t = useT();
   const info = useRead("GetCoreInfo", {}).data;
   return (
     <DividedChildren>
@@ -36,11 +38,11 @@ export default function SettingsCoreInfo() {
       {info?.public_key && (
         <Group gap="xs">
           <Text c="dimmed" size="lg">
-            Public Key:
+            {t("Public Key:")}
           </Text>
           <CopyText
             content={info.public_key}
-            label="public key"
+            label={t("public key")}
             ff="monospace"
             className="text-ellipsis accent-hover-light bordered-heavy"
           />
@@ -51,6 +53,7 @@ export default function SettingsCoreInfo() {
 }
 
 function AllInfo() {
+  const t = useT();
   const [opened, { open, close }] = useDisclosure();
   const info = useRead("GetCoreInfo", {}).data;
   return (
@@ -58,7 +61,7 @@ function AllInfo() {
       <Modal
         opened={opened}
         onClose={close}
-        title={<Text size="xl">Core Info</Text>}
+        title={<Text size="xl">{t("Core Info")}</Text>}
         size="xl"
       >
         {info ? (

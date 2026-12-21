@@ -1,5 +1,6 @@
 import { useInvalidate, useWrite } from "@/lib/hooks";
 import { ICONS } from "@/lib/icons";
+import { useT } from "@/lib/i18n";
 import { ConfirmModal } from "mogh_ui";
 import { ButtonProps } from "@mantine/core";
 import { notifications } from "@mantine/notifications";
@@ -17,7 +18,7 @@ export default function DeleteUserGroup({
   group,
   targetProps,
   targetNoIcon,
-  children = "Delete",
+  children,
 }: {
   group: Types.UserGroup;
   targetProps?: ButtonProps;
@@ -25,13 +26,14 @@ export default function DeleteUserGroup({
   /** The button's content. */
   children?: ReactNode;
 }) {
+  const t = useT();
   const nav = useNavigate();
   const inv = useInvalidate();
   const { mutateAsync: deleteGroup, isPending } = useWrite("DeleteUserGroup", {
     onSuccess: (_, { id }) => {
       inv(["ListUserGroups"], ["GetUserGroup", { user_group: id }]);
       notifications.show({
-        message: `Deleted User Group ${group.name}`,
+        message: t("Deleted User Group {name}", { name: group.name }),
         color: "green",
       });
       nav("/settings");
@@ -42,10 +44,10 @@ export default function DeleteUserGroup({
     <ConfirmModal
       title={
         <>
-          Confirm <b>Delete</b>
+          {t("Confirm")} <b>{t("Delete")}</b>
         </>
       }
-      confirmButtonContent="Delete"
+      confirmButtonContent={t("Delete")}
       icon={<ICONS.Delete size="1rem" />}
       onConfirm={async () => {
         const id = group._id?.$oid;
@@ -57,7 +59,7 @@ export default function DeleteUserGroup({
       targetNoIcon={targetNoIcon}
       confirmProps={{ variant: "filled", color: "red" }}
     >
-      {children}
+      {children ?? t("Delete")}
     </ConfirmModal>
   );
 }

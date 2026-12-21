@@ -14,12 +14,13 @@ import { Button, Stack } from "@mantine/core";
 import { ICONS } from "@/lib/icons";
 import { useFullProcedure } from "..";
 import ErrorBoundary from "@/components/error-boundary";
+import { translate, useT } from "@/lib/i18n";
 
 const PROCEDURE_GIT_PROVIDER = "Procedure";
 
 export function newStage(next_index: number) {
   return {
-    name: `Stage ${next_index}`,
+    name: translate("Stage {index}", { index: next_index }),
     enabled: true,
     executions: [defaultEnabledExecution()],
   };
@@ -36,6 +37,7 @@ export function defaultEnabledExecution(): Types.EnabledExecution {
 }
 
 export default function ProcedureConfig({ id }: { id: string }) {
+  const t = useT();
   const [branch, setBranch] = useState("main");
   const canWrite = useConfigCanWrite({ type: "Procedure", id });
   const procedure = useFullProcedure(id);
@@ -73,9 +75,10 @@ export default function ProcedureConfig({ id }: { id: string }) {
       groups={{
         "": [
           {
-            label: "Stages",
-            description:
+            label: t("Stages"),
+            description: t(
               "The executions in a stage are all run in parallel. The stages themselves are run sequentially.",
+            ),
             fields: {
               stages: (stages, set) => (
                 <Stack gap="xl">
@@ -84,7 +87,7 @@ export default function ProcedureConfig({ id }: { id: string }) {
                     // the rest of the page, usable.
                     <ErrorBoundary
                       key={index}
-                      label={`stage "${stage.name}"`}
+                      label={t('stage "{name}"', { name: stage.name })}
                       resetKey={stage}
                       actions={
                         !disabled && (
@@ -97,7 +100,7 @@ export default function ProcedureConfig({ id }: { id: string }) {
                               })
                             }
                           >
-                            Remove stage
+                            {t("Remove stage")}
                           </Button>
                         )
                       }
@@ -183,18 +186,20 @@ export default function ProcedureConfig({ id }: { id: string }) {
                     disabled={disabled}
                     w="fit-content"
                   >
-                    Add Stage
+                    {t("Add Stage")}
                   </Button>
                 </Stack>
               ),
             },
           },
           {
-            label: "Alert",
+            label: t("Alert"),
             labelHidden: true,
             fields: {
               failure_alert: {
-                description: "Send an alert any time the Procedure fails",
+                description: t(
+                  "Send an alert any time the Procedure fails",
+                ),
               },
             },
           },

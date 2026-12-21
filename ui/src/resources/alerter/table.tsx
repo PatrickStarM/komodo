@@ -5,6 +5,7 @@ import { Types } from "komodo_client";
 import ResourceLink from "@/resources/link";
 import TableTags from "@/components/tags/table";
 import { StatusBadge } from "mogh_ui";
+import { useT } from "@/lib/i18n";
 
 const SORT_KEYS = ["Name", "Type", "Enabled"];
 
@@ -18,6 +19,7 @@ export default function AlerterTable({
    * and sort updates are passed to this callback. */
   onServerSort?: (sort: { sort_by?: string; sort_desc?: boolean }) => void;
 } & BoxProps) {
+  const t = useT();
   return (
     <ResourceDataTable
       {...boxProps}
@@ -31,7 +33,7 @@ export default function AlerterTable({
           id: "Name",
           accessorKey: "name",
           header: ({ column }) => (
-            <SortableHeader column={column} title="Name" />
+            <SortableHeader column={column} title={t("Name")} />
           ),
           cell: ({ row }) => (
             <ResourceLink type="Alerter" id={row.original.id} />
@@ -41,7 +43,7 @@ export default function AlerterTable({
           id: "Type",
           accessorKey: "info.endpoint_type",
           header: ({ column }) => (
-            <SortableHeader column={column} title="Type" />
+            <SortableHeader column={column} title={t("Type")} />
           ),
           cell: ({ row }) => (
             <Badge size="lg">{row.original.info.endpoint_type}</Badge>
@@ -51,17 +53,17 @@ export default function AlerterTable({
           id: "Enabled",
           accessorKey: "info.enabled",
           header: ({ column }) => (
-            <SortableHeader column={column} title="Enabled" />
+            <SortableHeader column={column} title={t("Enabled")} />
           ),
           cell: ({ row }) => (
             <StatusBadge
-              text={row.original.info.enabled ? "Enabled" : "Disabled"}
+              text={row.original.info.enabled ? t("Enabled") : t("Disabled")}
               intent={row.original.info.enabled ? "Good" : "Critical"}
             />
           ),
         },
         {
-          header: "Tags",
+          header: t("Tags"),
           cell: ({ row }) => <TableTags tagIds={row.original.tags} />,
         },
       ]}

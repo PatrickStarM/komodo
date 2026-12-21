@@ -16,6 +16,7 @@ import { Box, Group } from "@mantine/core";
 import ResourceLink from "../link";
 import RepoLink from "@/components/repo-link";
 import { hexColorByIntention } from "mogh_ui";
+import { useT } from "@/lib/i18n";
 
 export function useRepo(
   id: string | undefined,
@@ -40,32 +41,36 @@ export const RepoComponents: RequiredResourceComponents<
   useResourceLinks: (repo) => repo?.config?.links,
 
   useDashboardSummaryData: () => {
+    const t = useT();
     const summary = useRead(
       "GetReposSummary",
       {},
       { refetchInterval: 10_000 },
     ).data;
     return [
-      { intention: "Good", value: summary?.ok ?? 0, title: "Ok" },
+      { intention: "Good", value: summary?.ok ?? 0, title: t("Ok") },
       {
         intention: "Warning",
         value: (summary?.cloning ?? 0) + (summary?.pulling ?? 0),
-        title: "Pulling",
+        title: t("Pulling"),
       },
       {
         intention: "Critical",
         value: summary?.failed ?? 0,
-        title: "Failed",
+        title: t("Failed"),
       },
       {
         intention: "Unknown",
         value: summary?.unknown ?? 0,
-        title: "Unknown",
+        title: t("Unknown"),
       },
     ];
   },
 
-  Description: () => <>Configure git repositories.</>,
+  Description: () => {
+    const t = useT();
+    return <>{t("Configure git repositories.")}</>;
+  },
 
   New: ({ serverId }) => (
     <NewResource<Types.RepoConfig>

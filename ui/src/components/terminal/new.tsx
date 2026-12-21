@@ -2,6 +2,7 @@ import { SearchPicker } from "mogh_ui";
 import { useLocalDraft, useWrite } from "@/lib/hooks";
 import { filterBySplit } from "mogh_ui";
 import { ICONS } from "@/lib/icons";
+import { useT } from "@/lib/i18n";
 import {
   ActionIcon,
   Button,
@@ -39,10 +40,11 @@ export default function NewTerminal({
   targetProps,
   ...comboboxProps
 }: NewTerminalProps) {
+  const t = useT();
   const [service, setService] = useState<string | undefined>(undefined);
   const { mutateAsync: createTerminal } = useWrite("CreateTerminal", {
     onSuccess: () =>
-      notifications.show({ message: "Terminal created.", color: "green" }),
+      notifications.show({ message: t("Terminal created."), color: "green" }),
   });
 
   const picker = useSearchCombobox();
@@ -110,7 +112,7 @@ export default function NewTerminal({
       }}
       onClose={() => setService(undefined)}
       searchPlaceholder={
-        !!services && !service ? "Select Service" : "Select Command"
+        !!services && !service ? t("Select Service") : t("Select Command")
       }
       {...comboboxProps}
       target={
@@ -119,7 +121,7 @@ export default function NewTerminal({
           onClick={() => combobox.toggleDropdown()}
           {...targetProps}
         >
-          New
+          {t("New")}
         </Button>
       }
     >
@@ -133,7 +135,7 @@ export default function NewTerminal({
       {(!services || !!service) && (
         <>
           {isServer && !search && (
-            <Combobox.Option value="Default">Default</Combobox.Option>
+            <Combobox.Option value="Default">{t("Default")}</Combobox.Option>
           )}
           {filtered.map((command) => (
             <Combobox.Option key={command} value={command}>
@@ -144,8 +146,8 @@ export default function NewTerminal({
                     size="sm"
                     variant="subtle"
                     color="red"
-                    aria-label={`Remove ${command}`}
-                    title="Remove"
+                    aria-label={t("Remove {command}", { command })}
+                    title={t("Remove")}
                     onClick={(e) => {
                       // Not a pick of the option.
                       e.stopPropagation();
@@ -170,7 +172,7 @@ export default function NewTerminal({
           >
             <Group justify="center" gap="xs">
               <ICONS.Create size="1rem" />
-              Custom
+              {t("Custom")}
             </Group>
           </Combobox.Option>
         </>

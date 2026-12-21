@@ -4,6 +4,7 @@ import NewResource from "./new";
 import { Types } from "komodo_client";
 import ResourceSelector from "./selector";
 import { Divider } from "@mantine/core";
+import { useT } from "@/lib/i18n";
 
 /** Used by Stacks and Deployments */
 export default function NewResourceWithDeployTarget({
@@ -21,6 +22,7 @@ export default function NewResourceWithDeployTarget({
   /** Stack only */
   repoId?: string;
 }) {
+  const t = useT();
   const [serverId, setServerId] = useState("");
   const [swarmId, setSwarmId] = useState("");
   const showSwarms = !!useRead("ListSwarms", {}).data?.length;
@@ -60,7 +62,7 @@ export default function NewResourceWithDeployTarget({
             )}
             {showSwarms && !serverId && (
               <>
-                {!swarmId && <Divider label="OR" my="-10" />}
+                {!swarmId && <Divider label={t("OR")} my="-10" />}
                 <ResourceSelector
                   type="Swarm"
                   selected={swarmId}

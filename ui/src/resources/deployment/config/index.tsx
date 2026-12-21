@@ -28,6 +28,7 @@ import { InputList } from "mogh_ui";
 import { TerminationSignal, TerminationTimeout } from "./termination";
 import { ReactNode } from "react";
 import { useFullDeployment } from "..";
+import { useT } from "@/lib/i18n";
 
 /** Core's `replicas` is an i32. */
 const MAX_REPLICAS = 2_147_483_647;
@@ -39,6 +40,7 @@ export default function DeploymentConfig({
   id: string;
   titleOther?: ReactNode;
 }) {
+  const t = useT();
   const canWrite = useConfigCanWrite({ type: "Deployment", id });
   const config = useFullDeployment(id)?.config;
   const swarmsExist = useRead("ListSwarms", {}).data?.length ? true : false;
@@ -86,10 +88,11 @@ export default function DeploymentConfig({
           {
             label:
               (update.image ?? config.image)?.type === "Build"
-                ? "Build"
-                : "Image",
-            description:
+                ? t("Build")
+                : t("Image"),
+            description: t(
               "Either pass a docker image directly, or choose a Build to deploy",
+            ),
             fields: {
               image: (value, set) => (
                 <DeploymentImageConfig
@@ -117,11 +120,13 @@ export default function DeploymentConfig({
                     }
                     disabled={disabled}
                     placeholder={
-                      image?.type === "Build" ? "Same as Build" : undefined
+                      image?.type === "Build" ? t("Same as Build") : undefined
                     }
                     description={
                       image?.type === "Build"
-                        ? "Select an alternate account used to log in to the provider"
+                        ? t(
+                            "Select an alternate account used to log in to the provider",
+                          )
                         : undefined
                     }
                   />
@@ -129,12 +134,14 @@ export default function DeploymentConfig({
               },
               redeploy_on_build: (update.image?.type ?? config.image?.type) ===
                 "Build" && {
-                description: "Automatically redeploy when the image is built.",
+                description: t(
+                  "Automatically redeploy when the image is built.",
+                ),
               },
             },
           },
           {
-            label: "Network",
+            label: t("Network"),
             labelHidden: true,
             fields: {
               network: (value, set) => (
@@ -150,8 +157,8 @@ export default function DeploymentConfig({
                 !hidePorts &&
                 ((ports, set) => (
                   <ConfigItem
-                    label="Ports"
-                    description="Configure port mappings."
+                    label={t("Ports")}
+                    description={t("Configure port mappings.")}
                   >
                     <MonacoEditor
                       value={ports || "  # 3000:3000\n"}
@@ -165,7 +172,7 @@ export default function DeploymentConfig({
             },
           },
           {
-            label: "Replicas",
+            label: t("Replicas"),
             hidden: !currSwarmId,
             labelHidden: true,
             fields: {
@@ -173,8 +180,10 @@ export default function DeploymentConfig({
               // so a hand scaled service goes back to it on redeploy.
               replicas: (value, set) => (
                 <ConfigItem
-                  label="Replicas"
-                  description="The number of tasks the Swarm service runs, unless Extra Args set '--replicas' or a global '--mode'."
+                  label={t("Replicas")}
+                  description={t(
+                    "The number of tasks the Swarm service runs, unless Extra Args set '--replicas' or a global '--mode'.",
+                  )}
                 >
                   <ConfigNumberInput
                     w={160}
@@ -183,7 +192,7 @@ export default function DeploymentConfig({
                     min={0}
                     max={MAX_REPLICAS}
                     allowDecimal={false}
-                    aria-label="Replicas"
+                    aria-label={t("Replicas")}
                     disabled={disabled}
                   />
                 </ConfigItem>
@@ -191,8 +200,8 @@ export default function DeploymentConfig({
             },
           },
           {
-            label: "Environment",
-            description: "Pass these variables to the container",
+            label: t("Environment"),
+            description: t("Pass these variables to the container"),
             fields: {
               environment: (env, set) => (
                 <Stack>
@@ -211,8 +220,8 @@ export default function DeploymentConfig({
             },
           },
           {
-            label: "Volumes",
-            description: "Configure the volume bindings.",
+            label: t("Volumes"),
+            description: t("Configure the volume bindings."),
             fields: {
               volumes: (volumes, set) => (
                 <MonacoEditor
@@ -225,7 +234,7 @@ export default function DeploymentConfig({
             },
           },
           {
-            label: "Restart",
+            label: t("Restart"),
             hidden: !!currSwarmId,
             labelHidden: true,
             fields: {
@@ -239,14 +248,16 @@ export default function DeploymentConfig({
             },
           },
           {
-            label: "Auto Update",
+            label: t("Auto Update"),
             hidden: (update.image ?? config.image)?.type === "Build",
             fields: {
               poll_for_updates: (poll, set) => {
                 return (
                   <ConfigSwitch
-                    label="Poll for Updates"
-                    description="Check for updates to the image during Global Auto Update."
+                    label={t("Poll for Updates")}
+                    description={t(
+                      "Check for updates to the image during Global Auto Update.",
+                    )}
                     value={autoUpdate || poll}
                     onCheckedChange={(poll_for_updates) =>
                       set({ poll_for_updates })
@@ -256,52 +267,68 @@ export default function DeploymentConfig({
                 );
               },
               auto_update: {
-                description: "Trigger a redeploy if a newer image is found.",
+                description: t(
+                  "Trigger a redeploy if a newer image is found.",
+                ),
               },
             },
           },
           {
-            label: "Alerts",
+            label: t("Alerts"),
             labelHidden: true,
             fields: {
               send_alerts: {
-                label: "Send State Change Alerts",
+                label: t("Send State Change Alerts"),
                 description: currSwarmId
-                  ? "Send an alert when the service is deployed to or removed from the Swarm."
-                  : "Send an alert when the container state changes (starting, stopping, crashing).",
+                  ? t(
+                      "Send an alert when the service is deployed to or removed from the Swarm.",
+                    )
+                  : t(
+                      "Send an alert when the container state changes (starting, stopping, crashing).",
+                    ),
               },
               send_unhealthy_alerts: {
                 description: currSwarmId
-                  ? "Send an alert when the service is running, but its tasks don't match their desired state."
-                  : "Send an alert when the container is running, but failing its healthcheck.",
+                  ? t(
+                      "Send an alert when the service is running, but its tasks don't match their desired state.",
+                    )
+                  : t(
+                      "Send an alert when the container is running, but failing its healthcheck.",
+                    ),
               },
             },
           },
         ],
         advanced: [
           {
-            label: "Custom Name",
+            label: t("Custom Name"),
             labelHidden: true,
             fields: {
               custom_name: {
                 // A Swarm Deployment names a service, a Server one a container.
-                placeholder: `Custom ${currSwarmId ? "service" : "container"} name`,
+                placeholder: currSwarmId
+                  ? t("Custom service name")
+                  : t("Custom container name"),
                 description: currSwarmId
-                  ? "Optionally set a custom service name, if different from the Deployment name."
-                  : "Optionally set a custom container name, if different from the Deployment name.",
+                  ? t(
+                      "Optionally set a custom service name, if different from the Deployment name.",
+                    )
+                  : t(
+                      "Optionally set a custom container name, if different from the Deployment name.",
+                    ),
               },
             },
           },
           {
-            label: "Command",
+            label: t("Command"),
             labelHidden: true,
             fields: {
               command: (value, set) => (
                 <ConfigItem
-                  label="Command"
+                  label={t("Command")}
                   description={
                     <Group>
-                      <Text>Replace the CMD, or extend the ENTRYPOINT.</Text>
+                      <Text>{t("Replace the CMD, or extend the ENTRYPOINT.")}</Text>
                       <Link
                         to={
                           currSwarmId
@@ -310,7 +337,7 @@ export default function DeploymentConfig({
                         }
                         target="_blank"
                       >
-                        See docker docs.
+                        {t("See docker docs.")}
                       </Link>
                     </Group>
                   }
@@ -326,8 +353,8 @@ export default function DeploymentConfig({
             },
           },
           {
-            label: "Labels",
-            description: "Attach --labels to the container.",
+            label: t("Labels"),
+            description: t("Attach --labels to the container."),
             fields: {
               labels: (labels, set) => (
                 <MonacoEditor
@@ -340,18 +367,20 @@ export default function DeploymentConfig({
             },
           },
           {
-            label: "Extra Args",
+            label: t("Extra Args"),
             labelHidden: true,
             fields: {
               extra_args: (value, set) => (
                 <ConfigItem
-                  label="Extra Args"
+                  label={t("Extra Args")}
                   description={
                     <div className="flex flex-row flex-wrap gap-2">
                       <div>
-                        Pass extra arguments to '
-                        {currSwarmId ? "docker service create" : "docker run"}
-                        '.
+                        {t("Pass extra arguments to '{command}'.", {
+                          command: currSwarmId
+                            ? "docker service create"
+                            : "docker run",
+                        })}
                       </div>
                       <Link
                         to={
@@ -362,7 +391,7 @@ export default function DeploymentConfig({
                         target="_blank"
                         className="text-primary"
                       >
-                        See docker docs.
+                        {t("See docker docs.")}
                       </Link>
                     </div>
                   }
@@ -393,10 +422,11 @@ export default function DeploymentConfig({
             },
           },
           {
-            label: "Termination",
+            label: t("Termination"),
             hidden: !!currSwarmId,
-            description:
+            description: t(
               "Configure the signals used to 'docker stop' the container. Options are SIGTERM, SIGQUIT, SIGINT, and SIGHUP.",
+            ),
             fields: {
               termination_signal: (value, set) => (
                 <TerminationSignal arg={value} set={set} disabled={disabled} />
@@ -406,8 +436,10 @@ export default function DeploymentConfig({
               ),
               term_signal_labels: (value, set) => (
                 <ConfigItem
-                  label="Termination Signal Labels"
-                  description="Choose between multiple signals when stopping"
+                  label={t("Termination Signal Labels")}
+                  description={t(
+                    "Choose between multiple signals when stopping",
+                  )}
                 >
                   <MonacoEditor
                     value={value || DEFAULT_TERM_SIGNAL_LABELS}

@@ -1,6 +1,7 @@
 import { Group, Paper, Stack, Text } from "@mantine/core";
 import { PieChart } from "react-minimal-pie-chart";
 import { ReactNode, useMemo } from "react";
+import { useT } from "@/lib/i18n";
 import { ColorIntention, hexColorByIntention } from "mogh_ui";
 import classes from "./index.module.scss";
 
@@ -23,6 +24,7 @@ export default function DashboardSummary({
   data?: Array<PieChartItem | false | undefined>;
   children?: ReactNode;
 }) {
+  const t = useT();
   const data = useMemo(
     () => _data?.filter((d) => d) ?? [],
     [_data],
@@ -63,7 +65,7 @@ export default function DashboardSummary({
     >
       <Group>
         {icon}
-        {name}s
+        {t(name + "s")}
       </Group>
       {children}
     </Paper>

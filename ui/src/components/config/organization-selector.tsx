@@ -1,3 +1,4 @@
+import { useT } from "@/lib/i18n";
 import { Select, SelectProps, TextInput } from "@mantine/core";
 import { useState } from "react";
 
@@ -20,13 +21,14 @@ export default function OrganizationSelector({
   showLabel,
   ...selectorProps
 }: OrganizationSelectorProps) {
+  const t = useT();
   const [customMode, setCustomMode] = useState(false);
 
   if (customMode) {
     return (
       <TextInput
-        label="Organization"
-        placeholder="Input custom organization name"
+        label={t("Organization")}
+        placeholder={t("Input custom organization name")}
         w={{ base: "85%", lg: 400 }}
         value={selected}
         onChange={(e) => onSelect(e.target.value)}
@@ -51,11 +53,14 @@ export default function OrganizationSelector({
 
   return (
     <Select
-      placeholder="Select Organization"
-      label={showLabel && "Organization"}
+      placeholder={t("Select Organization")}
+      label={showLabel && t("Organization")}
       value={selected}
       disabled={disabled}
-      data={orgs}
+      data={orgs.map((org) => ({
+        value: org,
+        label: org === "None" ? t("None") : org === "Custom" ? t("Custom") : org,
+      }))}
       onChange={(value) => {
         if (value === "Custom") {
           onSelect("");

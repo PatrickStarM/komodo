@@ -11,8 +11,10 @@ import { DataTable } from "mogh_ui";
 import { Section } from "mogh_ui";
 import { Center, Group, Loader, Text } from "@mantine/core";
 import { useNavigate, useParams } from "react-router-dom";
+import { useT } from "@/lib/i18n";
 
 export default function Volume() {
+  const t = useT();
   const { type, id, volume } = useParams() as {
     type: string;
     id: string;
@@ -21,7 +23,7 @@ export default function Volume() {
   if (type !== "servers") {
     return (
       <Center h="50vh">
-        <Text>This resource type does not have any volumes.</Text>
+        <Text>{t("This resource type does not have any volumes.")}</Text>
       </Center>
     );
   }
@@ -35,8 +37,9 @@ function VolumeInner({
   serverId: string;
   volumeName: string;
 }) {
+  const t = useT();
   const server = useServer(serverId);
-  useSetTitle(`${server?.name} | Volume | ${volumeName}`);
+  useSetTitle(`${server?.name} | ${t("Volume")} | ${volumeName}`);
   const nav = useNavigate();
 
   // Volume inspect needs the Inspect permission on the Server.
@@ -89,7 +92,7 @@ function VolumeInner({
   if (isError) {
     return (
       <Center h="30vh">
-        <Text>Failed to inspect volume.</Text>
+        <Text>{t("Failed to inspect volume.")}</Text>
       </Center>
     );
   }
@@ -97,7 +100,11 @@ function VolumeInner({
   if (!volume && !listItem) {
     return (
       <Center h="30vh">
-        <Text>No volume found with given name: {volumeName}</Text>
+        <Text>
+          {t("No volume found with given name: {name}", {
+            name: volumeName,
+          })}
+        </Text>
       </Center>
     );
   }
@@ -116,17 +123,17 @@ function VolumeInner({
 
   return (
     <ResourceSubPage
-      entityTypeName="Volume"
+      entityTypeName={t("Volume")}
       parentType="Server"
       parentId={serverId}
       name={volumeName}
       icon={ICONS.Volume}
       intent={intention}
-      state={unused ? "Unused" : "In Use"}
+      state={unused ? t("Unused") : t("In Use")}
       info={
         scope && (
           <Group gap="xs">
-            <Text c="dimmed">Scope:</Text>
+            <Text c="dimmed">{t("Scope:")}</Text>
             <Text>{scope}</Text>
           </Group>
         )
@@ -139,7 +146,7 @@ function VolumeInner({
             loading={deletePending}
             onClick={() => deleteVolume({ server: serverId, name: volumeName })}
           >
-            Delete Volume
+            {t("Delete Volume")}
           </ConfirmButton>
         )
       }
@@ -149,26 +156,26 @@ function VolumeInner({
       )}
 
       {/* TOP LEVEL VOLUME INFO */}
-      <Section title="Details" icon={<ICONS.Info size="1.3rem" />}>
+      <Section title={t("Details")} icon={<ICONS.Info size="1.3rem" />}>
         <DataTable
           tableKey="volume-info"
           data={[details]}
           columns={[
             {
               accessorKey: "Driver",
-              header: "Driver",
+              header: t("Driver"),
             },
             {
               accessorKey: "Scope",
-              header: "Scope",
+              header: t("Scope"),
             },
             {
               accessorKey: "CreatedAt",
-              header: "Created At",
+              header: t("Created At"),
             },
             {
               accessorKey: "Size",
-              header: "Used Size",
+              header: t("Used Size"),
             },
           ]}
         />

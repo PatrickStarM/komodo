@@ -1,5 +1,6 @@
 import ResourceLink from "@/resources/link";
 import ResourceSelector from "@/resources/selector";
+import { useT } from "@/lib/i18n";
 import { ConfigItem } from "mogh_ui";
 import { Group } from "@mantine/core";
 
@@ -26,12 +27,13 @@ export default function LinkedRepo({
   set,
   disabled,
 }: LinkedRepoProps) {
+  const t = useT();
   return (
     <ConfigItem
       label={
         linkedRepo ? (
           <Group fz="h3" fw="bold">
-            Repo:
+            {t("Repo")}:
             <ResourceLink
               type="Repo"
               id={linkedRepo}
@@ -40,10 +42,14 @@ export default function LinkedRepo({
             />
           </Group>
         ) : (
-          "Select Repo"
+          t("Select Repo")
         )
       }
-      description={`Select an existing Repo to attach${!repoLinked ? ", or configure the repo below" : ""}.`}
+      description={
+        repoLinked
+          ? t("Select an existing Repo to attach.")
+          : t("Select an existing Repo to attach, or configure the repo below.")
+      }
     >
       <ResourceSelector
         type="Repo"

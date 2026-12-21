@@ -17,6 +17,7 @@ import { ICONS } from "@/lib/icons";
 import ServerVolumes from "./volumes";
 import ServerImages from "./images";
 import { useRead } from "@/lib/hooks";
+import { useT } from "@/lib/i18n";
 
 type ServerDockerView = "Containers" | "Networks" | "Volumes" | "Images";
 
@@ -32,6 +33,7 @@ export default function ServerDockerResources({
   id: string;
   titleOther: ReactNode;
 }) {
+  const t = useT();
   const coreVersion = useRead("GetVersion", {}).data?.version;
   const info = useServer(id)?.info;
   const state = info?.state ?? Types.ServerState.NotOk;
@@ -44,22 +46,26 @@ export default function ServerDockerResources({
     () => [
       {
         value: "Containers",
+        label: t("Containers"),
         icon: ICONS.Container,
       },
       {
         value: "Networks",
+        label: t("Networks"),
         icon: ICONS.Network,
       },
       {
         value: "Volumes",
+        label: t("Volumes"),
         icon: ICONS.Volume,
       },
       {
         value: "Images",
+        label: t("Images"),
         icon: ICONS.Image,
       },
     ],
-    [],
+    [t],
   );
 
   if ([Types.ServerState.NotOk, Types.ServerState.Disabled].includes(state)) {
@@ -67,8 +73,10 @@ export default function ServerDockerResources({
       <Section titleOther={titleOther}>
         <Center h="20vh">
           <Stack align="center" justify="center" gap="0">
-            <Text fz="h2">Server unreachable</Text>
-            <Text c="dimmed">Docker resources are not available</Text>
+            <Text fz="h2">{t("Server unreachable")}</Text>
+            <Text c="dimmed">
+              {t("Docker resources are not available")}
+            </Text>
           </Stack>
         </Center>
       </Section>

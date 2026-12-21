@@ -1,4 +1,5 @@
 import { UsableResource } from "@/resources";
+import { resourceTypeLabel } from "@/lib/i18n";
 import { Types } from "komodo_client";
 import { RowSelectionState } from "@tanstack/react-table";
 import { Crumb } from "mogh_ui";
@@ -215,8 +216,10 @@ export function parseVersion(version: string): Types.Version {
 
 /** Crumb linking to the list page for a resource type, eg. `Servers` -> /servers */
 export function resourceTypeCrumb(type: UsableResource): Crumb {
-  const name = type === "ResourceSync" ? "Resource Sync" : type;
-  return { label: `${name}s`, to: `/${usableResourcePath(type)}` };
+  return {
+    label: resourceTypeLabel(type, true),
+    to: `/${usableResourcePath(type)}`,
+  };
 }
 
 // Kept in lib/drafts.ts (no `@/` imports), where the node tests reach

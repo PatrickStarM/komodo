@@ -12,6 +12,7 @@ import { ActionIcon, Box, Button, HoverCard } from "@mantine/core";
 import { ICONS } from "@/lib/icons";
 import ConfirmModalWithDisable from "@/components/confirm-modal-with-disable";
 import { hexColorByIntention } from "mogh_ui";
+import { useT } from "@/lib/i18n";
 
 /**
  * The Deployment's list item when an update can apply to it: deployed
@@ -48,6 +49,7 @@ export function DeploymentUpdateAvailableBadge({ id }: { id: string }) {
  * who may execute the Deployment, else the badge.
  */
 export default function DeploymentUpdateAvailable({ id }: { id: string }) {
+  const t = useT();
   const { canExecute } = usePermissions({ type: "Deployment", id });
   const { mutateAsync: deploy, isPending } = useExecute("Deploy");
   const inv = useInvalidate();
@@ -55,7 +57,7 @@ export default function DeploymentUpdateAvailable({ id }: { id: string }) {
     "CheckDeploymentForUpdate",
     {
       onSuccess: () => {
-        notifications.show({ message: "Checked for updates", color: "blue" });
+        notifications.show({ message: t("Checked for updates"), color: "blue" });
         inv(["ListDeployments"]);
       },
     },
@@ -82,14 +84,14 @@ export default function DeploymentUpdateAvailable({ id }: { id: string }) {
     <>
       <Box>
         <Button
-          title="Check for updates"
+          title={t("Check for updates")}
           variant="outline"
           c="dimmed"
           rightSection={<ICONS.UpdateAvailable size="1rem" />}
           onClick={() => checkForUpdate({ deployment: id })}
           loading={checkPending}
         >
-          Check
+          {t("Check")}
         </Button>
       </Box>
       {info?.update_available && (
@@ -97,7 +99,7 @@ export default function DeploymentUpdateAvailable({ id }: { id: string }) {
           <ConfirmModalWithDisable
             title={
               <>
-                Confirm <b>Redeploy</b>
+                {t("Confirm")} <b>{t("Redeploy")}</b>
               </>
             }
             confirmText={deployment.name}
@@ -113,7 +115,7 @@ export default function DeploymentUpdateAvailable({ id }: { id: string }) {
             }
             loading={pending}
           >
-            Update Available
+            {t("Update Available")}
           </ConfirmModalWithDisable>
         </Box>
       )}
@@ -122,6 +124,7 @@ export default function DeploymentUpdateAvailable({ id }: { id: string }) {
 }
 
 function UpdateAvailableHoverCard({ small }: { small?: boolean }) {
+  const t = useT();
   return (
     <Box>
       <HoverCard>
@@ -131,7 +134,7 @@ function UpdateAvailableHoverCard({ small }: { small?: boolean }) {
               variant="outline"
               bd={"1px solid " + hexColorByIntention("Neutral")}
               size="md"
-              aria-label="Update available"
+              aria-label={t("Update available")}
             >
               <ICONS.UpdateAvailable size="1rem" />
             </ActionIcon>
@@ -141,11 +144,13 @@ function UpdateAvailableHoverCard({ small }: { small?: boolean }) {
               bd={"1px solid " + hexColorByIntention("Neutral")}
               leftSection={<ICONS.UpdateAvailable size="1rem" />}
             >
-              Update Available
+              {t("Update Available")}
             </Button>
           )}
         </HoverCard.Target>
-        <HoverCard.Dropdown>There is a newer image available.</HoverCard.Dropdown>
+        <HoverCard.Dropdown>
+          {t("There is a newer image available.")}
+        </HoverCard.Dropdown>
       </HoverCard>
     </Box>
   );

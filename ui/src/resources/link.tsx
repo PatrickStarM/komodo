@@ -5,6 +5,7 @@ import { Link } from "react-router-dom";
 import { TemplateMarker } from "@/components/template-marker";
 import { ICONS } from "@/lib/icons";
 import { Types } from "komodo_client";
+import { useT } from "@/lib/i18n";
 
 export interface ResourceLinkProps extends TextProps {
   /**
@@ -33,10 +34,11 @@ export default function ResourceLink(props: ResourceLinkProps) {
 
 /** A System target (not a resource, so no link), as the tables show it. */
 export function SystemTarget({ label }: { label?: string }) {
+  const t = useT();
   return (
     <Group gap="xs" wrap="nowrap">
       <ICONS.System size="1rem" />
-      <Text style={{ textWrap: "nowrap" }}>{label ?? "System"}</Text>
+      <Text style={{ textWrap: "nowrap" }}>{label ?? t("System")}</Text>
     </Group>
   );
 }
@@ -51,6 +53,7 @@ function UsableResourceLink({
   useName,
   ...textProps
 }: ResourceLinkProps & { type: UsableResource }) {
+  const t = useT();
   const RC = ResourceComponents[type];
   const resource = RC.useListItem(id, useName);
   // The resource page shows its resource by id: link to the id also
@@ -80,7 +83,7 @@ function UsableResourceLink({
         fz={{ base: "sm", lg: "md" }}
         {...textProps}
       >
-        {resource?.name ?? "Unknown"}
+        {resource?.name ?? t("Unknown")}
       </Text>
       {resource?.template && <TemplateMarker type={type} />}
     </Group>

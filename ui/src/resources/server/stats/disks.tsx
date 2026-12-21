@@ -5,12 +5,14 @@ import { ShowHideButton } from "mogh_ui";
 import { Group, Text } from "@mantine/core";
 import { useLocalStorage } from "@mantine/hooks";
 import { Types } from "komodo_client";
+import { useT } from "@/lib/i18n";
 
 export default function ServerDisks({
   stats,
 }: {
   stats: Types.SystemStats | undefined;
 }) {
+  const t = useT();
   const [show, setShow] = useLocalStorage({
     key: "server-stats-disks-show-v2",
     defaultValue: true,
@@ -21,16 +23,16 @@ export default function ServerDisks({
   return (
     <Section
       withBorder
-      title="Disks"
+      title={t("Disks")}
       icon={<ICONS.Disk size="1.3rem" />}
       titleRight={
         <Group ml={{ md: "xl" }} gap="md">
           <Group gap="xs" wrap="nowrap">
-            <Text c="dimmed">Used:</Text>
+            <Text c="dimmed">{t("Used:")}</Text>
             <Text>{diskUsed?.toFixed(2)} GB</Text>
           </Group>
           <Group gap="xs" wrap="nowrap">
-            <Text c="dimmed">Total:</Text>
+            <Text c="dimmed">{t("Total:")}</Text>
             <Text>{diskTotal?.toFixed(2)} GB</Text>
           </Group>
           <ShowHideButton show={show} setShow={setShow} />
@@ -50,7 +52,7 @@ export default function ServerDisks({
           }
           columns={[
             {
-              header: "Path",
+              header: t("Path"),
               cell: ({ row }) => (
                 <div className="overflow-hidden overflow-ellipsis">
                   {row.original.mount}
@@ -60,14 +62,14 @@ export default function ServerDisks({
             {
               accessorKey: "used_gb",
               header: ({ column }) => (
-                <SortableHeader column={column} title="Used" sortDescFirst />
+                <SortableHeader column={column} title={t("Used")} sortDescFirst />
               ),
               cell: ({ row }) => <>{row.original.used_gb.toFixed(2)} GB</>,
             },
             {
               accessorKey: "total_gb",
               header: ({ column }) => (
-                <SortableHeader column={column} title="Total" sortDescFirst />
+                <SortableHeader column={column} title={t("Total")} sortDescFirst />
               ),
               cell: ({ row }) => <>{row.original.total_gb.toFixed(2)} GB</>,
             },
@@ -76,12 +78,16 @@ export default function ServerDisks({
               header: ({ column }) => (
                 <SortableHeader
                   column={column}
-                  title="Percentage"
+                  title={t("Percentage")}
                   sortDescFirst
                 />
               ),
               cell: ({ row }) => (
-                <>{row.original.percentage.toFixed(2)}% Full</>
+                <>
+                  {t("{percent}% Full", {
+                    percent: row.original.percentage.toFixed(2),
+                  })}
+                </>
               ),
             },
           ]}

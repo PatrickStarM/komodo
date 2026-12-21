@@ -13,6 +13,7 @@ import ResourceHeader from "../header";
 import BatchExecutions from "@/resources/batch-executions";
 import ScheduleErrorBadge from "@/components/schedule-error-badge";
 import { hexColorByIntention } from "mogh_ui";
+import { useT } from "@/lib/i18n";
 
 export function useProcedure(
   id: string | undefined,
@@ -42,7 +43,10 @@ export const ProcedureComponents: RequiredResourceComponents<
       useRead("GetProceduresSummary", {}, { refetchInterval: 10_000 }).data,
     ),
 
-  Description: () => <>Orchestrate multiple Komodo executions.</>,
+  Description: () => {
+    const t = useT();
+    return <>{t("Orchestrate multiple Komodo executions.")}</>;
+  },
 
   New: () => <NewResource type="Procedure" />,
 
@@ -64,7 +68,9 @@ export const ProcedureComponents: RequiredResourceComponents<
   },
 
   ResourcePageHeader: ({ id }) => {
+    const t = useT();
     const procedure = useProcedure(id);
+    const stages = procedure?.info.stages ?? 0;
     return (
       <ResourceHeader
         type="Procedure"
@@ -74,7 +80,11 @@ export const ProcedureComponents: RequiredResourceComponents<
         icon={ICONS.Procedure}
         name={procedure?.name}
         state={procedure?.info.state}
-        status={`${procedure?.info.stages} Stage${procedure?.info.stages === 1 ? "" : "s"}`}
+        status={
+          stages === 1
+            ? t("{count} Stage", { count: stages })
+            : t("{count} Stages", { count: stages })
+        }
       />
     );
   },

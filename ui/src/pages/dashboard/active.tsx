@@ -16,8 +16,10 @@ import { Group } from "@mantine/core";
 import { Types } from "komodo_client";
 import { Circle } from "lucide-react";
 import { ReactNode } from "react";
+import { useT } from "@/lib/i18n";
 
 export default function DashboardActiveResources() {
+  const t = useT();
   const active = useRead(
     "ListActiveResources",
     {},
@@ -109,7 +111,7 @@ export default function DashboardActiveResources() {
     ...globalAutoUpdates.map((update) => ({
       type: "System" as Types.ResourceTarget["type"],
       id: update.id,
-      label: "Global Auto Update",
+      label: t("Global Auto Update"),
       state: (
         <StatusBadge
           text={Types.ActionState.Running}
@@ -123,7 +125,7 @@ export default function DashboardActiveResources() {
 
   return (
     <Section
-      title="Active"
+      title={t("Active")}
       mb="xl"
       icon={
         <Circle
@@ -140,7 +142,7 @@ export default function DashboardActiveResources() {
           {
             accessorKey: "name",
             header: ({ column }) => (
-              <SortableHeader column={column} title="Name" />
+              <SortableHeader column={column} title={t("Name")} />
             ),
             cell: ({ row }) =>
               row.original.type === "System" ? (
@@ -155,11 +157,11 @@ export default function DashboardActiveResources() {
           {
             accessorKey: "type",
             header: ({ column }) => (
-              <SortableHeader column={column} title="Resource" />
+              <SortableHeader column={column} title={t("Resource")} />
             ),
           },
           {
-            header: "State",
+            header: t("State"),
             cell: ({ row }) => row.original.state,
           },
         ]}

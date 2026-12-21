@@ -6,6 +6,7 @@ import { useServerResourceCounts } from "./resource-counts";
 import { ServerComponents } from "..";
 import TableTags from "@/components/tags/table";
 import { BoxProps } from "@mantine/core";
+import { useT } from "@/lib/i18n";
 
 const SORT_KEYS = ["Name", "Region", "Version", "State"];
 
@@ -19,6 +20,7 @@ export default function StandardServerTable({
    * and sort updates are passed to this callback. */
   onServerSort?: (sort: { sort_by?: string; sort_desc?: boolean }) => void;
 } & BoxProps) {
+  const t = useT();
   const counts = useServerResourceCounts(
     resources.map((server) => server.id),
   ).data;
@@ -36,7 +38,7 @@ export default function StandardServerTable({
           id: "Name",
           accessorKey: "name",
           header: ({ column }) => (
-            <SortableHeader column={column} title="Name" />
+            <SortableHeader column={column} title={t("Name")} />
           ),
           cell: ({ row }) => (
             <ResourceLink type="Server" id={row.original.id} />
@@ -48,7 +50,7 @@ export default function StandardServerTable({
           // is sorted server side, which can't sort by it.
           enableSorting: false,
           header: ({ column }) => (
-            <SortableHeader column={column} title="Resources" />
+            <SortableHeader column={column} title={t("Resources")} />
           ),
           cell: ({ row }) => (
             <>{counts ? (counts[row.original.id] ?? 0) : ""}</>
@@ -58,14 +60,14 @@ export default function StandardServerTable({
           id: "Region",
           accessorKey: "info.region",
           header: ({ column }) => (
-            <SortableHeader column={column} title="Region" />
+            <SortableHeader column={column} title={t("Region")} />
           ),
         },
         {
           id: "Version",
           accessorKey: "info.version",
           header: ({ column }) => (
-            <SortableHeader column={column} title="Version" />
+            <SortableHeader column={column} title={t("Version")} />
           ),
           // cell: ({ row }) => <ServerVersion id={row.original.id} />,
         },
@@ -73,12 +75,12 @@ export default function StandardServerTable({
           id: "State",
           accessorKey: "info.state",
           header: ({ column }) => (
-            <SortableHeader column={column} title="State" />
+            <SortableHeader column={column} title={t("State")} />
           ),
           cell: ({ row }) => <ServerComponents.State id={row.original.id} />,
         },
         {
-          header: "Tags",
+          header: t("Tags"),
           cell: ({ row }) => <TableTags tagIds={row.original.tags} />,
         },
       ]}

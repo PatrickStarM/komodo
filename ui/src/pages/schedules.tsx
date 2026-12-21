@@ -20,11 +20,13 @@ import { notifications } from "@mantine/notifications";
 import { keepPreviousData } from "@tanstack/react-query";
 import { Types } from "komodo_client";
 import { useEffect, useState } from "react";
+import { useT } from "@/lib/i18n";
 
 const SCHEDULE_SORT_KEYS = Object.values(Types.ScheduleSortBy);
 
 export default function Schedules() {
-  useSetTitle("Schedules");
+  const t = useT();
+  useSetTitle(t("Schedules"));
 
   const [page, setPage] = useState(0);
 
@@ -67,8 +69,10 @@ export default function Schedules() {
   return (
     <Page
       icon={ICONS.Schedule}
-      title="Schedules"
-      description="See an overview of your scheduled Actions and Procedures."
+      title={t("Schedules")}
+      description={t(
+        "See an overview of your scheduled Actions and Procedures.",
+      )}
     >
       <Stack>
         <Group w={{ base: "100%", xs: "fit-content" }}>
@@ -103,7 +107,7 @@ export default function Schedules() {
               id: "Name",
               accessorKey: "name",
               header: ({ column }) => (
-                <SortableHeader column={column} title="Target" />
+                <SortableHeader column={column} title={t("Target")} />
               ),
               cell: ({ row }) => (
                 <ResourceLink
@@ -116,25 +120,25 @@ export default function Schedules() {
               id: "Schedule",
               accessorKey: "schedule",
               header: ({ column }) => (
-                <SortableHeader column={column} title="Schedule" />
+                <SortableHeader column={column} title={t("Schedule")} />
               ),
             },
             {
               id: "NextRun",
               accessorKey: "next_scheduled_run",
               header: ({ column }) => (
-                <SortableHeader column={column} title="Next Run" />
+                <SortableHeader column={column} title={t("Next Run")} />
               ),
               cell: ({ row }) =>
                 row.original.next_scheduled_run
                   ? new Date(row.original.next_scheduled_run).toLocaleString()
-                  : "Not Scheduled",
+                  : t("Not Scheduled"),
             },
             {
               id: "Enabled",
               accessorKey: "enabled",
               header: ({ column }) => (
-                <SortableHeader column={column} title="Enabled" />
+                <SortableHeader column={column} title={t("Enabled")} />
               ),
               cell: ({ row: { original: schedule } }) => (
                 <ScheduleEnableSwitch
@@ -145,7 +149,7 @@ export default function Schedules() {
               ),
             },
             {
-              header: "Tags",
+              header: t("Tags"),
               cell: ({ row }) => <TableTags tagIds={row.original.tags} />,
             },
           ]}
@@ -164,10 +168,11 @@ function ScheduleEnableSwitch({
   id: string;
   enabled: boolean;
 }) {
+  const t = useT();
   const { canWrite } = usePermissions({ type, id });
   const { mutate } = useWrite(`Update${type}`, {
     onSuccess: () =>
-      notifications.show({ message: "Updated Schedule enabled." }),
+      notifications.show({ message: t("Updated Schedule enabled.") }),
   });
   return (
     <Switch

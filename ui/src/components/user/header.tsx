@@ -7,6 +7,7 @@ import { Link } from "react-router-dom";
 import UserAvatar from "@/components/user-avatar";
 import UpdatesSection from "@/components/updates/section";
 import { useUser } from "@/lib/hooks";
+import { useT } from "@/lib/i18n";
 import UserTypeBadge from "./user-type-badge";
 
 export interface UserHeaderProps {
@@ -14,6 +15,7 @@ export interface UserHeaderProps {
 }
 
 export default function UserHeader({ user }: UserHeaderProps) {
+  const t = useT();
   const userId = user?._id?.$oid;
   const enabledIntent = user?.enabled ? "Good" : "Critical";
   const Header = (
@@ -23,22 +25,22 @@ export default function UserHeader({ user }: UserHeaderProps) {
           name={user?.username}
           icon={ICONS.User}
           intent={enabledIntent}
-          state={user?.enabled ? "Enabled" : "Disabled"}
+          state={user?.enabled ? t("Enabled") : t("Disabled")}
         />
         <DividedChildren px="md">
           <Box>{userId && <UserAvatar userId={userId} onlyAvatar />}</Box>
           <Text>
-            Level:{" "}
+            {t("Level:")}{" "}
             <b>
               {user?.super_admin
-                ? "Super Admin"
+                ? t("Super Admin")
                 : user?.admin
-                  ? "Admin"
-                  : "User"}
+                  ? t("Admin")
+                  : t("User")}
             </b>
           </Text>
           <Group gap="xs" wrap="nowrap">
-            <Text>Type:</Text>
+            <Text>{t("Type:")}</Text>
             <UserTypeBadge config={user?.config} />
           </Group>
           {user?.config.type === "Workload" && (
@@ -83,6 +85,7 @@ function WorkloadInfo({
 }: {
   workload: Extract<Types.UserConfig, { type: "Workload" }>["data"];
 }) {
+  const t = useT();
   const superAdmin = !!useUser().data?.super_admin;
   const issuer = useTrustedIssuers({ enabled: superAdmin }).data?.find(
     (item) => item.issuer.id === workload.issuer_id,
@@ -91,7 +94,7 @@ function WorkloadInfo({
   return (
     <>
       <Text>
-        Issuer:{" "}
+        {t("Issuer:")}{" "}
         {superAdmin ? (
           <Link
             to={`/settings/trusted-issuers/${workload.issuer_id}`}
@@ -104,7 +107,7 @@ function WorkloadInfo({
         )}
       </Text>
       <Text>
-        Rule: <b>{rule?.name ?? workload.rule_id}</b>
+        {t("Rule:")} <b>{rule?.name ?? workload.rule_id}</b>
       </Text>
       {workload.subject && (
         <Text
@@ -116,7 +119,7 @@ function WorkloadInfo({
             textWrap: "nowrap",
           }}
         >
-          Subject: <b>{workload.subject}</b>
+          {t("Subject:")} <b>{workload.subject}</b>
         </Text>
       )}
     </>

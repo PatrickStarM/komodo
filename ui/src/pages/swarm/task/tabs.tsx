@@ -5,6 +5,7 @@ import { ICONS } from "@/lib/icons";
 import { ColorIntention } from "mogh_ui";
 import { Types } from "komodo_client";
 import InspectSection from "@/components/inspect-section";
+import { useT } from "@/lib/i18n";
 
 type SwarmTaskTabsView = "Log" | "Inspect";
 
@@ -19,6 +20,7 @@ export default function SwarmTaskTabs({
   task,
   intent,
 }: SwarmTaskTabsProps) {
+  const t = useT();
   const { specificLogs, specificInspect } = usePermissions({
     type: "Swarm",
     id: swarm.id,
@@ -27,6 +29,7 @@ export default function SwarmTaskTabs({
   const tabs: ViewTab<SwarmTaskTabsView>[] = [
     {
       value: "Log",
+      label: t("Log"),
       icon: ICONS.Log,
       disabled: !specificLogs,
       render: (selector) => (
@@ -39,6 +42,7 @@ export default function SwarmTaskTabs({
     },
     {
       value: "Inspect",
+      label: t("Inspect"),
       icon: ICONS.Inspect,
       disabled: !specificInspect,
       render: (selector) => (

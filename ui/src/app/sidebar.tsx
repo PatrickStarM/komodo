@@ -1,5 +1,6 @@
 import { ICONS } from "@/lib/icons";
 import { usableResourcePath } from "@/lib/utils";
+import { resourceTypeLabel, useT } from "@/lib/i18n";
 import { SIDEBAR_RESOURCES } from "@/resources";
 import { Button, Divider, ScrollArea, Stack, Text } from "@mantine/core";
 import { ReactNode } from "react";
@@ -7,6 +8,7 @@ import { Link, useLocation } from "react-router-dom";
 
 const Sidebar = ({ close }: { close: () => void }) => {
   const location = useLocation().pathname;
+  const t = useT();
   const linkProps = { location, close };
   return (
     <Stack justify="space-between" gap="md" h="96%" m="xl" mt="24" mr="md">
@@ -14,25 +16,25 @@ const Sidebar = ({ close }: { close: () => void }) => {
       <ScrollArea scrollbars="y">
         <Stack gap="0.15rem" mr="md">
           <SidebarLink
-            label="Dashboard"
+            label={t("Dashboard")}
             icon={<ICONS.Dashboard size="1rem" />}
             to="/"
             {...linkProps}
           />
           <SidebarLink
-            label="Containers"
+            label={t("Containers")}
             icon={<ICONS.Container size="1rem" />}
             to="/containers"
             {...linkProps}
           />
           <SidebarLink
-            label="Terminals"
+            label={t("Terminals")}
             icon={<ICONS.Terminal size="1rem" />}
             to="/terminals"
             {...linkProps}
           />
           <SidebarLink
-            label="Stats"
+            label={t("Stats")}
             icon={<ICONS.Stats size="1rem" />}
             to="/stats"
             {...linkProps}
@@ -41,7 +43,7 @@ const Sidebar = ({ close }: { close: () => void }) => {
           <Divider
             label={
               <Text opacity={0.7} size="sm">
-                Resources
+                {t("Resources")}
               </Text>
             }
             my="0.1rem"
@@ -52,7 +54,7 @@ const Sidebar = ({ close }: { close: () => void }) => {
             return (
               <SidebarLink
                 key={type}
-                label={type === "ResourceSync" ? "Syncs" : type + "s"}
+                label={resourceTypeLabel(type, true)}
                 icon={<Icon size="1rem" />}
                 to={`/${usableResourcePath(type)}`}
                 {...linkProps}
@@ -63,20 +65,20 @@ const Sidebar = ({ close }: { close: () => void }) => {
           <Divider
             label={
               <Text opacity={0.7} size="sm">
-                Notifications
+                {t("Notifications")}
               </Text>
             }
             my="0.1rem"
           />
 
           <SidebarLink
-            label="Alerts"
+            label={t("Alerts")}
             icon={<ICONS.Alert size="1rem" />}
             to="/alerts"
             {...linkProps}
           />
           <SidebarLink
-            label="Updates"
+            label={t("Updates")}
             icon={<ICONS.Update size="1rem" />}
             to="/updates"
             {...linkProps}
@@ -85,13 +87,13 @@ const Sidebar = ({ close }: { close: () => void }) => {
           <Divider my="xs" />
 
           <SidebarLink
-            label="Schedules"
+            label={t("Schedules")}
             icon={<ICONS.Schedule size="1rem" />}
             to="/schedules"
             {...linkProps}
           />
           <SidebarLink
-            label="Settings"
+            label={t("Settings")}
             icon={<ICONS.Settings size="1rem" />}
             to="/settings"
             {...linkProps}

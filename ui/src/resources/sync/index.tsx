@@ -15,6 +15,7 @@ import ResourceSyncTabs from "./tabs";
 import ResourceHeader from "../header";
 import BatchExecutions from "@/resources/batch-executions";
 import { hexColorByIntention } from "mogh_ui";
+import { useT } from "@/lib/i18n";
 
 export function useResourceSync(
   id: string | undefined,
@@ -40,37 +41,41 @@ export const ResourceSyncComponents: RequiredResourceComponents<
   useResourceLinks: () => undefined,
 
   useDashboardSummaryData: () => {
+    const t = useT();
     const summary = useRead(
       "GetResourceSyncsSummary",
       {},
       { refetchInterval: 10_000 },
     ).data;
     return [
-      { title: "Ok", intention: "Good", value: summary?.ok ?? 0 },
+      { title: t("Ok"), intention: "Good", value: summary?.ok ?? 0 },
       {
-        title: "Syncing",
+        title: t("Syncing"),
         intention: "Warning",
         value: summary?.syncing ?? 0,
       },
       {
-        title: "Pending",
+        title: t("Pending"),
         intention: "Neutral",
         value: summary?.pending ?? 0,
       },
       {
-        title: "Failed",
+        title: t("Failed"),
         intention: "Critical",
         value: summary?.failed ?? 0,
       },
       {
-        title: "Unknown",
+        title: t("Unknown"),
         intention: "Unknown",
         value: summary?.unknown ?? 0,
       },
     ];
   },
 
-  Description: () => <>Declare resources in TOML files.</>,
+  Description: () => {
+    const t = useT();
+    return <>{t("Declare resources in TOML files.")}</>;
+  },
 
   New: ({ repoId }) => (
     <NewResource
@@ -129,15 +134,17 @@ export const ResourceSyncComponents: RequiredResourceComponents<
       return <FileSource info={info} />;
     },
     LastSync: ({ id }) => {
+      const t = useT();
       const last_ts = useResourceSync(id)?.info.last_sync_ts;
       return (
         <Group gap="xs">
           <Clock size="1rem" />
-          {last_ts ? fmtDate(new Date(last_ts)) : "Never"}
+          {last_ts ? fmtDate(new Date(last_ts)) : t("Never")}
         </Group>
       );
     },
     Hash: ({ id }) => {
+      const t = useT();
       const info = useFullResourceSync(id)?.info;
       if (!info?.pending_hash) {
         return null;
@@ -147,7 +154,7 @@ export const ResourceSyncComponents: RequiredResourceComponents<
           <HashCompare
             lastHash={info?.last_sync_hash}
             lastMessage={info?.last_sync_message}
-            lastLabel="synced"
+            lastLabel={t("synced")}
             latestHash={info?.pending_hash}
             latestMessage={info?.pending_message}
           />

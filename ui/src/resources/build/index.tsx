@@ -19,6 +19,7 @@ import BatchExecutions from "@/resources/batch-executions";
 import { useState } from "react";
 import ResourceSelector from "../selector";
 import { hexColorByIntention } from "mogh_ui";
+import { useT } from "@/lib/i18n";
 
 export function useBuild(
   id: string | undefined,
@@ -43,32 +44,36 @@ export const BuildComponents: RequiredResourceComponents<
   useResourceLinks: (build) => build?.config?.links,
 
   useDashboardSummaryData: () => {
+    const t = useT();
     const summary = useRead(
       "GetBuildsSummary",
       {},
       { refetchInterval: 10_000 },
     ).data;
     return [
-      { title: "Ok", intention: "Good", value: summary?.ok ?? 0 },
+      { title: t("Ok"), intention: "Good", value: summary?.ok ?? 0 },
       {
-        title: "Building",
+        title: t("Building"),
         intention: "Warning",
         value: summary?.building ?? 0,
       },
       {
-        title: "Failed",
+        title: t("Failed"),
         intention: "Critical",
         value: summary?.failed ?? 0,
       },
       {
-        title: "Unknown",
+        title: t("Unknown"),
         intention: "Unknown",
         value: summary?.unknown ?? 0,
       },
     ];
   },
 
-  Description: () => <>Build container images.</>,
+  Description: () => {
+    const t = useT();
+    return <>{t("Build container images.")}</>;
+  },
 
   New: ({ builderId: _builderId, repoId }) => {
     const [builderId, setBuilderId] = useState("");
@@ -144,6 +149,7 @@ export const BuildComponents: RequiredResourceComponents<
 
   Info: {
     Builder: ({ id }) => {
+      const t = useT();
       const info = useBuild(id)?.info;
       const builder = useBuilder(info?.builder_id);
       return builder?.id ? (
@@ -151,7 +157,7 @@ export const BuildComponents: RequiredResourceComponents<
       ) : (
         <Group gap="xs">
           <ICONS.Builder size="1rem" />
-          <Text>Unknown Builder</Text>
+          <Text>{t("Unknown Builder")}</Text>
         </Group>
       );
     },
@@ -172,6 +178,7 @@ export const BuildComponents: RequiredResourceComponents<
       );
     },
     Hash: ({ id }) => {
+      const t = useT();
       const info = useFullBuild(id)?.info;
       if (!info?.latest_hash) {
         return null;
@@ -181,7 +188,7 @@ export const BuildComponents: RequiredResourceComponents<
           <HashCompare
             lastHash={info?.built_hash}
             lastMessage={info?.built_message}
-            lastLabel="built"
+            lastLabel={t("built")}
             latestHash={info?.latest_hash}
             latestMessage={info?.latest_message}
           />

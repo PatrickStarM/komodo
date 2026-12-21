@@ -14,6 +14,7 @@ import { Section, SectionProps } from "mogh_ui";
 import { Button, Group, Loader, Stack, Text } from "@mantine/core";
 import { notifications } from "@mantine/notifications";
 import { useEffect, useState } from "react";
+import { useT } from "@/lib/i18n";
 
 export interface SwarmSecretEditProps extends SectionProps {
   swarm: string;
@@ -25,6 +26,7 @@ export default function SwarmSecretEditSection({
   secret,
   ...sectionProps
 }: SwarmSecretEditProps) {
+  const t = useT();
   // Kept in memory only: an unsaved secret must not be written to
   // browser storage.
   const [{ edit }, setEdit] = useState<{ edit: string | undefined }>({
@@ -60,27 +62,30 @@ export default function SwarmSecretEditSection({
     const update = await rotate({ swarm, secret: name, data: rotated });
     // The rotation runs after this answers, and updates every service
     // using the secret: keep the new value until it is done.
-    notifications.show({ message: "Rotating secret..." });
+    notifications.show({ message: t("Rotating secret...") });
     setRotating(true);
     waitForUpdate(update)
       .then((done) => {
         if (done.success) {
-          notifications.show({ message: "Secret rotated.", color: "green" });
+          notifications.show({ message: t("Secret rotated."), color: "green" });
           // Unless edited again meanwhile.
           setEdit((current) =>
             current.edit === rotated ? { edit: undefined } : current,
           );
         } else {
           notifications.show({
-            message:
+            message: t(
               "Failed to rotate secret, see the Update for details. The new value is kept to try again.",
+            ),
             color: "red",
           });
         }
       })
       .catch((e) =>
         notifications.show({
-          message: `Failed to follow the rotation: ${requestErrorMessage(e)}`,
+          message: t("Failed to follow the rotation: {error}", {
+            error: requestErrorMessage(e),
+          }),
           color: "red",
         }),
       )
@@ -94,9 +99,11 @@ export default function SwarmSecretEditSection({
       isPending={isPending}
       error={
         isError
-          ? "Failed to list swarm secrets."
+          ? t("Failed to list swarm secrets.")
           : !name
-            ? `No swarm secret found with given name: ${secret}`
+            ? t("No swarm secret found with given name: {name}", {
+                name: secret,
+              })
             : undefined
       }
       actions={
@@ -114,7 +121,7 @@ export default function SwarmSecretEditSection({
               leftSection={<ICONS.History size="1rem" />}
               w={100}
             >
-              Reset
+              {t("Reset")}
             </Button>
             <ConfirmUpdate
               original={{ contents: "" }}
@@ -131,9 +138,9 @@ export default function SwarmSecretEditSection({
     >
       <Stack gap="xs">
         <Text size="sm" c="dimmed">
-          The current secret cannot be shown. Enter the new secret and save
-          to rotate. It is saved exactly as entered, including any trailing
-          newline.
+          {t(
+            "The current secret cannot be shown. Enter the new secret and save to rotate. It is saved exactly as entered, including any trailing newline.",
+          )}
         </Text>
         <MonacoEditor
           value={edit ?? ""}

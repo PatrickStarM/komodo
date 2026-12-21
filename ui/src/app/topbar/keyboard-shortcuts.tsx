@@ -1,4 +1,5 @@
 import { useSettingsView } from "@/lib/hooks";
+import { useT } from "@/lib/i18n";
 import {
   ActionIcon,
   Divider,
@@ -14,6 +15,7 @@ import { useShiftKeyListener } from "mogh_ui";
 import { useNavigate } from "react-router-dom";
 
 export default function KeyboardShortcuts() {
+  const t = useT();
   const [opened, { open, close }] = useDisclosure();
   const nav = useNavigate();
   const [, setSettingsView] = useSettingsView();
@@ -38,28 +40,46 @@ export default function KeyboardShortcuts() {
       <Modal
         opened={opened}
         onClose={close}
-        title={<Text size="xl">Keyboard Shortcuts</Text>}
+        title={<Text size="xl">{t("Keyboard Shortcuts")}</Text>}
         size="lg"
       >
         <SimpleGrid cols={2} p="md" bg="accent.1">
-          <KeyboardShortcut label="Save" keys={["Meta", "Enter"]} />
-          <KeyboardShortcut label="New" keys={["Shift", "N"]} />
-          <KeyboardShortcut label="Go Home" keys={["Shift", "H"]} />
+          <KeyboardShortcut label={t("Save")} keys={["Meta", "Enter"]} />
+          <KeyboardShortcut label={t("New")} keys={["Shift", "N"]} />
+          <KeyboardShortcut label={t("Go Home")} keys={["Shift", "H"]} />
 
-          <KeyboardShortcut label="Go to Servers" keys={["Shift", "G"]} />
-          <KeyboardShortcut label="Go to Stacks" keys={["Shift", "Z"]} />
-          <KeyboardShortcut label="Go to Deployments" keys={["Shift", "D"]} />
-          <KeyboardShortcut label="Go to Builds" keys={["Shift", "B"]} />
-          <KeyboardShortcut label="Go to Repos" keys={["Shift", "R"]} />
-          <KeyboardShortcut label="Go to Procedures" keys={["Shift", "P"]} />
-          <KeyboardShortcut label="Go to Variables" keys={["Shift", "V"]} />
-          <KeyboardShortcut label="Go to Terminals" keys={["Shift", "X"]} />
-          <KeyboardShortcut label="Go to Schedules" keys={["Shift", "E"]} />
-
-          <KeyboardShortcut label="Search" keys={["Shift", "S"]} />
-          <KeyboardShortcut label="Add Filter Tag" keys={["Shift", "T"]} />
+          <KeyboardShortcut label={t("Go to Servers")} keys={["Shift", "G"]} />
+          <KeyboardShortcut label={t("Go to Stacks")} keys={["Shift", "Z"]} />
           <KeyboardShortcut
-            label="Clear Filter Tags"
+            label={t("Go to Deployments")}
+            keys={["Shift", "D"]}
+          />
+          <KeyboardShortcut label={t("Go to Builds")} keys={["Shift", "B"]} />
+          <KeyboardShortcut label={t("Go to Repos")} keys={["Shift", "R"]} />
+          <KeyboardShortcut
+            label={t("Go to Procedures")}
+            keys={["Shift", "P"]}
+          />
+          <KeyboardShortcut
+            label={t("Go to Variables")}
+            keys={["Shift", "V"]}
+          />
+          <KeyboardShortcut
+            label={t("Go to Terminals")}
+            keys={["Shift", "X"]}
+          />
+          <KeyboardShortcut
+            label={t("Go to Schedules")}
+            keys={["Shift", "E"]}
+          />
+
+          <KeyboardShortcut label={t("Search")} keys={["Shift", "S"]} />
+          <KeyboardShortcut
+            label={t("Add Filter Tag")}
+            keys={["Shift", "T"]}
+          />
+          <KeyboardShortcut
+            label={t("Clear Filter Tags")}
             keys={["Shift", "C"]}
             divider={false}
           />

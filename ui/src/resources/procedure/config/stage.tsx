@@ -19,6 +19,7 @@ import {
 } from "./executions";
 import { EnableSwitch } from "mogh_ui";
 import { ArrowDown, ArrowUp, Ellipsis, Plus, Trash } from "lucide-react";
+import { useT } from "@/lib/i18n";
 
 export interface ProcedureStageProps {
   stage: Types.ProcedureStage;
@@ -41,6 +42,7 @@ export default function ProcedureStage({
   insertBelow,
   disabled,
 }: ProcedureStageProps) {
+  const t = useT();
   return (
     <Stack>
       <Group>
@@ -48,7 +50,7 @@ export default function ProcedureStage({
           value={stage.name}
           onChange={(e) => setStage({ ...stage, name: e.target.value })}
           w={250}
-          aria-label="Stage name"
+          aria-label={t("Stage name")}
           disabled={disabled}
         />
         <Group>
@@ -56,11 +58,11 @@ export default function ProcedureStage({
             checked={stage.enabled}
             onCheckedChange={(enabled) => setStage({ ...stage, enabled })}
             disabled={disabled}
-            aria-label="Stage enabled"
+            aria-label={t("Stage enabled")}
           />
           <Menu disabled={disabled}>
             <Menu.Target>
-              <ActionIcon aria-label="Stage menu" disabled={disabled}>
+              <ActionIcon aria-label={t("Stage menu")} disabled={disabled}>
                 <Ellipsis size="1rem" />
               </ActionIcon>
             </Menu.Target>
@@ -70,7 +72,7 @@ export default function ProcedureStage({
                   rightSection={<ArrowUp size="1rem" />}
                   onClick={moveUp}
                 >
-                  Move Up
+                  {t("Move Up")}
                 </Menu.Item>
               )}
               {moveDown && (
@@ -78,7 +80,7 @@ export default function ProcedureStage({
                   rightSection={<ArrowDown size="1rem" />}
                   onClick={moveDown}
                 >
-                  Move Down
+                  {t("Move Down")}
                 </Menu.Item>
               )}
 
@@ -93,7 +95,7 @@ export default function ProcedureStage({
                 }
                 onClick={insertAbove}
               >
-                Insert Above
+                {t("Insert Above")}
               </Menu.Item>
               <Menu.Item
                 rightSection={
@@ -104,7 +106,7 @@ export default function ProcedureStage({
                 }
                 onClick={insertBelow}
               >
-                Insert Below
+                {t("Insert Below")}
               </Menu.Item>
 
               <Menu.Divider />
@@ -113,7 +115,7 @@ export default function ProcedureStage({
                 rightSection={<Trash size="1rem" />}
                 onClick={removeStage}
               >
-                Remove
+                {t("Remove")}
               </Menu.Item>
             </Menu.Dropdown>
           </Menu>
@@ -133,12 +135,12 @@ export default function ProcedureStage({
             }
             disabled={disabled}
           >
-            Add Execution
+            {t("Add Execution")}
           </Button>
         }
         columns={[
           {
-            header: "Execution",
+            header: t("Execution"),
             cell: ({ row: { original, index } }) => (
               <ProcedureExecutionSelector
                 disabled={disabled}
@@ -166,7 +168,7 @@ export default function ProcedureStage({
             ),
           },
           {
-            header: "Target",
+            header: t("Target"),
             cell: ({
               row: {
                 original: {
@@ -198,11 +200,11 @@ export default function ProcedureStage({
             },
           },
           {
-            header: "Add / Remove",
+            header: t("Add / Remove"),
             cell: ({ row: { index } }) => (
               <Group>
                 <ActionIcon
-                  aria-label="Add an execution below"
+                  aria-label={t("Add an execution below")}
                   variant="secondary"
                   onClick={() =>
                     setStage({
@@ -219,7 +221,7 @@ export default function ProcedureStage({
                   <ICONS.Add size="1rem" />
                 </ActionIcon>
                 <ActionIcon
-                  aria-label="Remove this execution"
+                  aria-label={t("Remove this execution")}
                   onClick={() =>
                     setStage({
                       ...stage,
@@ -236,7 +238,7 @@ export default function ProcedureStage({
             ),
           },
           {
-            header: "Enabled",
+            header: t("Enabled"),
             cell: ({
               row: {
                 original: { enabled },

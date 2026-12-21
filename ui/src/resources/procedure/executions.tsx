@@ -7,8 +7,10 @@ import {
 import { useProcedure } from ".";
 import { RunWithCancel } from "@/components/runnable";
 import { Types } from "komodo_client";
+import { useT } from "@/lib/i18n";
 
 export function RunProcedure({ id }: { id: string }) {
+  const t = useT();
   const running = useRead(
     "GetProcedureActionState",
     { procedure: id },
@@ -36,7 +38,7 @@ export function RunProcedure({ id }: { id: string }) {
   return (
     <RunWithCancel
       name={procedure.name}
-      label="Run Procedure"
+      label={t("Run Procedure")}
       running={!!running}
       onRun={() => run({ procedure: id })}
       onCancel={() => cancel({ procedure: id })}

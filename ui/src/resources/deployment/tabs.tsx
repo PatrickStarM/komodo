@@ -14,10 +14,12 @@ import { MonacoEditor } from "@/components/monaco-editor";
 import { Section } from "mogh_ui";
 import DeploymentTasksSection from "./tasks";
 import { useSwarmTasksTab } from "@/components/swarm/service-tasks-section";
+import { useT } from "@/lib/i18n";
 
 type DeploymentTabsView = "Config" | "Tasks" | "Log" | "Inspect" | "Terminals";
 
 export default function DeploymentTabs({ id }: { id: string }) {
+  const t = useT();
   const info = useDeployment(id)?.info;
   const { specificLogs, specificInspect, specificTerminal } = usePermissions({
     type: "Deployment",
@@ -62,11 +64,13 @@ export default function DeploymentTabs({ id }: { id: string }) {
   const tabs: ViewTab<DeploymentTabsView>[] = [
     {
       value: "Config",
+      label: t("Config"),
       icon: ICONS.Config,
       render: (selector) => <DeploymentConfig id={id} titleOther={selector} />,
     },
     {
       value: "Tasks",
+      label: t("Tasks"),
       icon: ICONS.SwarmTask,
       ...tasksTab,
       render: (selector) => (
@@ -75,6 +79,7 @@ export default function DeploymentTabs({ id }: { id: string }) {
     },
     {
       value: "Log",
+      label: t("Log"),
       icon: ICONS.Log,
       disabled: logsDisabled,
       render: (selector) => (
@@ -86,6 +91,7 @@ export default function DeploymentTabs({ id }: { id: string }) {
     },
     {
       value: "Inspect",
+      label: t("Inspect"),
       icon: ICONS.Inspect,
       disabled: inspectDisabled,
       render: (selector) => (
@@ -94,6 +100,7 @@ export default function DeploymentTabs({ id }: { id: string }) {
     },
     {
       value: "Terminals",
+      label: t("Terminals"),
       icon: ICONS.Terminal,
       disabled: terminalDisabled,
       render: (selector) => (
@@ -119,6 +126,7 @@ function InspectDeploymentContainer({
   id: string;
   titleOther: ReactNode;
 }) {
+  const t = useT();
   const deployment = useDeployment(id);
   const useSwarm = !!deployment?.info.swarm_id;
   const inspect = useRead(
@@ -131,7 +139,7 @@ function InspectDeploymentContainer({
   return (
     <Section titleOther={titleOther}>
       <MonacoEditor
-        value={inspect ? JSON.stringify(inspect, null, 2) : "NO DATA"}
+        value={inspect ? JSON.stringify(inspect, null, 2) : t("NO DATA")}
         language="json"
         readOnly
       />

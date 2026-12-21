@@ -1,4 +1,5 @@
 import { useRead } from "@/lib/hooks";
+import { useT } from "@/lib/i18n";
 import { providerDomainOptions, providersRead } from "@/lib/providers";
 import { ConfigItem } from "mogh_ui";
 import { Button, Group, Select, SelectProps, TextInput } from "@mantine/core";
@@ -24,6 +25,7 @@ export default function ProviderSelector({
   showLabel,
   ...selectorProps
 }: ProviderSelectorProps) {
+  const t = useT();
   // Holds the stored accounts' domains too ([providersRead]).
   const providers = useRead(providersRead(accountType), {}).data;
   const [customMode, setCustomMode] = useState(false);
@@ -31,8 +33,8 @@ export default function ProviderSelector({
   if (customMode) {
     return (
       <TextInput
-        label={showLabel && "Domain"}
-        placeholder="Input custom provider domain"
+        label={showLabel && t("Domain")}
+        placeholder={t("Input custom provider domain")}
         w={{ base: "85%", lg: 400 }}
         value={selected}
         onChange={(e) => onSelect(e.target.value)}
@@ -49,11 +51,16 @@ export default function ProviderSelector({
 
   return (
     <Select
-      placeholder="Select Provider"
-      label={showLabel && "Domain"}
+      placeholder={t("Select Provider")}
+      label={showLabel && t("Domain")}
       value={selected || "None"}
       disabled={disabled}
-      data={providerDomainOptions(providers, selected, showCustom)}
+      data={providerDomainOptions(providers, selected, showCustom).map(
+        (value) => ({
+          value,
+          label: value === "None" ? t("None") : value === "Custom" ? t("Custom") : value,
+        }),
+      )}
       onChange={(value) => {
         if (value === "Custom") {
           onSelect("");
@@ -80,15 +87,19 @@ export function ProviderSelectorConfig({
   https?: boolean;
   onHttpsSwitch?: () => void;
 } & ProviderSelectorProps) {
-  const select = accountType === "git" ? "git provider" : "docker registry";
-  const label = accountType === "git" ? "Git Provider" : "Image Registry";
+  const t = useT();
+  const select =
+    accountType === "git" ? t("git provider") : t("docker registry");
+  const label = accountType === "git" ? t("Git Provider") : t("Image Registry");
   const selector = (
     <ProviderSelector accountType={accountType} w="fit-content" {...props} />
   );
   return (
     <ConfigItem
       label={label}
-      description={description ?? `Select ${select} domain`}
+      description={
+        description ?? t("Select {provider} domain", { provider: select })
+      }
     >
       {accountType === "git" ? (
         <Group>

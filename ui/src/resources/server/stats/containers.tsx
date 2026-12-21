@@ -10,8 +10,10 @@ import DockerResourceLink from "@/components/docker/link";
 import { useIsServerAvailable } from "../hooks";
 import { SearchInput } from "mogh_ui";
 import { ICONS } from "@/lib/icons";
+import { useT } from "@/lib/i18n";
 
 export default function ServerContainerStats({ id }: { id: string }) {
+  const t = useT();
   const [search, setSearch] = useState("");
   const [show, setShow] = useLocalStorage({
     key: "server-stats-containers-show-v2",
@@ -35,7 +37,7 @@ export default function ServerContainerStats({ id }: { id: string }) {
   return (
     <Section
       withBorder
-      title="Containers"
+      title={t("Containers")}
       icon={<ICONS.Container size="1.3rem" />}
       titleRight={
         <Group ml={{ sm: "xl" }}>
@@ -59,7 +61,7 @@ export default function ServerContainerStats({ id }: { id: string }) {
             {
               accessorKey: "name",
               header: ({ column }) => (
-                <SortableHeader column={column} title="Name" />
+                <SortableHeader column={column} title={t("Name")} />
               ),
               cell: ({ row }) => (
                 <DockerResourceLink
@@ -72,13 +74,13 @@ export default function ServerContainerStats({ id }: { id: string }) {
             {
               accessorKey: "stats.cpu_perc",
               header: ({ column }) => (
-                <SortableHeader column={column} title="CPU" />
+                <SortableHeader column={column} title={t("CPU")} />
               ),
             },
             {
               accessorKey: "stats.mem_perc",
               header: ({ column }) => (
-                <SortableHeader column={column} title="Memory" />
+                <SortableHeader column={column} title={t("Memory")} />
               ),
               cell: ({ row }) => (
                 <Group wrap="nowrap" gap="xs">
@@ -92,19 +94,19 @@ export default function ServerContainerStats({ id }: { id: string }) {
             {
               accessorKey: "stats.net_io",
               header: ({ column }) => (
-                <SortableHeader column={column} title="Net I/O" />
+                <SortableHeader column={column} title={t("Net I/O")} />
               ),
             },
             {
               accessorKey: "stats.block_io",
               header: ({ column }) => (
-                <SortableHeader column={column} title="Block I/O" />
+                <SortableHeader column={column} title={t("Block I/O")} />
               ),
             },
             {
               accessorKey: "stats.pids",
               header: ({ column }) => (
-                <SortableHeader column={column} title="PIDs" />
+                <SortableHeader column={column} title={t("PIDs")} />
               ),
             },
           ]}

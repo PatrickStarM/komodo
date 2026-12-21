@@ -1,5 +1,6 @@
 import { useRead, useUser } from "@/lib/hooks";
 import { ICONS } from "@/lib/icons";
+import { translate, useT } from "@/lib/i18n";
 import { Group, Pagination, Text } from "@mantine/core";
 import { keepPreviousData } from "@tanstack/react-query";
 import { Types } from "komodo_client";
@@ -30,12 +31,13 @@ export interface LoginRecordsTableProps extends Omit<SectionProps, "title"> {
  * everyone's logins, other users only their own.
  */
 export default function LoginRecordsTable({
-  title = "Logins",
+  title,
   user,
   providerId,
   issuerId,
   ...sectionProps
 }: LoginRecordsTableProps) {
+  const t = useT();
   const [page, setPage] = useState(0);
   const { data, isPending } = useRead(
     "ListLoginRecords",
@@ -58,7 +60,7 @@ export default function LoginRecordsTable({
 
   return (
     <Section
-      title={title}
+      title={t(title ?? "Logins")}
       icon={<ICONS.Login size="1.3rem" />}
       isPending={isPending}
       actions={
@@ -82,15 +84,15 @@ export default function LoginRecordsTable({
       <DataTable
         tableKey="login-records-v1"
         data={records}
-        noResults={<Text c="dimmed">No logins recorded.</Text>}
+        noResults={<Text c="dimmed">{t("No logins recorded.")}</Text>}
         columns={[
           {
-            header: "Time",
+            header: t("Time"),
             accessorKey: "ts",
             cell: ({ row }) => fmtDateWithMinutes(new Date(row.original.ts)),
           },
           !user && {
-            header: "User",
+            header: t("User"),
             accessorKey: "username",
             cell: ({ row: { original: record } }) =>
               admin ? (
@@ -108,7 +110,7 @@ export default function LoginRecordsTable({
               ),
           },
           {
-            header: "Method",
+            header: t("Method"),
             accessorFn: (record) => loginKindLabel(record.kind),
             cell: ({ row: { original: record } }) => {
               const kind = record.kind;
@@ -128,7 +130,7 @@ export default function LoginRecordsTable({
             },
           },
           showExpires && {
-            header: "Expires",
+            header: t("Expires"),
             accessorFn: (record) =>
               record.kind.type === "Workload"
                 ? (record.kind.data.expires_at ?? 0)
@@ -138,19 +140,19 @@ export default function LoginRecordsTable({
             ),
           },
           {
-            header: "2FA",
+            header: t("2FA"),
             accessorKey: "second_factor",
             cell: ({ row }) =>
               row.original.second_factor ? (
                 secondFactorLabel(row.original.second_factor)
               ) : (
                 <Text c="dimmed" size="sm">
-                  None
+                  {t("None")}
                 </Text>
               ),
           },
           {
-            header: "IP",
+            header: t("IP"),
             accessorKey: "ip",
             cell: ({ row }) => <Text ff="monospace">{row.original.ip}</Text>,
           },
@@ -196,12 +198,13 @@ function LoginKind({
   /** Link the provider / issuer page, only available to super admins. */
   link: boolean;
 }) {
+  const t = useT();
   switch (kind.type) {
     case "Local":
       return (
         <Group gap="0.35rem" wrap="nowrap">
           <ICONS.Key size="1rem" />
-          Local
+          {t("Local")}
         </Group>
       );
     case "Provider": {
@@ -245,7 +248,7 @@ function LoginKind({
 function loginKindLabel(kind: Types.LoginRecordKind) {
   switch (kind.type) {
     case "Local":
-      return "Local";
+      return translate("Local");
     case "Provider":
       return kind.data.provider_name;
     case "Workload":
@@ -256,10 +259,10 @@ function loginKindLabel(kind: Types.LoginRecordKind) {
 function secondFactorLabel(factor: Types.LoginSecondFactor) {
   switch (factor) {
     case Types.LoginSecondFactor.Passkey:
-      return "Passkey";
+      return translate("Passkey");
     case Types.LoginSecondFactor.Totp:
       return "TOTP";
     case Types.LoginSecondFactor.TotpRecovery:
-      return "Recovery code";
+      return translate("Recovery code");
   }
 }

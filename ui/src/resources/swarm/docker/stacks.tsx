@@ -8,6 +8,7 @@ import SwarmResourceLink from "@/components/swarm/link";
 import { StatusBadge } from "mogh_ui";
 import { swarmStateIntention } from "@/lib/color";
 import { SearchInput } from "mogh_ui";
+import { useT } from "@/lib/i18n";
 
 export default function SwarmStacks({
   id,
@@ -16,6 +17,7 @@ export default function SwarmStacks({
   id: string;
   titleOther: ReactNode;
 }) {
+  const t = useT();
   const [search, setSearch] = useSwarmDockerSearch();
   const stacks =
     useRead("ListSwarmStacks", { swarm: id }, { refetchInterval: 10_000 })
@@ -39,7 +41,7 @@ export default function SwarmStacks({
           {
             accessorKey: "Name",
             header: ({ column }) => (
-              <SortableHeader column={column} title="Name" />
+              <SortableHeader column={column} title={t("Name")} />
             ),
             cell: ({ row }) => (
               <SwarmResourceLink
@@ -53,7 +55,7 @@ export default function SwarmStacks({
           {
             accessorKey: "State",
             header: ({ column }) => (
-              <SortableHeader column={column} title="State" />
+              <SortableHeader column={column} title={t("State")} />
             ),
             cell: ({ row }) => (
               <StatusBadge
@@ -65,7 +67,7 @@ export default function SwarmStacks({
           {
             accessorKey: "Services",
             header: ({ column }) => (
-              <SortableHeader column={column} title="Services" />
+              <SortableHeader column={column} title={t("Services")} />
             ),
           },
         ]}

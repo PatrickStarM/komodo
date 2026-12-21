@@ -9,6 +9,7 @@ import { CopyButton } from "mogh_ui";
 import { languageFromPath } from "mogh_ui";
 import { MonacoEditor } from "@/components/monaco-editor";
 import { RemoteFileCard, RemoteFileErrorCard } from "../remote-file";
+import { useT } from "@/lib/i18n";
 
 export default function StackInfo({
   id,
@@ -17,6 +18,7 @@ export default function StackInfo({
   id: string;
   titleOther: ReactNode;
 }) {
+  const t = useT();
   const [edits, setEdits] = useLocalDraft<Record<string, string | undefined>>(
     { key: `stack-${id}-edits`, defaultValue: {} },
   );
@@ -27,8 +29,8 @@ export default function StackInfo({
     onSuccess: (res) => {
       notifications.show({
         message: res.success
-          ? "Contents written."
-          : "Failed to write contents.",
+          ? t("Contents written.")
+          : t("Failed to write contents."),
         color: res.success ? "green" : "red",
       });
     },
@@ -79,9 +81,9 @@ export default function StackInfo({
             key={content.path}
             label={
               <Group ff="monospace">
-                <Text c="dimmed">File:</Text>
+                <Text c="dimmed">{t("File:")}</Text>
                 {content.path}
-                <CopyButton label="file path" content={content.path} />
+                <CopyButton label={t("file path")} content={content.path} />
               </Group>
             }
             contents={content.contents}
@@ -115,10 +117,10 @@ export default function StackInfo({
         <Stack className="bordered-light" bdrs="md" p="xl">
           {/* HEADER */}
           <Stack ff="monospace" gap="0">
-            <Text fz="md">Deployed config:</Text>
+            <Text fz="md">{t("Deployed config:")}</Text>
             <Text fz="sm" c="dimmed">
-              Output of '<code>docker compose config</code>' when Stack was last
-              deployed.
+              {t("Output of")} '<code>docker compose config</code>'{" "}
+              {t("when Stack was last deployed.")}
             </Text>
           </Stack>
 

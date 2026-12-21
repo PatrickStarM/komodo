@@ -15,12 +15,14 @@ import {
 import { ColorIntention, hexColorByIntention } from "mogh_ui";
 import { LucideIcon } from "lucide-react";
 import { serverThresholds } from "./hooks";
+import { useT } from "@/lib/i18n";
 
 export interface ServerStatsCardProps {
   id: string;
 }
 
 export default function ServerStatsCard({ id }: ServerStatsCardProps) {
+  const t = useT();
   const { preferences } = useDashboardPreferences();
   const server = useServer(id);
   const isServerAvailable = server?.info.state === Types.ServerState.Ok;
@@ -97,25 +99,25 @@ export default function ServerStatsCard({ id }: ServerStatsCardProps) {
   const statItems = useMemo(
     () => [
       {
-        label: "CPU",
+        label: t("CPU"),
         icon: ICONS.Cpu,
         percentage: cpuPercentage,
         type: "cpu" as const,
       },
       {
-        label: "Memory",
+        label: t("Memory"),
         icon: ICONS.Memory,
         percentage: memoryPercentage,
         type: "memory" as const,
       },
       {
-        label: "Disk",
+        label: t("Disk"),
         icon: ICONS.Disk,
         percentage: diskPercentage,
         type: "disk" as const,
       },
     ],
-    [cpuPercentage, memoryPercentage, diskPercentage],
+    [cpuPercentage, memoryPercentage, diskPercentage, t],
   );
   const theme = useComputedColorScheme();
 
@@ -149,7 +151,7 @@ export default function ServerStatsCard({ id }: ServerStatsCardProps) {
           )}
         >
           <Text fw="bold" fs="italic" c="dimmed">
-            {isDisabled ? "Disabled" : "Unreachable"}
+            {isDisabled ? t("Disabled") : t("Unreachable")}
           </Text>
         </Center>
       )}

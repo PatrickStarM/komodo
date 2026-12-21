@@ -48,6 +48,7 @@ import { DEFAULT_STACK_FILE_CONTENTS, useFullStack } from "..";
 import { ReactNode } from "react";
 import WebhookBuilder from "@/components/webhook/builder";
 import CopyWebhookUrl from "@/components/webhook/copy-url";
+import { useT } from "@/lib/i18n";
 
 type StackMode = "UI Defined" | "Files On Server" | "Git Repo" | undefined;
 const STACK_MODES = ["UI Defined", "Files On Server", "Git Repo"] as const;
@@ -73,6 +74,7 @@ export default function StackConfig({
   id: string;
   titleOther: ReactNode;
 }) {
+  const t = useT();
   const [show, setShow] = useLocalStorage({
     key: `stack-${id}-show`,
     defaultValue: {
@@ -163,22 +165,27 @@ export default function StackConfig({
   });
 
   const chooseMode: ConfigGroupArgs<Types.StackConfig> = {
-    label: "Choose Mode",
+    label: t("Choose Mode"),
     labelHidden: true,
     fields: {
       server_id: () => {
         return (
           <ConfigItem
-            label="Choose Mode"
-            description="Will the file contents be defined in UI, stored on the server, or pulled from a git repo?"
+            label={t("Choose Mode")}
+            description={t(
+              "Will the file contents be defined in UI, stored on the server, or pulled from a git repo?",
+            )}
           >
             <Select
               w="fit-content"
-              placeholder="Choose Mode"
+              placeholder={t("Choose Mode")}
               value={mode}
               onChange={(mode) => mode && setMode(mode as StackMode)}
               disabled={disabled}
-              data={STACK_MODES}
+              data={STACK_MODES.map((mode) => ({
+                value: mode,
+                label: t(mode),
+              }))}
             />
           </ConfigItem>
         );
@@ -187,8 +194,11 @@ export default function StackConfig({
   };
 
   const environment: ConfigGroupArgs<Types.StackConfig> = {
-    label: "Environment",
-    description: `Pass these variables to the docker ${currSwarmId ? "stack" : "compose"} command`,
+    label: t("Environment"),
+    description: t(
+      "Pass these variables to the docker {command} command",
+      { command: currSwarmId ? "stack" : "compose" },
+    ),
     actions: (
       <ShowHideButton
         show={show.env}
@@ -209,8 +219,9 @@ export default function StackConfig({
         </Stack>
       ),
       env_file_path: {
-        description:
+        description: t(
           "The path to write the file to, relative to the 'Run Directory'.",
+        ),
         placeholder: ".env",
       },
       additional_env_files:
@@ -222,7 +233,7 @@ export default function StackConfig({
             typeof v === "string" ? { path: v, track: true } : v,
           );
           return (
-            <ConfigItem label="Additional Env Files">
+            <ConfigItem label={t("Additional Env Files")}>
               <Stack>
                 {files.map((file, i) => (
                   <Group key={i}>
@@ -247,7 +258,7 @@ export default function StackConfig({
                     />
                     <Group>
                       <EnableSwitch
-                        label="Track"
+                        label={t("Track")}
                         checked={file.track ?? true}
                         onCheckedChange={(track) => {
                           set({
@@ -262,7 +273,7 @@ export default function StackConfig({
                     </Group>
                     {!disabled && (
                       <ActionIcon
-                        aria-label="Remove env file"
+                        aria-label={t("Remove env file")}
                         color="red"
                         onClick={() => {
                           set({
@@ -290,13 +301,13 @@ export default function StackConfig({
                     leftSection={<ICONS.Add size="1rem" />}
                     w={{ base: "85%", lg: 400 }}
                   >
-                    Add Env File
+                    {t("Add Env File")}
                   </Button>
                 )}
                 <Text c="dimmed" fz="sm">
-                  Add additional env files to pass with '--env-file'. Relative
-                  to the 'Run Directory'. Uncheck 'Track' for externally managed
-                  files (e.g., sops decrypted).
+                  {t(
+                    "Add additional env files to pass with '--env-file'. Relative to the 'Run Directory'. Uncheck 'Track' for externally managed files (e.g., sops decrypted).",
+                  )}
                 </Text>
               </Stack>
             </ConfigItem>
@@ -306,13 +317,15 @@ export default function StackConfig({
   };
 
   const configFiles: ConfigGroupArgs<Types.StackConfig> = {
-    label: "Config Files",
+    label: t("Config Files"),
     labelHidden: true,
     fields: {
       config_files: (value, set) => (
         <ConfigItem
-          label="Config Files"
-          description="Add other config files to associate with the Stack, and edit in the UI. Relative to 'Run Directory'."
+          label={t("Config Files")}
+          description={t(
+            "Add other config files to associate with the Stack, and edit in the UI. Relative to 'Run Directory'.",
+          )}
         >
           <StackConfigFiles
             services={allServices}
@@ -329,14 +342,16 @@ export default function StackConfig({
 
   const generalCommon: ConfigGroupArgs<Types.StackConfig>[] = [
     {
-      label: "Auto Update",
+      label: t("Auto Update"),
       labelHidden: true,
       fields: {
         poll_for_updates: (poll, set) => {
           return (
             <ConfigSwitch
-              label="Poll for Updates"
-              description="Check for updates to the image during Global Auto Update."
+              label={t("Poll for Updates")}
+              description={t(
+                "Check for updates to the image during Global Auto Update.",
+              )}
               value={auto_update || poll}
               onCheckedChange={(poll_for_updates) => set({ poll_for_updates })}
               disabled={disabled || auto_update}
@@ -346,13 +361,15 @@ export default function StackConfig({
         auto_update_skip_services: (values, set) =>
           autoOrPollUpdates && (
             <ConfigItem
-              label="Ignore Services During Auto Update"
-              description="Services listed here are skipped only during Global Auto Update checks. Manual checks still include all services."
+              label={t("Ignore Services During Auto Update")}
+              description={t(
+                "Services listed here are skipped only during Global Auto Update checks. Manual checks still include all services.",
+              )}
             >
               <MultiSelect
                 leftSection={<ICONS.Service size="1rem" />}
                 placeholder={
-                  values?.length ? "Add services" : "Select services"
+                  values?.length ? t("Add services") : t("Select services")
                 }
                 value={values}
                 data={allServices}
@@ -369,14 +386,17 @@ export default function StackConfig({
             </ConfigItem>
           ),
         auto_update: {
-          description:
+          description: t(
             "Trigger a redeploy if a newer image is found. The redeploy always pulls, regardless of Pre Pull Images.",
+          ),
         },
         auto_update_all_services: (value, set) => {
           return (
             <ConfigSwitch
-              label="Full Stack Auto Update"
-              description="Always redeploy full stack instead of just specific services with update."
+              label={t("Full Stack Auto Update")}
+              description={t(
+                "Always redeploy full stack instead of just specific services with update.",
+              )}
               value={value}
               onCheckedChange={(auto_update_all_services) =>
                 set({ auto_update_all_services })
@@ -388,19 +408,27 @@ export default function StackConfig({
       },
     },
     {
-      label: "Alerts",
+      label: t("Alerts"),
       labelHidden: true,
       fields: {
         send_alerts: {
-          label: "Send State Change Alerts",
+          label: t("Send State Change Alerts"),
           description: currSwarmId
-            ? "Send an alert when the stack is deployed to or removed from the Swarm."
-            : "Send an alert when the stack state changes (containers starting, stopping, crashing).",
+            ? t(
+                "Send an alert when the stack is deployed to or removed from the Swarm.",
+              )
+            : t(
+                "Send an alert when the stack state changes (containers starting, stopping, crashing).",
+              ),
         },
         send_unhealthy_alerts: {
           description: currSwarmId
-            ? "Send an alert when a service's tasks don't match their desired state."
-            : "Send an alert when a service's container is running, but failing its healthcheck.",
+            ? t(
+                "Send an alert when a service's tasks don't match their desired state.",
+              )
+            : t(
+                "Send an alert when a service's container is running, but failing its healthcheck.",
+              ),
         },
       },
     },
@@ -409,28 +437,33 @@ export default function StackConfig({
 
   const advanced: ConfigGroupArgs<Types.StackConfig>[] = [
     {
-      label: "Project Name",
+      label: t("Project Name"),
       labelHidden: true,
       fields: {
         project_name: {
-          placeholder: "Compose project name",
-          description:
+          placeholder: t("Compose project name"),
+          description: t(
             "Optionally set a different compose project name. If importing existing stack, this should match the compose project name on your host.",
+          ),
         },
       },
     },
     {
-      label: "Ignore Services",
+      label: t("Ignore Services"),
       labelHidden: true,
       fields: {
         ignore_services: (values, set) => (
           <ConfigItem
-            label="Ignore Services"
-            description="If your compose file has init services that exit early, ignore them here so your stack will report the correct health."
+            label={t("Ignore Services")}
+            description={t(
+              "If your compose file has init services that exit early, ignore them here so your stack will report the correct health.",
+            )}
           >
             <MultiSelect
               leftSection={<ICONS.Service size="1rem" />}
-              placeholder={values?.length ? "Add services" : "Select services"}
+              placeholder={
+                values?.length ? t("Add services") : t("Select services")
+              }
               value={values}
               data={allServices}
               onChange={(ignore_services) => set({ ignore_services })}
@@ -446,13 +479,15 @@ export default function StackConfig({
       },
     },
     {
-      label: "Pull Images",
+      label: t("Pull Images"),
       labelHidden: true,
       fields: {
         registry_provider: (provider, set) => {
           return (
             <ProviderSelectorConfig
-              description="Login to a registry for private image access."
+              description={t(
+                "Login to a registry for private image access.",
+              )}
               accountType="docker"
               selected={provider}
               disabled={disabled}
@@ -475,33 +510,37 @@ export default function StackConfig({
               selected={value}
               onSelect={(registry_account) => set({ registry_account })}
               disabled={disabled}
-              placeholder="None"
+              placeholder={t("None")}
             />
           );
         },
         auto_pull: {
-          label: "Pre Pull Images",
+          label: t("Pre Pull Images"),
           hidden: !!currSwarmId,
-          description:
+          description: t(
             "Run 'docker compose pull --ignore-buildable' before redeploying the Stack. Services with a 'build' section are skipped. Otherwise, use 'pull_policy' in docker compose file. Auto Update always pulls, regardless of this setting.",
+          ),
         },
       },
     },
     {
-      label: "Build Images",
+      label: t("Build Images"),
       hidden: !!currSwarmId,
       labelHidden: true,
       fields: {
         run_build: {
-          label: "Pre Build Images",
-          description:
+          label: t("Pre Build Images"),
+          description: t(
             "Run 'docker compose build' before redeploying the Stack. Otherwise, can use '--build' as an Extra Arg.",
+          ),
         },
         build_extra_args: (value, set) =>
           runBuild && (
             <ConfigItem
-              label="Build Extra Args"
-              description="Add extra args inserted after 'docker compose build'"
+              label={t("Build Extra Args")}
+              description={t(
+                "Add extra args inserted after 'docker compose build'",
+              )}
             >
               {!disabled && (
                 <AddExtraArg
@@ -531,31 +570,39 @@ export default function StackConfig({
       },
     },
     {
-      label: "Destroy",
+      label: t("Destroy"),
       labelHidden: true,
       fields: {
         force_recreate: {
-          label: "Force Recreate",
+          label: t("Force Recreate"),
           description: currSwarmId
-            ? "Run 'docker service update --force' on every service after the deploy, restarting them (rolling) even when their spec is unchanged."
-            : "Add '--force-recreate' to 'docker compose up', recreating the containers even when the compose config and images are unchanged. Unlike Destroy Before Deploy, the network and anonymous volumes are kept.",
+            ? t(
+                "Run 'docker service update --force' on every service after the deploy, restarting them (rolling) even when their spec is unchanged.",
+              )
+            : t(
+                "Add '--force-recreate' to 'docker compose up', recreating the containers even when the compose config and images are unchanged. Unlike Destroy Before Deploy, the network and anonymous volumes are kept.",
+              ),
         },
         destroy_before_deploy: {
-          label: "Destroy Before Deploy",
+          label: t("Destroy Before Deploy"),
           description: currSwarmId
-            ? "Run 'docker stack rm' before redeploying the Stack."
-            : "Run 'docker compose down' before redeploying the Stack. Note: a partial (per service) deploy removes just the given services ('compose rm -sf'), keeping the project network and any services which 'depends_on' them running.",
+            ? t("Run 'docker stack rm' before redeploying the Stack.")
+            : t(
+                "Run 'docker compose down' before redeploying the Stack. Note: a partial (per service) deploy removes just the given services ('compose rm -sf'), keeping the project network and any services which 'depends_on' them running.",
+              ),
         },
       },
     },
     {
-      label: "Pre Deploy",
+      label: t("Pre Deploy"),
       labelHidden: true,
       fields: {
         pre_deploy: (value, set) => (
           <ConfigItem
-            label="Pre Deploy"
-            description="Execute a shell command before running docker compose up. The 'path' is relative to the Run Directory"
+            label={t("Pre Deploy")}
+            description={t(
+              "Execute a shell command before running docker compose up. The 'path' is relative to the Run Directory",
+            )}
           >
             <SystemCommand
               value={value}
@@ -567,13 +614,15 @@ export default function StackConfig({
       },
     },
     {
-      label: "Post Deploy",
+      label: t("Post Deploy"),
       labelHidden: true,
       fields: {
         post_deploy: (value, set) => (
           <ConfigItem
-            label="Post Deploy"
-            description="Execute a shell command after running docker compose up. The 'path' is relative to the Run Directory"
+            label={t("Post Deploy")}
+            description={t(
+              "Execute a shell command after running docker compose up. The 'path' is relative to the Run Directory",
+            )}
           >
             <SystemCommand
               value={value}
@@ -585,8 +634,8 @@ export default function StackConfig({
       },
     },
     {
-      label: "Wrapper",
-      description: "Optional wrapper for secrets management tools.",
+      label: t("Wrapper"),
+      description: t("Optional wrapper for secrets management tools."),
       fields: {
         compose_cmd_wrapper: (value, set) => (
           <MonacoEditor
@@ -609,12 +658,17 @@ export default function StackConfig({
           );
           return (
             <ConfigItem
-              label="Apply To"
-              description={`Select which docker ${currSwarmId ? "stack" : "compose"} subcommands to wrap.`}
+              label={t("Apply To")}
+              description={t(
+                "Select which docker {command} subcommands to wrap.",
+                { command: currSwarmId ? "stack" : "compose" },
+              )}
             >
               <MultiSelect
                 placeholder={
-                  filtered.length ? "Add commands" : "Select commands"
+                  filtered.length
+                    ? t("Add commands")
+                    : t("Select commands")
                 }
                 value={filtered}
                 data={commands}
@@ -633,18 +687,18 @@ export default function StackConfig({
       },
     },
     {
-      label: "Extra Args",
+      label: t("Extra Args"),
       labelHidden: true,
       fields: {
         extra_args: (value, set) => (
           <ConfigItem
-            label="Extra Args"
+            label={t("Extra Args")}
             description={
               <Group gap="xs">
                 <Text>
-                  Pass extra arguments to docker '
-                  {currSwarmId ? "stack deploy" : "compose up"}
-                  '.
+                  {t("Pass extra arguments to docker '{command}'.", {
+                    command: currSwarmId ? "stack deploy" : "compose up",
+                  })}
                 </Text>
                 <Text
                   className="hover-underline"
@@ -657,7 +711,7 @@ export default function StackConfig({
                   }
                   target="_blank"
                 >
-                  See docker docs.
+                  {t("See docker docs.")}
                 </Text>
               </Group>
             }
@@ -698,18 +752,23 @@ export default function StackConfig({
       "": [
         ...swarmServerGroup,
         {
-          label: "Files",
+          label: t("Files"),
           labelHidden: true,
           fields: {
             run_directory: {
-              label: "Run Directory",
-              description: `Set the working directory when running the 'compose up' command. Can be absolute path, or relative to $PERIPHERY_STACK_DIR/${stack.name}`,
+              label: t("Run Directory"),
+              description: t(
+                "Set the working directory when running the 'compose up' command. Can be absolute path, or relative to {path}",
+                { path: `$PERIPHERY_STACK_DIR/${stack.name}` },
+              ),
               placeholder: "/path/to/folder",
             },
             file_paths: (value, set) => (
               <ConfigList
-                label="File Paths"
-                description="Add files to include using 'docker compose -f'. If empty, uses 'compose.yaml'. Relative to 'Run Directory'."
+                label={t("File Paths")}
+                description={t(
+                  "Add files to include using 'docker compose -f'. If empty, uses 'compose.yaml'. Relative to 'Run Directory'.",
+                )}
                 field="file_paths"
                 values={value ?? []}
                 set={set}
@@ -731,7 +790,7 @@ export default function StackConfig({
       "": [
         ...swarmServerGroup,
         {
-          label: "Source",
+          label: t("Source"),
           labelHidden: true,
           fields: {
             linked_repo: (linkedRepo, set) => (
@@ -768,37 +827,43 @@ export default function StackConfig({
                         selected={value}
                         onSelect={(git_account) => set({ git_account })}
                         disabled={disabled}
-                        placeholder="None"
+                        placeholder={t("None")}
                       />
                     );
                   },
                   repo: {
-                    placeholder: "Enter repo",
-                    description:
+                    placeholder: t("Enter repo"),
+                    description: t(
                       "The repo path on the provider. {namespace}/{repo_name}",
+                    ),
                   },
                   branch: {
-                    placeholder: "Enter branch",
-                    description:
+                    placeholder: t("Enter branch"),
+                    description: t(
                       "Select a custom branch, or default to 'main'.",
+                    ),
                   },
                   commit: {
-                    label: "Commit Hash",
-                    placeholder: "Input commit hash",
-                    description:
+                    label: t("Commit Hash"),
+                    placeholder: t("Input commit hash"),
+                    description: t(
                       "Optional. Switch to a specific commit hash after cloning the branch.",
+                    ),
                   },
                   clone_path: {
                     placeholder: "/clone/path/on/host",
                     description: (
                       <Stack gap="0">
                         <Text component="span">
-                          Explicitly specify the folder on the host to clone the
-                          repo in.
+                          {t(
+                            "Explicitly specify the folder on the host to clone the repo in.",
+                          )}
                         </Text>
                         <Text component="span">
-                          If <b>relative</b> (no leading '/'), relative to{" "}
-                          {"$root_directory/stacks/" + stack.name}
+                          {t(
+                            "If relative (no leading '/'), relative to {path}",
+                            { path: "$root_directory/stacks/" + stack.name },
+                          )}
                         </Text>
                       </Stack>
                     ),
@@ -806,28 +871,28 @@ export default function StackConfig({
                 }
               : {}),
             reclone: {
-              description:
+              description: t(
                 "Delete the repo folder and clone it again, instead of using 'git pull'.",
+              ),
             },
           },
         },
         {
-          label: "Files",
+          label: t("Files"),
           labelHidden: true,
           fields: {
             run_directory: {
-              description: (
-                <>
-                  Set the working directory when running the compose up command,
-                  <b>relative to the root of the repo.</b>
-                </>
+              description: t(
+                "Set the working directory when running the compose up command, relative to the root of the repo.",
               ),
               placeholder: "path/to/folder",
             },
             file_paths: (value, set) => (
               <ConfigList
-                label="File Paths"
-                description="Add files to include using 'docker compose -f'. If empty, uses 'compose.yaml'. Relative to 'Run Directory'."
+                label={t("File Paths")}
+                description={t(
+                  "Add files to include using 'docker compose -f'. If empty, uses 'compose.yaml'. Relative to 'Run Directory'.",
+                )}
                 field="file_paths"
                 values={value ?? []}
                 set={set}
@@ -841,8 +906,11 @@ export default function StackConfig({
         configFiles,
         ...generalCommon,
         {
-          label: "Webhooks",
-          description: `Copy the webhook given here, and configure your ${webhookIntegration}-style repo provider to send webhooks to Komodo`,
+          label: t("Webhooks"),
+          description: t(
+            "Copy the webhook given here, and configure your {provider}-style repo provider to send webhooks to Komodo",
+            { provider: webhookIntegration },
+          ),
           actions: (
             <ShowHideButton
               show={show.webhooks}
@@ -857,9 +925,9 @@ export default function StackConfig({
                   return null;
                 }
                 return (
-                  <ConfigItem label="Configure Branch">
+                  <ConfigItem label={t("Configure Branch")}>
                     <Text>
-                      Must configure Branch before webhooks will work.
+                      {t("Must configure Branch before webhooks will work.")}
                     </Text>
                   </ConfigItem>
                 );
@@ -868,7 +936,7 @@ export default function StackConfig({
               Deploy: () =>
                 (update.branch ?? config.branch) && (
                   <CopyWebhookUrl
-                    label="Webhook URL - Deploy"
+                    label={t("Webhook URL - Deploy")}
                     integration={webhookIntegration}
                     path={webhookPath(
                       "stack",
@@ -879,8 +947,9 @@ export default function StackConfig({
                 ),
             }),
             webhook_force_deploy: {
-              description:
+              description: t(
                 "Usually the Stack won't deploy unless there are changes to the files. Use this to force deploy.",
+              ),
             },
             webhook_enabled: true,
             webhook_secret: WEBHOOK_SECRET_FIELD,
@@ -894,8 +963,8 @@ export default function StackConfig({
       "": [
         ...swarmServerGroup,
         {
-          label: "Compose File",
-          description: "Manage the compose file contents here.",
+          label: t("Compose File"),
+          description: t("Manage the compose file contents here."),
           actions: (
             <ShowHideButton
               show={show.file}

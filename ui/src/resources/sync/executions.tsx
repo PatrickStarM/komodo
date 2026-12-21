@@ -19,8 +19,10 @@ import {
 } from "@/lib/sync";
 import { sanitizeOnlySpan } from "@/lib/log-html";
 import ConfirmModalWithDisable from "@/components/confirm-modal-with-disable";
+import { useT } from "@/lib/i18n";
 
 export function RefreshSync({ id }: { id: string }) {
+  const t = useT();
   const inv = useInvalidate();
   const { mutate, isPending } = useWrite("RefreshResourceSyncPending", {
     onSuccess: () => inv(["GetResourceSync"], ["ListResourceSyncs"]),
@@ -40,12 +42,13 @@ export function RefreshSync({ id }: { id: string }) {
       onClick={() => mutate({ sync: id })}
       disabled={pending}
     >
-      Refresh
+      {t("Refresh")}
     </Button>
   );
 }
 
 export function ExecuteSync({ id }: { id: string }) {
+  const t = useT();
   const { mutateAsync: execute, isPending } = useExecute(
     "RunSync",
     useInvalidateActionStateAfter("GetResourceSyncActionState"),
@@ -90,7 +93,7 @@ export function ExecuteSync({ id }: { id: string }) {
       disabled={pending}
       loading={pending}
     >
-      Execute Sync
+      {t("Execute Sync")}
     </ConfirmModalWithDisable>
   );
 }
@@ -100,6 +103,7 @@ export function ExecuteSync({ id }: { id: string }) {
  * why (its pending error, once refreshed).
  */
 function EmptyDeleteRefused({ error }: { error?: string }) {
+  const t = useT();
   return (
     <Stack gap={4} maw={360}>
       <Button
@@ -108,7 +112,7 @@ function EmptyDeleteRefused({ error }: { error?: string }) {
         rightSection={<ICONS.Run size="1rem" />}
         disabled
       >
-        Execute Sync
+        {t("Execute Sync")}
       </Button>
       <Text
         c="red"
@@ -117,7 +121,9 @@ function EmptyDeleteRefused({ error }: { error?: string }) {
         dangerouslySetInnerHTML={{
           __html: sanitizeOnlySpan(
             error ||
-              "The sync files declare nothing, so Core refuses to delete. Set 'Allow Deleting Everything' to delete everything this sync includes.",
+              t(
+                "The sync files declare nothing, so Core refuses to delete. Set 'Allow Deleting Everything' to delete everything this sync includes.",
+              ),
           ),
         }}
       />
@@ -130,6 +136,7 @@ function EmptyDeleteRefused({ error }: { error?: string }) {
  * first resource path which isn't a `.toml` file): why.
  */
 function CommitRefused({ reason }: { reason: string }) {
+  const t = useT();
   return (
     <Stack gap={4} maw={360}>
       <Button
@@ -138,7 +145,7 @@ function CommitRefused({ reason }: { reason: string }) {
         rightSection={<ICONS.Commit size="1rem" />}
         disabled
       >
-        Commit Changes
+        {t("Commit Changes")}
       </Button>
       <Text c="red" fz="xs" lineClamp={5}>
         {reason}
@@ -148,6 +155,7 @@ function CommitRefused({ reason }: { reason: string }) {
 }
 
 export function CommitSync({ id }: { id: string }) {
+  const t = useT();
   const { mutateAsync: commit, isPending } = useWrite("CommitSync");
   const sync = useFullResourceSync(id);
   const { view } = useResourceSyncTabsView(sync);
@@ -179,7 +187,7 @@ export function CommitSync({ id }: { id: string }) {
         disabled={isPending}
         loading={isPending}
       >
-        Commit Changes
+        {t("Commit Changes")}
       </ConfirmButton>
     );
   } else {
@@ -191,7 +199,7 @@ export function CommitSync({ id }: { id: string }) {
         disabled={isPending}
         loading={isPending}
       >
-        Commit Changes
+        {t("Commit Changes")}
       </ConfirmModalWithDisable>
     );
   }

@@ -12,10 +12,12 @@ import { ReactNode, useMemo } from "react";
 import { useParams } from "react-router-dom";
 import ResourceLink from "@/resources/link";
 import DeleteTerminal from "./terminals/delete";
+import { useT } from "@/lib/i18n";
 
 type WithTerminal = "servers" | "deployments" | "stacks" | string;
 
 export default function Terminal() {
+  const t = useT();
   const { type, id, terminal, container, service } = useParams() as {
     type: WithTerminal;
     id: string;
@@ -45,14 +47,16 @@ export default function Terminal() {
           terminal={terminal}
         />
       ) : (
-        <Text>Missing :service in URL</Text>
+        <Text>{t("Missing :service in URL")}</Text>
       );
 
     case "deployments":
       return <DeploymentTerminalPage id={id} terminal={terminal} />;
 
     default:
-      return <Text>This resource type does not have any Terminals.</Text>;
+      return (
+        <Text>{t("This resource type does not have any Terminals.")}</Text>
+      );
   }
 }
 
@@ -63,8 +67,9 @@ function ServerTerminalPage({
   id: string;
   terminal: string;
 }) {
+  const t = useT();
   const server = useServer(id);
-  useSetTitle(`${server?.name} | Terminal | ${terminal}`);
+  useSetTitle(`${server?.name} | ${t("Terminal")} | ${terminal}`);
   const target: Types.TerminalTarget = useMemo(
     () => ({
       type: "Server",
@@ -90,8 +95,9 @@ function ContainerTerminalPage({
   container: string;
   terminal: string;
 }) {
+  const t = useT();
   const server = useServer(id);
-  useSetTitle(`${server?.name} | ${container} Terminal | ${terminal}`);
+  useSetTitle(`${server?.name} | ${container} ${t("Terminal")} | ${terminal}`);
   const target: Types.TerminalTarget = useMemo(
     () => ({
       type: "Container",
@@ -119,8 +125,9 @@ function StackServiceTerminalPage({
   service: string;
   terminal: string;
 }) {
+  const t = useT();
   const stack = useStack(id);
-  useSetTitle(`${stack?.name} | ${service} Terminal | ${terminal}`);
+  useSetTitle(`${stack?.name} | ${service} ${t("Terminal")} | ${terminal}`);
   const target: Types.TerminalTarget = useMemo(
     () => ({
       type: "Stack",
@@ -154,8 +161,9 @@ function DeploymentTerminalPage({
   id: string;
   terminal: string;
 }) {
+  const t = useT();
   const deployment = useDeployment(id);
-  useSetTitle(`${deployment?.name} | Terminal | ${terminal}`);
+  useSetTitle(`${deployment?.name} | ${t("Terminal")} | ${terminal}`);
   const target: Types.TerminalTarget = useMemo(
     () => ({
       type: "Deployment",
@@ -181,13 +189,14 @@ function TerminalLayout({
   target: Types.TerminalTarget;
   Link: ReactNode;
 }) {
+  const t = useT();
   return (
     <Page
       title={terminal}
       icon={ICONS.Terminal}
       customDescription={
         <>
-          <Text>Terminal</Text>|{Link}|
+          <Text>{t("Terminal")}</Text>|{Link}|
           <DeleteTerminal
             terminal={terminal}
             target={target}

@@ -4,6 +4,7 @@
 import ConfirmModalWithDisable from "@/components/confirm-modal-with-disable";
 import { PieChartItem } from "@/components/dashboard-summary";
 import { ICONS } from "@/lib/icons";
+import { translate, useT } from "@/lib/i18n";
 import { Group, Text } from "@mantine/core";
 import { Clock } from "lucide-react";
 import { ConfirmButton } from "mogh_ui";
@@ -15,21 +16,34 @@ export function runnableSummaryData(
     | undefined,
 ): PieChartItem[] {
   return [
-    { title: "Ok", intention: "Good", value: summary?.ok ?? 0 },
-    { title: "Running", intention: "Warning", value: summary?.running ?? 0 },
-    { title: "Failed", intention: "Critical", value: summary?.failed ?? 0 },
-    { title: "Unknown", intention: "Unknown", value: summary?.unknown ?? 0 },
+    { title: translate("Ok"), intention: "Good", value: summary?.ok ?? 0 },
+    {
+      title: translate("Running"),
+      intention: "Warning",
+      value: summary?.running ?? 0,
+    },
+    {
+      title: translate("Failed"),
+      intention: "Critical",
+      value: summary?.failed ?? 0,
+    },
+    {
+      title: translate("Unknown"),
+      intention: "Unknown",
+      value: summary?.unknown ?? 0,
+    },
   ];
 }
 
 /** "Next Run: <time>" of a scheduled Action / Procedure. */
 export function NextScheduledRun({ nextRun }: { nextRun: number | undefined }) {
+  const t = useT();
   return (
     <Group gap="xs">
       <Clock size="1rem" />
-      Next Run:
+      {t("Next Run:")}
       <Text fw="bold">
-        {nextRun ? new Date(nextRun).toLocaleString() : "Not Scheduled"}
+        {nextRun ? new Date(nextRun).toLocaleString() : t("Not Scheduled")}
       </Text>
     </Group>
   );
@@ -57,6 +71,7 @@ export function RunWithCancel({
   /** Cancelling, or a Cancel already in progress. */
   cancelPending: boolean;
 }) {
+  const t = useT();
   if (running) {
     return (
       <ConfirmButton
@@ -66,7 +81,7 @@ export function RunWithCancel({
         onClick={onCancel}
         loading={cancelPending}
       >
-        Cancel Run
+        {t("Cancel Run")}
       </ConfirmButton>
     );
   }

@@ -68,6 +68,7 @@ import {
 } from "mogh_ui";
 import { handleWriteError } from "@/lib/write-error";
 import { DockerResourceType } from "@/components/docker";
+import { translate } from "@/lib/i18n";
 
 /** A client sending `jwt`, by default this tab's current token. */
 export function komodo_client(jwt = MoghAuth.LOGIN_TOKENS.jwt()) {
@@ -601,7 +602,12 @@ function showRequestError(
 ) {
   console.log(`${kind} error:`, e);
   notifications.show({
-    title: `${kind} request ${type} failed`,
+    title: translate(
+      kind === "Write"
+        ? "Write request {type} failed"
+        : "Execute request {type} failed",
+      { type },
+    ),
     message: errorNotificationMessage(e),
     color: "red",
   });

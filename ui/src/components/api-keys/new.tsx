@@ -1,5 +1,6 @@
 import { useInvalidate, useWrite } from "@/lib/hooks";
 import { ICONS } from "@/lib/icons";
+import { useT } from "@/lib/i18n";
 import { Button, Group, Modal, Stack, Text, TextInput } from "@mantine/core";
 import { useDisclosure } from "@mantine/hooks";
 import { Types } from "komodo_client";
@@ -21,6 +22,7 @@ export interface NewApiKeyProps {
 }
 
 export default function NewApiKey({ userId }: { userId?: string }) {
+  const t = useT();
   const [opened, { open, close: _close }] = useDisclosure();
   const [name, setName] = useState("");
   const [expires, setExpires] = useState<ExpiryDays>(90);
@@ -86,8 +88,11 @@ export default function NewApiKey({ userId }: { userId?: string }) {
         withCloseButton={!held}
         title={
           <Text size="lg">
-            {!created && "Create API Key" + (userId ? " for Service User" : "")}
-            {created && "API Key Created"}
+            {!created &&
+              (userId
+                ? t("Create API Key for Service User")
+                : t("Create API Key"))}
+            {created && t("API Key Created")}
           </Text>
         }
       >
@@ -95,11 +100,11 @@ export default function NewApiKey({ userId }: { userId?: string }) {
           {!created && (
             <>
               <Group justify="space-between">
-                <Text>Name</Text>
+                <Text>{t("Name")}</Text>
                 <TextInput
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  placeholder="Optional"
+                  placeholder={t("Optional")}
                   error={nameError}
                   w={{ base: 200, lg: 300 }}
                 />
@@ -112,8 +117,10 @@ export default function NewApiKey({ userId }: { userId?: string }) {
               />
 
               <CidrWhitelistInput
-                label="Source IP whitelist"
-                description="CIDR ranges or ips the key is accepted from. Empty allows all ips."
+                label={t("Source IP whitelist")}
+                description={t(
+                  "CIDR ranges or ips the key is accepted from. Empty allows all ips.",
+                )}
                 value={cidrWhitelist}
                 onChange={setCidrWhitelist}
               />
@@ -127,7 +134,7 @@ export default function NewApiKey({ userId }: { userId?: string }) {
                   loading={userId ? servicePending : regularPending}
                   disabled={!!nameError}
                 >
-                  Create
+                  {t("Create")}
                 </Button>
               </Group>
             </>
@@ -139,14 +146,14 @@ export default function NewApiKey({ userId }: { userId?: string }) {
                 confirmSaved
                 message={
                   <>
-                    Copy the API key and secret.{" "}
-                    <b>The secret will not be shown again.</b>
+                    {t("Copy the API key and secret.")}{" "}
+                    <b>{t("The secret will not be shown again.")}</b>
                   </>
                 }
                 values={[
-                  { label: "API key", value: created.key, monospace: true },
+                  { label: t("API key"), value: created.key, monospace: true },
                   {
-                    label: "API secret",
+                    label: t("API secret"),
                     value: created.secret,
                     monospace: true,
                   },
@@ -159,7 +166,7 @@ export default function NewApiKey({ userId }: { userId?: string }) {
       </Modal>
 
       <Button leftSection={<ICONS.Create size="1rem" />} onClick={open}>
-        New API Key
+        {t("New API Key")}
       </Button>
     </>
   );

@@ -1,3 +1,4 @@
+import { useT } from "@/lib/i18n";
 import { listsEqual, multiSelectStyles } from "@/lib/utils";
 import { UsableResource } from "@/resources";
 import { Box, MultiSelect, MultiSelectProps } from "@mantine/core";
@@ -50,6 +51,7 @@ export default function SpecificPermissionSelector({
   onChange,
   ...props
 }: SpecificPermissionSelectorProps) {
+  const t = useT();
   // The edit in progress, written on blur. It belongs to the
   // permissions it started from: once they change (another row's
   // permissions in this cell, a refetch, the level set to None), the
@@ -64,7 +66,9 @@ export default function SpecificPermissionSelector({
   return (
     <Box w={550}>
       <MultiSelect
-        placeholder={!temp.length ? "Add specific permissions..." : undefined}
+        placeholder={
+          !temp.length ? t("Add specific permissions...") : undefined
+        }
         value={temp}
         onChange={(value) =>
           setEdit({
@@ -77,7 +81,10 @@ export default function SpecificPermissionSelector({
           setEdit({ startedFrom, specific: [] });
           onChange([]);
         }}
-        data={ALL_PERMISSIONS_BY_TYPE[type]}
+        data={ALL_PERMISSIONS_BY_TYPE[type]?.map((value) => ({
+          value,
+          label: t(value),
+        }))}
         clearable
         maw={500}
         styles={multiSelectStyles()}

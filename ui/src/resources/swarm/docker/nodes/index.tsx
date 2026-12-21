@@ -17,6 +17,7 @@ import UpdateSwarmNode from "./update";
 import { HoverCard } from "@mantine/core";
 import { LabelsGroup } from "mogh_ui";
 import { swarmNodeKey, swarmNodeLabels } from "@/lib/swarm-nodes";
+import { useT } from "@/lib/i18n";
 
 export default function SwarmNodes({
   id,
@@ -25,6 +26,7 @@ export default function SwarmNodes({
   id: string;
   titleOther: ReactNode;
 }) {
+  const t = useT();
   const [search, setSearch] = useSwarmDockerSearch();
   const nodes =
     useRead("ListSwarmNodes", { swarm: id }, { refetchInterval: 10_000 })
@@ -66,7 +68,7 @@ export default function SwarmNodes({
           {
             accessorKey: "Hostname",
             header: ({ column }) => (
-              <SortableHeader column={column} title="Hostname" />
+              <SortableHeader column={column} title={t("Hostname")} />
             ),
             cell: ({ row }) => (
               <SwarmResourceLink
@@ -80,14 +82,14 @@ export default function SwarmNodes({
           {
             accessorKey: "ID",
             header: ({ column }) => (
-              <SortableHeader column={column} title="ID" />
+              <SortableHeader column={column} title={t("ID")} />
             ),
-            cell: ({ row }) => row.original.ID ?? "Unknown",
+            cell: ({ row }) => row.original.ID ?? t("Unknown"),
           },
           {
             accessorKey: "Role",
             header: ({ column }) => (
-              <SortableHeader column={column} title="Role" />
+              <SortableHeader column={column} title={t("Role")} />
             ),
             cell: ({ row }) => (
               <StatusBadge
@@ -99,7 +101,7 @@ export default function SwarmNodes({
           {
             accessorKey: "State",
             header: ({ column }) => (
-              <SortableHeader column={column} title="State" />
+              <SortableHeader column={column} title={t("State")} />
             ),
             cell: ({ row }) => (
               <StatusBadge
@@ -111,7 +113,7 @@ export default function SwarmNodes({
           {
             accessorKey: "Availability",
             header: ({ column }) => (
-              <SortableHeader column={column} title="Availability" />
+              <SortableHeader column={column} title={t("Availability")} />
             ),
             cell: ({ row }) => (
               <StatusBadge
@@ -125,7 +127,7 @@ export default function SwarmNodes({
           {
             accessorKey: "Labels",
             header: ({ column }) => (
-              <SortableHeader column={column} title="Labels" />
+              <SortableHeader column={column} title={t("Labels")} />
             ),
             cell: ({ row }) => {
               const labels = Object.entries(row.original.Labels ?? {}).sort();
@@ -150,12 +152,12 @@ export default function SwarmNodes({
           {
             accessorKey: "UpdatedAt",
             header: ({ column }) => (
-              <SortableHeader column={column} title="Updated" />
+              <SortableHeader column={column} title={t("Updated")} />
             ),
             cell: ({ row }) =>
               row.original.UpdatedAt
                 ? new Date(row.original.UpdatedAt).toLocaleString()
-                : "Unknown",
+                : t("Unknown"),
           },
           // {
           //   accessorKey: "CreatedAt",

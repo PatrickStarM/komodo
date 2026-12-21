@@ -5,6 +5,7 @@ import { notifications } from "@mantine/notifications";
 import { TextUpdateModal } from "mogh_ui";
 import { Button, Text } from "@mantine/core";
 import { fmtUpperCamelcase } from "mogh_ui";
+import { useT } from "@/lib/i18n";
 
 export default function ResourceDescription({
   type,
@@ -13,6 +14,7 @@ export default function ResourceDescription({
   type: UsableResource;
   id: string;
 }) {
+  const t = useT();
   const { canWrite } = usePermissions({ type, id });
   const inv = useInvalidate();
   const resource = useRead(
@@ -24,15 +26,20 @@ export default function ResourceDescription({
     onSuccess: () => {
       inv([`Get${type}`]);
       notifications.show({
-        message: `Updated description on ${type} '${resource?.name}'`,
+        message: t("Updated description on {type} '{name}'", {
+          type,
+          name: resource?.name ?? "",
+        }),
       });
     },
   });
 
   return (
     <TextUpdateModal
-      title={`Update ${fmtUpperCamelcase(type)} Description`}
-      placeholder="Set Description"
+      title={t("Update {type} Description", {
+        type: fmtUpperCamelcase(type),
+      })}
+      placeholder={t("Set Description")}
       value={resource?.description}
       onUpdate={(description) =>
         updateDescription({ target: { type, id }, description })
@@ -61,7 +68,7 @@ export default function ResourceDescription({
             className="text-ellipsis"
             maw={{ base: 350, md: 600, xl2: 750, xl3: 900, xl4: 1050 }}
           >
-            {resource?.description?.split("\n")[0] || "Set Description"}
+            {resource?.description?.split("\n")[0] || t("Set Description")}
           </Text>
         </Button>
       )}

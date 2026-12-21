@@ -1,4 +1,5 @@
 import { ICONS } from "@/lib/icons";
+import { useT } from "@/lib/i18n";
 import ResourceSelector from "@/resources/selector";
 import { ActionIcon, Button, Group } from "@mantine/core";
 import { ConfigItem } from "mogh_ui";
@@ -21,9 +22,10 @@ export default function ServerIdsField({
   set: (serverIds: string[]) => void;
   disabled: boolean;
 }) {
+  const t = useT();
   const ids = serverIds ?? [];
   return (
-    <ConfigItem label={label} description={description} gap="sm">
+    <ConfigItem label={t(label)} description={t(description)} gap="sm">
       {ids.map((serverId, index) => (
         <Group
           key={index}
@@ -45,7 +47,7 @@ export default function ServerIdsField({
           />
           {!disabled && (
             <ActionIcon
-              aria-label="Remove server"
+              aria-label={t("Remove server")}
               variant="filled"
               color="red"
               onClick={() => set(ids.filter((_, i) => i !== index))}
@@ -61,7 +63,7 @@ export default function ServerIdsField({
           leftSection={<ICONS.Add size="1rem" />}
           w={{ base: "100%", lg: 400 }}
         >
-          Add Server
+          {t("Add Server")}
         </Button>
       )}
     </ConfigItem>

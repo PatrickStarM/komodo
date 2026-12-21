@@ -10,6 +10,7 @@ import { Button, Group, Modal, Stack, Switch, Text } from "@mantine/core";
 import { useDisclosure } from "@mantine/hooks";
 import { Types } from "komodo_client";
 import { useState } from "react";
+import { useT } from "@/lib/i18n";
 
 export default function AlerterConfigResources({
   resources,
@@ -22,6 +23,7 @@ export default function AlerterConfigResources({
   disabled: boolean;
   blacklist: boolean;
 }) {
+  const t = useT();
   const [opened, { open, close }] = useDisclosure();
   // Every resource of 11 types, only needed in the closed by default
   // "Edit Resources" dialog: loaded when it opens.
@@ -136,15 +138,24 @@ export default function AlerterConfigResources({
 
   return (
     <>
-      <ConfigItem label={`Resource ${blacklist ? "Blacklist" : "Whitelist"}`}>
+      <ConfigItem
+        label={
+          blacklist ? t("Resource Blacklist") : t("Resource Whitelist")
+        }
+      >
         <Group>
           <Button leftSection={<ICONS.Edit size="1rem" />} onClick={open}>
-            Edit Resources
+            {t("Edit Resources")}
           </Button>
           {resources.length ? (
             <Text c="dimmed">
-              Alerts {blacklist ? "blacklisted" : "whitelisted"} by{" "}
-              <b>{resources.length}</b> resources
+              {blacklist
+                ? t("Alerts blacklisted by {count} resources", {
+                    count: resources.length,
+                  })
+                : t("Alerts whitelisted by {count} resources", {
+                    count: resources.length,
+                  })}
             </Text>
           ) : undefined}
         </Group>
@@ -152,7 +163,11 @@ export default function AlerterConfigResources({
       <Modal
         opened={opened}
         onClose={close}
-        title={`Edit ${blacklist ? "Blacklisted" : "Whitelisted"} Resources`}
+        title={
+          blacklist
+            ? t("Edit Blacklisted Resources")
+            : t("Edit Whitelisted Resources")
+        }
         size="xl"
       >
         <Stack gap="xs">
@@ -164,7 +179,7 @@ export default function AlerterConfigResources({
               {
                 accessorKey: "type",
                 header: ({ column }) => (
-                  <SortableHeader column={column} title="Resource" />
+                  <SortableHeader column={column} title={t("Resource")} />
                 ),
                 cell: ({ row }) => {
                   const Icon = ICONS[row.original.type as UsableResource];
@@ -179,7 +194,7 @@ export default function AlerterConfigResources({
               {
                 accessorKey: "id",
                 header: ({ column }) => (
-                  <SortableHeader column={column} title="Target" />
+                  <SortableHeader column={column} title={t("Target")} />
                 ),
                 cell: ({ row: { original: resource_target } }) => {
                   return (
@@ -195,7 +210,7 @@ export default function AlerterConfigResources({
                 header: ({ column }) => (
                   <SortableHeader
                     column={column}
-                    title={blacklist ? "Blacklist" : "Whitelist"}
+                    title={blacklist ? t("Blacklist") : t("Whitelist")}
                   />
                 ),
                 cell: ({ row }) => {

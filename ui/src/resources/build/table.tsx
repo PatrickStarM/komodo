@@ -7,6 +7,7 @@ import TableTags from "@/components/tags/table";
 import { BoxProps } from "@mantine/core";
 import ResourceLink from "@/resources/link";
 import FileSource from "@/components/file-source";
+import { useT } from "@/lib/i18n";
 
 const SORT_KEYS = ["Name", "Source", "State"];
 
@@ -20,6 +21,7 @@ export default function BuildTable({
    * and sort updates are passed to this callback. */
   onServerSort?: (sort: { sort_by?: string; sort_desc?: boolean }) => void;
 } & BoxProps) {
+  const t = useT();
   return (
     <ResourceDataTable
       {...boxProps}
@@ -31,7 +33,7 @@ export default function BuildTable({
       columns={[
         {
           header: ({ column }) => (
-            <SortableHeader column={column} title="Name" />
+            <SortableHeader column={column} title={t("Name")} />
           ),
           id: "Name",
           accessorKey: "name",
@@ -39,26 +41,26 @@ export default function BuildTable({
         },
         {
           header: ({ column }) => (
-            <SortableHeader column={column} title="Source" />
+            <SortableHeader column={column} title={t("Source")} />
           ),
           id: "Source",
           accessorKey: "info.repo",
           cell: ({ row }) => <FileSource info={row.original.info} />,
         },
         {
-          header: "Version",
+          header: t("Version"),
           accessorFn: ({ info }) => fmtVersion(info.version),
         },
         {
           id: "State",
           accessorKey: "info.state",
           header: ({ column }) => (
-            <SortableHeader column={column} title="State" />
+            <SortableHeader column={column} title={t("State")} />
           ),
           cell: ({ row }) => <BuildComponents.State id={row.original.id} />,
         },
         {
-          header: "Tags",
+          header: t("Tags"),
           cell: ({ row }) => <TableTags tagIds={row.original.tags} />,
         },
       ]}

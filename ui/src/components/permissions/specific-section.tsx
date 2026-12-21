@@ -1,4 +1,5 @@
 import { useInvalidate, useWrite } from "@/lib/hooks";
+import { useT } from "@/lib/i18n";
 import { levelSortingFn } from "@/lib/utils";
 import { ResourceComponents, UsableResource } from "@/resources";
 import ResourceLink from "@/resources/link";
@@ -23,6 +24,7 @@ export default function SpecificPermissionsSection({
   userTarget,
   ...sectionProps
 }: SpecificPermissionsTableProps) {
+  const t = useT();
   const [showAll, setShowAll] = useState(false);
   const [resourceType, setResourceType] = useState<UsableResource | null>(null);
 
@@ -30,7 +32,7 @@ export default function SpecificPermissionsSection({
   const { mutate: update } = useWrite("UpdatePermissionOnTarget", {
     onSuccess: () => {
       inv(["ListUserTargetPermissions"]);
-      notifications.show({ message: "Updated permission", color: "green" });
+      notifications.show({ message: t("Updated permission"), color: "green" });
     },
   });
 
@@ -56,7 +58,7 @@ export default function SpecificPermissionsSection({
           {
             accessorKey: "resource_target.type",
             header: ({ column }) => (
-              <SortableHeader column={column} title="Resource" />
+              <SortableHeader column={column} title={t("Resource")} />
             ),
             cell: ({ row }) => {
               const RC =
@@ -74,7 +76,7 @@ export default function SpecificPermissionsSection({
           {
             accessorKey: "resource_target",
             header: ({ column }) => (
-              <SortableHeader column={column} title="Target" />
+              <SortableHeader column={column} title={t("Target")} />
             ),
             cell: ({
               row: {
@@ -94,7 +96,7 @@ export default function SpecificPermissionsSection({
             sortFn: (a, b) =>
               levelSortingFn(a.original.level, b.original.level),
             header: ({ column }) => (
-              <SortableHeader column={column} title="Level" />
+              <SortableHeader column={column} title={t("Level")} />
             ),
             cell: ({ row: { original: permission } }) => (
               <PermissionLevelSelector
@@ -113,7 +115,7 @@ export default function SpecificPermissionsSection({
             ),
           },
           {
-            header: "Specific",
+            header: t("Specific"),
             cell: ({ row: { original: permission } }) => {
               return (
                 <SpecificPermissionSelector
@@ -136,11 +138,11 @@ export default function SpecificPermissionsSection({
         ]}
       />
     );
-  }, [showAll, resourceType, permissions, update, userTarget]);
+  }, [showAll, resourceType, permissions, update, userTarget, t]);
 
   return (
     <Section
-      title="Per Resource Permissions"
+      title={t("Per Resource Permissions")}
       titleFz="h3"
       actions={
         <Group>
@@ -152,7 +154,7 @@ export default function SpecificPermissionsSection({
           <LabelledSwitch
             checked={showAll}
             onCheckedChange={setShowAll}
-            label="Show All"
+            label={t("Show All")}
           />
         </Group>
       }

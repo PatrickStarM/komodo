@@ -8,6 +8,7 @@ import SwarmConfigTasksSection from "./tasks";
 import SwarmConfigServicesSection from "./services";
 import SwarmConfigEditSection from "./edit";
 import InspectSection from "@/components/inspect-section";
+import { useT } from "@/lib/i18n";
 
 type SwarmConfigTabsView = "Edit" | "Services" | "Tasks" | "Inspect";
 
@@ -22,6 +23,7 @@ export default function SwarmConfigTabs({
   config,
   intent,
 }: SwarmConfigTabsProps) {
+  const t = useT();
   const { specificInspect } = usePermissions({
     type: "Swarm",
     id: swarm.id,
@@ -31,6 +33,7 @@ export default function SwarmConfigTabs({
   const tabs: ViewTab<SwarmConfigTabsView>[] = [
     {
       value: "Edit",
+      label: t("Edit"),
       icon: ICONS.Edit,
       // It shows the config's data, which needs Inspect too.
       disabled: !specificInspect,
@@ -44,6 +47,7 @@ export default function SwarmConfigTabs({
     },
     {
       value: "Services",
+      label: t("Services"),
       icon: ICONS.SwarmService,
       render: (selector) => (
         <SwarmConfigServicesSection
@@ -56,6 +60,7 @@ export default function SwarmConfigTabs({
     },
     {
       value: "Tasks",
+      label: t("Tasks"),
       icon: ICONS.SwarmTask,
       render: (selector) => (
         <SwarmConfigTasksSection
@@ -68,6 +73,7 @@ export default function SwarmConfigTabs({
     },
     {
       value: "Inspect",
+      label: t("Inspect"),
       icon: ICONS.Inspect,
       disabled: !specificInspect,
       render: (selector) => (

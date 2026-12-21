@@ -11,6 +11,7 @@ import { Types } from "komodo_client";
 import { Download, Upload } from "lucide-react";
 import { fmtSizeBytes } from "mogh_ui";
 import { ReactNode } from "react";
+import { useT } from "@/lib/i18n";
 
 const STAT_ICONS: Record<StatType, ReactNode> = {
   "Load Average": <ICONS.LoadAvg size="1.1rem" />,
@@ -41,6 +42,7 @@ const GRANULARITIES = [
 
 /** The granularity of the historical charts, shared by both pages. */
 export function GranularitySelect() {
+  const t = useT();
   const [granularity, setGranularity] = useStatsGranularity();
   return (
     <Select
@@ -50,7 +52,7 @@ export function GranularitySelect() {
       }
       data={GRANULARITIES}
       w={120}
-      aria-label="Granularity"
+      aria-label={t("Granularity")}
     />
   );
 }

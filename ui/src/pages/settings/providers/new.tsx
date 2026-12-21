@@ -14,12 +14,14 @@ import { useDisclosure } from "@mantine/hooks";
 import { notifications } from "@mantine/notifications";
 import { CircleCheckBig } from "lucide-react";
 import { ChangeEvent, useState } from "react";
+import { useT } from "@/lib/i18n";
 
 export default function NewProviderAccount({
   type,
 }: {
   type: "GitProvider" | "ImageRegistry";
 }) {
+  const t = useT();
   const [opened, { open, close: _close }] = useDisclosure();
   const [domain, setDomain] = useState("");
   const [https, setHttps] = useState(true);
@@ -38,7 +40,7 @@ export default function NewProviderAccount({
   const { mutate: create, isPending } = useWrite(`Create${type}Account`, {
     onSuccess: () => {
       invalidate([`List${type}Accounts`]);
-      notifications.show({ message: "Account created" });
+      notifications.show({ message: t("Account created") });
       close();
     },
   });
@@ -57,22 +59,22 @@ export default function NewProviderAccount({
     | [string, boolean, (checked: boolean) => void, true]
   > = [
     [
-      "Domain",
+      t("Domain"),
       domain,
       (e: ChangeEvent<HTMLInputElement>) => setDomain(e.target.value),
       false,
     ],
     type === "GitProvider"
-      ? ["Use HTTPS", https, (https: boolean) => setHttps(https), true]
+      ? [t("Use HTTPS"), https, (https: boolean) => setHttps(https), true]
       : undefined,
     [
-      "Username",
+      t("Username"),
       username,
       (e: ChangeEvent<HTMLInputElement>) => setUsername(e.target.value),
       false,
     ],
     [
-      "Token",
+      t("Token"),
       token,
       (e: ChangeEvent<HTMLInputElement>) => setToken(e.target.value),
       false,
@@ -80,14 +82,16 @@ export default function NewProviderAccount({
     ],
   ];
   const accountType =
-    type === "ImageRegistry" ? "Registry Account" : "Git Account";
+    type === "ImageRegistry" ? t("Registry Account") : t("Git Account");
 
   return (
     <>
       <Modal
         opened={opened}
         onClose={close}
-        title={<Text size="lg">Create {accountType}</Text>}
+        title={
+          <Text size="lg">{t("Create {type}", { type: accountType })}</Text>
+        }
         size="lg"
       >
         <Stack>
@@ -113,7 +117,9 @@ export default function NewProviderAccount({
               <Group key={title} justify="space-between">
                 {title}
                 <Input
-                  placeholder={`Input ${title.toLowerCase()}`}
+                  placeholder={t("Input {field}", {
+                    field: title.toLowerCase(),
+                  })}
                   value={value}
                   onChange={onChange}
                   // Next to a Username: never the browser's saved
@@ -131,14 +137,14 @@ export default function NewProviderAccount({
               onClick={submit}
               loading={isPending}
             >
-              Create
+              {t("Create")}
             </Button>
           </Group>
         </Stack>
       </Modal>
 
       <Button leftSection={<ICONS.Create size="1rem" />} onClick={open}>
-        New Account
+        {t("New Account")}
       </Button>
     </>
   );

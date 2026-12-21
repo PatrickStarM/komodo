@@ -5,6 +5,7 @@ import { ActionComponents } from ".";
 import TableTags from "@/components/tags/table";
 import { BoxProps } from "@mantine/core";
 import ResourceLink from "@/resources/link";
+import { useT } from "@/lib/i18n";
 
 const SORT_KEYS = ["Name", "State", "NextRun"];
 
@@ -18,6 +19,7 @@ export default function ActionTable({
    * and sort updates are passed to this callback. */
   onServerSort?: (sort: { sort_by?: string; sort_desc?: boolean }) => void;
 } & BoxProps) {
+  const t = useT();
   return (
     <ResourceDataTable
       {...boxProps}
@@ -31,7 +33,7 @@ export default function ActionTable({
           id: "Name",
           accessorKey: "name",
           header: ({ column }) => (
-            <SortableHeader column={column} title="Name" />
+            <SortableHeader column={column} title={t("Name")} />
           ),
           cell: ({ row }) => (
             <ResourceLink type="Action" id={row.original.id} />
@@ -41,7 +43,7 @@ export default function ActionTable({
           id: "State",
           accessorKey: "info.state",
           header: ({ column }) => (
-            <SortableHeader column={column} title="State" />
+            <SortableHeader column={column} title={t("State")} />
           ),
           cell: ({ row }) => <ActionComponents.State id={row.original.id} />,
         },
@@ -49,15 +51,15 @@ export default function ActionTable({
           id: "NextRun",
           accessorKey: "info.next_scheduled_run",
           header: ({ column }) => (
-            <SortableHeader column={column} title="Next Run" />
+            <SortableHeader column={column} title={t("Next Run")} />
           ),
           cell: ({ row }) =>
             row.original.info.next_scheduled_run
               ? new Date(row.original.info.next_scheduled_run).toLocaleString()
-              : "Not Scheduled",
+              : t("Not Scheduled"),
         },
         {
-          header: "Tags",
+          header: t("Tags"),
           cell: ({ row }) => <TableTags tagIds={row.original.tags} />,
         },
       ]}

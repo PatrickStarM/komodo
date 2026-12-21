@@ -4,6 +4,7 @@ import {
   WebhookIdOrName,
   WebhookIntegration,
 } from "@/lib/hooks";
+import { useT } from "@/lib/i18n";
 import { ConfigItem, ConfigItemProps } from "mogh_ui";
 import { Select, Stack } from "@mantine/core";
 import { ReactNode } from "react";
@@ -18,13 +19,14 @@ export default function WebhookBuilder({
   extra,
   ...itemProps
 }: WebhookBuilderProps) {
+  const t = useT();
   const { setIntegration, getIntegration } = useWebhookIntegrations();
   const [idOrName, setIdOrName] = useWebhookIdOrName();
   return (
     <ConfigItem {...itemProps}>
       <Stack gap="xs">
         <Select
-          label="Auth style?"
+          label={t("Auth style?")}
           value={getIntegration(gitProvider)}
           onChange={(integration) =>
             integration &&
@@ -34,10 +36,13 @@ export default function WebhookBuilder({
           w={{ base: "100%", sm: 200 }}
         />
         <Select
-          label="Resource Id or Name?"
+          label={t("Resource Id or Name?")}
           value={idOrName}
           onChange={(value) => value && setIdOrName(value as WebhookIdOrName)}
-          data={["Id", "Name"]}
+          data={[
+            { value: "Id", label: t("Id") },
+            { value: "Name", label: t("Name") },
+          ]}
           w={{ base: "100%", sm: 200 }}
         />
         {extra}

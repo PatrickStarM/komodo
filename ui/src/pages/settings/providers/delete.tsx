@@ -2,6 +2,7 @@ import { useInvalidate, useWrite } from "@/lib/hooks";
 import { ICONS } from "@/lib/icons";
 import { ConfirmButton } from "mogh_ui";
 import { notifications } from "@mantine/notifications";
+import { useT } from "@/lib/i18n";
 
 export default function DeleteProviderAccount({
   type,
@@ -10,11 +11,12 @@ export default function DeleteProviderAccount({
   type: "GitProvider" | "ImageRegistry";
   id: string;
 }) {
+  const t = useT();
   const invalidate = useInvalidate();
   const { mutate, isPending } = useWrite(`Delete${type}Account`, {
     onSuccess: () => {
       invalidate([`List${type}Accounts`], [`Get${type}Account`]);
-      notifications.show({ message: "Account deleted" });
+      notifications.show({ message: t("Account deleted") });
     },
   });
   return (
@@ -24,7 +26,7 @@ export default function DeleteProviderAccount({
       loading={isPending}
       confirmProps={{ variant: "filled", color: "red" }}
     >
-      Delete
+      {t("Delete")}
     </ConfirmButton>
   );
 }

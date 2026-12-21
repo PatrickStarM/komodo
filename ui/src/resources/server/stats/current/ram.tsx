@@ -4,6 +4,7 @@ import { usagePercent } from "@/lib/stats";
 import { Types } from "komodo_client";
 import { useFullServer } from "@/resources/server";
 import { Group, Text } from "@mantine/core";
+import { useT } from "@/lib/i18n";
 
 export function ServerRamUsage({
   id,
@@ -12,6 +13,7 @@ export function ServerRamUsage({
   id: string;
   stats: Types.SystemStats | undefined;
 }) {
+  const t = useT();
   const server = useFullServer(id);
   const usedRam = stats?.mem_used_gb;
   const totalRam = stats?.mem_total_gb;
@@ -24,20 +26,36 @@ export function ServerRamUsage({
       : undefined;
   return (
     <StatBar
-      title="RAM Usage"
+      title={t("RAM Usage")}
       icon={<ICONS.Memory size="1.3rem" />}
       description={
         usedRam !== undefined &&
         totalRam !== undefined && (
           <>
             <Text span fz="sm">
-              Used <b>{usedRam.toFixed(1)} GB</b> of{" "}
+              {t("Used")} <b>{usedRam.toFixed(1)} GB</b> {t("of")}{" "}
               <b>{totalRam.toFixed(1)} GB</b>
             </Text>
             <Group gap="xs" fz="xs" c="dimmed" mt={2}>
-              <span>{availableRam?.toFixed(1)} GB available</span>
-              {zfsArc > 0 && <span>· ZFS ARC {zfsArc.toFixed(1)} GB</span>}
-              {buffCache > 0 && <span>· Cache {buffCache.toFixed(1)} GB</span>}
+              <span>
+                {t("{value} GB available", {
+                  value: availableRam?.toFixed(1) ?? "0",
+                })}
+              </span>
+              {zfsArc > 0 && (
+                <span>
+                  ·{" "}
+                  {t("ZFS ARC {value} GB", { value: zfsArc.toFixed(1) })}
+                </span>
+              )}
+              {buffCache > 0 && (
+                <span>
+                  ·{" "}
+                  {t("Cache {value} GB", {
+                    value: buffCache.toFixed(1),
+                  })}
+                </span>
+              )}
             </Group>
           </>
         )

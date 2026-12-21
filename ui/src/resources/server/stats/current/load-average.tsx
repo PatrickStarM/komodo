@@ -4,6 +4,7 @@ import { hexColorByIntention } from "mogh_ui";
 import { InfoCard } from "mogh_ui";
 import { Group, Progress, SimpleGrid, Stack, Text } from "@mantine/core";
 import { useIsServerAvailable } from "@/resources/server/hooks";
+import { useT } from "@/lib/i18n";
 
 export function ServerLoadAverage({
   id,
@@ -23,6 +24,7 @@ function LoadAverageCard({
   id: string;
   loadAverage: Types.SystemLoadAverage;
 }) {
+  const t = useT();
   const isServerAvailable = useIsServerAvailable(id);
   const sysInfo = useRead(
     "GetSystemInformation",
@@ -45,7 +47,7 @@ function LoadAverageCard({
   };
 
   return (
-    <InfoCard title="Load Average" w={{ base: "100%", lg: 300 }}>
+    <InfoCard title={t("Load Average")} w={{ base: "100%", lg: 300 }}>
       {/* CURRENT LOAD */}
       <Stack gap="0.4rem">
         <Group justify="space-between" align="end" gap="xs">
@@ -54,7 +56,10 @@ function LoadAverageCard({
           </Text>
           <Text c="dimmed">
             {cores && cores > 0
-              ? `${(pct(one) ?? 0).toFixed(0)}% of ${cores} Cores`
+              ? t("{percent}% of {cores} Cores", {
+                  percent: (pct(one) ?? 0).toFixed(0),
+                  cores,
+                })
               : "N/A"}
           </Text>
         </Group>

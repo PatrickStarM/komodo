@@ -3,6 +3,7 @@ import { ICONS } from "@/lib/icons";
 import { ConfirmModal } from "mogh_ui";
 import { Box, Text, Tooltip } from "@mantine/core";
 import { notifications } from "@mantine/notifications";
+import { useT } from "@/lib/i18n";
 
 /**
  * Deletes every terminal on every Server the user can open terminals
@@ -22,15 +23,16 @@ export default function BatchDeleteAllTerminals({
   /** A search narrows the list, so "all" isn't what is shown. */
   searching: boolean;
 }) {
+  const t = useT();
   const { mutateAsync, isPending } = useWrite("BatchDeleteAllTerminals", {
     onSuccess: () => {
       refetch();
-      notifications.show({ message: "Deleted All Terminals" });
+      notifications.show({ message: t("Deleted All Terminals") });
     },
   });
   const button = (
     <ConfirmModal
-      title="Delete All Terminals"
+      title={t("Delete All Terminals")}
       icon={<ICONS.Delete size="1rem" />}
       onConfirm={() => mutateAsync({})}
       disabled={noTerminals || searching}
@@ -39,19 +41,24 @@ export default function BatchDeleteAllTerminals({
       confirmProps={{ variant: "filled", color: "red" }}
       additional={
         <Text>
-          This deletes every terminal on every Server, including the ones
-          other users opened.
+          {t(
+            "This deletes every terminal on every Server, including the ones other users opened.",
+          )}
         </Text>
       }
     >
-      Delete All
+      {t("Delete All")}
     </ConfirmModal>
   );
   if (!searching) return button;
   return (
     // A disabled button gets no pointer events: the tooltip goes on a
     // wrapper.
-    <Tooltip label="Clear the search first: this deletes every terminal, not only the ones shown.">
+    <Tooltip
+      label={t(
+        "Clear the search first: this deletes every terminal, not only the ones shown.",
+      )}
+    >
       <Box>{button}</Box>
     </Tooltip>
   );

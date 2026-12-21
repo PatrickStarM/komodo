@@ -5,8 +5,10 @@ import { Group, HoverCard, Text } from "@mantine/core";
 import { ICONS } from "@/lib/icons";
 import { Types } from "komodo_client";
 import { hexColorByIntention } from "mogh_ui";
+import { useT } from "@/lib/i18n";
 
 export default function ServerVersion({ id }: { id: string }) {
+  const t = useT();
   const coreVersion = useRead("GetVersion", {}).data?.version;
   const server = useServer(id);
   const serverVersion = server?.info.version;
@@ -25,26 +27,31 @@ export default function ServerVersion({ id }: { id: string }) {
             <ICONS.Check size="1rem" color={hexColorByIntention("Good")} />
           )}
           <Text style={{ textWrap: "nowrap" }}>
-            {serverVersion ?? "Unknown"}
+            {serverVersion ?? t("Unknown")}
           </Text>
         </Group>
       </HoverCard.Target>
       <HoverCard.Dropdown>
         {server?.info.state === Types.ServerState.Disabled ? (
           <Text>
-            Server version is <b>disabled</b>.
+            {t("Server version is")} <b>{t("disabled")}</b>
+            {t(".")}
           </Text>
         ) : !serverVersion ? (
           <Text>
-            Periphery version is <b>unknown</b>.
+            {t("Periphery version is")} <b>{t("unknown")}</b>
+            {t(".")}
           </Text>
         ) : mismatch ? (
           <Text>
-            Periphery version <b>mismatch</b>. Expected <b>{coreVersion}</b>.
+            {t("Periphery version")} <b>{t("mismatch")}</b>
+            {t(".")} {t("Expected")} <b>{coreVersion}</b>
+            {t(".")}
           </Text>
         ) : (
           <Text>
-            Periphery and Core version <b>match</b>.
+            {t("Periphery and Core version")} <b>{t("match")}</b>
+            {t(".")}
           </Text>
         )}
       </HoverCard.Dropdown>

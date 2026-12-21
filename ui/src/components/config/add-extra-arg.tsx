@@ -3,6 +3,7 @@ import { useRead } from "@/lib/hooks";
 import { filterBySplit } from "mogh_ui";
 import { Button, Combobox } from "@mantine/core";
 import { ICONS } from "@/lib/icons";
+import { useT } from "@/lib/i18n";
 import { useSearchCombobox } from "mogh_ui";
 
 export interface AddExtraArgProps {
@@ -16,6 +17,7 @@ export default function AddExtraArg({
   onSelect,
   disabled,
 }: AddExtraArgProps) {
+  const t = useT();
   const suggestions = useRead(`ListCommon${type}ExtraArgs`, {}).data ?? [];
   const picker = useSearchCombobox();
   const { search, combobox } = picker;
@@ -28,7 +30,7 @@ export default function AddExtraArg({
         disabled={disabled}
         w={200}
       >
-        Add Extra Arg
+        {t("Add Extra Arg")}
       </Button>
     );
   }
@@ -52,11 +54,13 @@ export default function AddExtraArg({
           disabled={disabled}
           w={200}
         >
-          Add Extra Arg
+          {t("Add Extra Arg")}
         </Button>
       }
     >
-      <Combobox.Option value={search}>Custom Extra Arg</Combobox.Option>
+      <Combobox.Option value={search}>
+        {t("Custom Extra Arg")}
+      </Combobox.Option>
       {filtered.map((suggestion) => (
         <Combobox.Option key={suggestion} value={suggestion}>
           {suggestion}

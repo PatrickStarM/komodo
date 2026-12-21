@@ -37,6 +37,7 @@ import WebhookBuilder from "@/components/webhook/builder";
 import CopyWebhookUrl from "@/components/webhook/copy-url";
 import { renderOnlyFields } from "@/lib/utils";
 import { useFullBuild } from ".";
+import { useT } from "@/lib/i18n";
 
 type BuildMode = "UI Defined" | "Files On Server" | "Git Repo" | undefined;
 const BUILD_MODES = ["UI Defined", "Files On Server", "Git Repo"] as const;
@@ -67,6 +68,7 @@ export default function BuildConfig({
   id: string;
   titleOther: ReactNode;
 }) {
+  const t = useT();
   const [show, setShow] = useLocalStorage({
     key: `build-${id}-show`,
     defaultValue: {
@@ -130,7 +132,7 @@ export default function BuildConfig({
   let groups: ConfigProps<Types.BuildConfig>["groups"] = {};
 
   const builderGroup: ConfigGroupArgs<Types.BuildConfig> = {
-    label: "Builder",
+    label: t("Builder"),
     labelHidden: true,
     fields: {
       builder_id(builderId, set) {
@@ -139,7 +141,7 @@ export default function BuildConfig({
             label={
               builderId ? (
                 <Group fz="h3" fw="bold">
-                  Builder:
+                  {t("Builder:")}
                   <ResourceLink
                     type="Builder"
                     id={builderId}
@@ -148,10 +150,10 @@ export default function BuildConfig({
                   />
                 </Group>
               ) : (
-                "Select Builder"
+                t("Select Builder")
               )
             }
-            description="Select the Builder to build with."
+            description={t("Select the Builder to build with.")}
           >
             <ResourceSelector
               type="Builder"
@@ -167,7 +169,7 @@ export default function BuildConfig({
   };
 
   const versionGroup: ConfigGroupArgs<Types.BuildConfig> = {
-    label: "Version",
+    label: t("Version"),
     labelHidden: true,
     fields: {
       version: (_version, set) => {
@@ -178,8 +180,10 @@ export default function BuildConfig({
         return (
           <ConfigInput
             inputProps={{ size: "lg" }}
-            label="Version"
-            description="Version the image with major.minor.patch. It can be interpolated using [[$VERSION]]."
+            label={t("Version")}
+            description={t(
+              "Version the image with major.minor.patch. It can be interpolated using [[$VERSION]].",
+            )}
             placeholder="0.0.0"
             value={version}
             onValueChange={(version) =>
@@ -192,27 +196,34 @@ export default function BuildConfig({
         );
       },
       auto_increment_version: {
-        description: "Automatically increment the patch number on every build.",
+        description: t(
+          "Automatically increment the patch number on every build.",
+        ),
       },
     },
   };
 
   const chooseMode: ConfigGroupArgs<Types.BuildConfig> = {
-    label: "Choose Mode",
+    label: t("Choose Mode"),
     labelHidden: true,
     fields: {
       builder_id: () => {
         return (
           <ConfigItem
-            label="Choose Mode"
-            description="Will the dockerfile contents be defined in UI, stored on the server, or pulled from a git repo?"
+            label={t("Choose Mode")}
+            description={t(
+              "Will the dockerfile contents be defined in UI, stored on the server, or pulled from a git repo?",
+            )}
           >
             <Select
               w="fit-content"
-              placeholder="Choose Mode"
+              placeholder={t("Choose Mode")}
               value={mode}
               onChange={(mode) => mode && setMode(mode as BuildMode)}
-              data={BUILD_MODES}
+              data={BUILD_MODES.map((mode) => ({
+                value: mode,
+                label: t(mode),
+              }))}
               disabled={disabled}
             />
           </ConfigItem>
@@ -227,13 +238,13 @@ export default function BuildConfig({
 
   const generalCommon: ConfigGroupArgs<Types.BuildConfig>[] = [
     {
-      label: "Registry",
+      label: t("Registry"),
       labelHidden: true,
       fields: {
         image_registry: (image_registries, set) => (
           <ConfigItem
-            label="Image Registry"
-            description="Configure where the built image is pushed."
+            label={t("Image Registry")}
+            description={t("Configure where the built image is pushed.")}
             gap="xl"
           >
             {!disabled && (
@@ -249,7 +260,7 @@ export default function BuildConfig({
                 w={200}
               >
                 <ICONS.Create size="1rem" />
-                Add Registry
+                {t("Add Registry")}
               </Button>
             )}
 
@@ -281,16 +292,19 @@ export default function BuildConfig({
       },
     },
     {
-      label: "Tagging",
+      label: t("Tagging"),
       labelHidden: true,
       fields: {
         image_name: {
-          description: "Push the image under a different name",
-          placeholder: "Custom image name",
+          description: t("Push the image under a different name"),
+          placeholder: t("Custom image name"),
         },
         image_tag: {
-          description: `Push a custom tag, plus postfix the other tags (eg ':latest-${customTag ? customTag : "<TAG>"}').`,
-          placeholder: "Custom image tag",
+          description: t(
+            "Push a custom tag, plus postfix the other tags (eg ':latest-{tag}').",
+            { tag: customTag ? customTag : "<TAG>" },
+          ),
+          placeholder: t("Custom image tag"),
         },
         include_latest_tag: {
           description: `:latest${customTagPostfix}`,
@@ -308,9 +322,10 @@ export default function BuildConfig({
 
   const advanced: ConfigGroupArgs<Types.BuildConfig>[] = [
     {
-      label: "Pre Build",
-      description:
+      label: t("Pre Build"),
+      description: t(
         "Execute a shell command before running docker build. The 'path' is relative to the root of the repo.",
+      ),
       fields: {
         pre_build: (value, set) => (
           <SystemCommand
@@ -322,9 +337,10 @@ export default function BuildConfig({
       },
     },
     {
-      label: "Build Args",
-      description:
+      label: t("Build Args"),
+      description: t(
         "Pass build args to 'docker build'. These can be used in the Dockerfile via ARG, and are visible in the final image.",
+      ),
       labelExtra: !disabled && (
         <SecretsSearch builder={update.builder_id ?? config.builder_id} />
       ),
@@ -340,19 +356,20 @@ export default function BuildConfig({
       },
     },
     {
-      label: "Secret Args",
+      label: t("Secret Args"),
       description: (
         <Group>
           <Text>
-            Pass secrets to 'docker build'. These values remain hidden in the
-            final image by using docker secret mounts.
+            {t(
+              "Pass secrets to 'docker build'. These values remain hidden in the final image by using docker secret mounts.",
+            )}
           </Text>
           <Link
             to="https://docs.rs/komodo_client/latest/komodo_client/entities/build/struct.BuildConfig.html#structfield.secret_args"
             target="_blank"
             className="text-primary"
           >
-            See docker docs.
+            {t("See docker docs.")}
           </Link>
         </Group>
       ),
@@ -369,15 +386,15 @@ export default function BuildConfig({
       },
     },
     {
-      label: "Extra Args",
+      label: t("Extra Args"),
       labelHidden: true,
       fields: {
         extra_args: (value, set) => (
           <ConfigItem
-            label="Extra Args"
+            label={t("Extra Args")}
             description={
               <Group gap="xs">
-                <Text>Pass extra arguments to 'docker build'.</Text>
+                <Text>{t("Pass extra arguments to 'docker build'.")}</Text>
                 <Text
                   className="hover-underline"
                   fw="bold"
@@ -385,7 +402,7 @@ export default function BuildConfig({
                   to="https://docs.docker.com/reference/cli/docker/buildx/build/"
                   target="_blank"
                 >
-                  See docker docs.
+                  {t("See docker docs.")}
                 </Text>
               </Group>
             }
@@ -416,8 +433,8 @@ export default function BuildConfig({
       },
     },
     {
-      label: "Labels",
-      description: "Attach --labels to image.",
+      label: t("Labels"),
+      description: t("Attach --labels to image."),
       fields: {
         labels: (labels, set) => (
           <MonacoEditor
@@ -441,15 +458,19 @@ export default function BuildConfig({
         builderGroup,
         versionGroup,
         {
-          label: "Files",
+          label: t("Files"),
           fields: {
             build_path: {
-              description: `Set the working directory when running the 'docker build' command. Can be absolute path, or relative to $PERIPHERY_BUILD_DIR/${build.name}`,
+              description: t(
+                "Set the working directory when running the 'docker build' command. Can be absolute path, or relative to {path}",
+                { path: `$PERIPHERY_BUILD_DIR/${build.name}` },
+              ),
               placeholder: "/path/to/folder",
             },
             dockerfile_path: {
-              description:
+              description: t(
                 "The path to the dockerfile, relative to the build path.",
+              ),
               placeholder: "Dockerfile",
             },
           },
@@ -465,7 +486,7 @@ export default function BuildConfig({
         builderGroup,
         versionGroup,
         {
-          label: "Source",
+          label: t("Source"),
           contentHidden: !show.git,
           actions: (
             <ShowHideButton
@@ -506,52 +527,56 @@ export default function BuildConfig({
                       selected={account}
                       onSelect={(git_account) => set({ git_account })}
                       disabled={disabled}
-                      placeholder="None"
+                      placeholder={t("None")}
                     />
                   ),
                   repo: {
-                    placeholder: "Enter repo",
-                    description:
+                    placeholder: t("Enter repo"),
+                    description: t(
                       "The repo path on the provider. {namespace}/{repo_name}",
+                    ),
                   },
                   branch: {
-                    placeholder: "Enter branch",
-                    description:
+                    placeholder: t("Enter branch"),
+                    description: t(
                       "Select a custom branch, or default to 'main'.",
+                    ),
                   },
                   commit: {
-                    label: "Commit Hash",
-                    placeholder: "Input commit hash",
-                    description:
+                    label: t("Commit Hash"),
+                    placeholder: t("Input commit hash"),
+                    description: t(
                       "Optional. Switch to a specific commit hash after cloning the branch.",
+                    ),
                   },
                 }
               : {}),
           },
         },
         {
-          label: "Files",
+          label: t("Files"),
           fields: {
             build_path: {
-              description: (
-                <>
-                  The directory to run 'docker build',{" "}
-                  <b>relative to the root of the repo.</b>
-                </>
+              description: t(
+                "The directory to run 'docker build', relative to the root of the repo.",
               ),
               placeholder: "path/to/folder",
             },
             dockerfile_path: {
-              description:
+              description: t(
                 "The path to the dockerfile, relative to the build path.",
+              ),
               placeholder: "Dockerfile",
             },
           },
         },
         ...generalCommon,
         {
-          label: "Webhooks",
-          description: `Copy the webhook given here, and configure your ${webhookIntegration}-style repo provider to send webhooks to Komodo`,
+          label: t("Webhooks"),
+          description: t(
+            "Copy the webhook given here, and configure your {provider}-style repo provider to send webhooks to Komodo",
+            { provider: webhookIntegration },
+          ),
           contentHidden: !show.webhooks,
           actions: (
             <ShowHideButton
@@ -566,9 +591,9 @@ export default function BuildConfig({
                   return null;
                 }
                 return (
-                  <ConfigItem label="Configure Branch">
+                  <ConfigItem label={t("Configure Branch")}>
                     <Text>
-                      Must configure Branch before webhooks will work.
+                      {t("Must configure Branch before webhooks will work.")}
                     </Text>
                   </ConfigItem>
                 );
@@ -577,7 +602,7 @@ export default function BuildConfig({
               Build: () =>
                 (update.branch ?? config.branch) && (
                   <CopyWebhookUrl
-                    label="Webhook URL - Build"
+                    label={t("Webhook URL - Build")}
                     integration={webhookIntegration}
                     path={webhookPath("build", { idOrName, id, name })}
                   />
@@ -596,8 +621,8 @@ export default function BuildConfig({
         builderGroup,
         versionGroup,
         {
-          label: "Dockerfile",
-          description: "Manage the dockerfile contents here.",
+          label: t("Dockerfile"),
+          description: t("Manage the dockerfile contents here."),
           contentHidden: !show.file,
           actions: (
             <ShowHideButton

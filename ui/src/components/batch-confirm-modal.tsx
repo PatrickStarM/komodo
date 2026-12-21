@@ -1,4 +1,5 @@
 import { Box, List } from "@mantine/core";
+import { useT } from "@/lib/i18n";
 import { ConfirmModal } from "mogh_ui";
 import { ReactNode } from "react";
 
@@ -45,14 +46,18 @@ export default function BatchConfirmModal({
   disabled,
   onConfirm,
 }: BatchConfirmModalProps) {
+  const t = useT();
+  const actionLabel = t(action);
   return (
     <ConfirmModal
       opened={opened}
       onClose={onClose}
-      title={<>Group Execute - {action}</>}
+      title={
+        <>{t("Group Execute - {action}", { action: actionLabel })}</>
+      }
       icon={icon}
-      confirmText={requireText ? action : undefined}
-      confirmButtonContent={action}
+      confirmText={requireText ? actionLabel : undefined}
+      confirmButtonContent={actionLabel}
       topAdditonal={
         <>
           <Box bg="accent.1" p="md">

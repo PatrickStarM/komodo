@@ -20,8 +20,10 @@ import {
   expiresAt,
   ONBOARDING_KEY_EXPIRY_DAYS,
 } from "@/lib/expiry";
+import { useT } from "@/lib/i18n";
 
 export default function NewOnboardingKey() {
+  const t = useT();
   const [opened, { open, close: _close }] = useDisclosure();
   const [name, setName] = useState("");
   const [privateKey, setPrivateKey] = useState("");
@@ -31,7 +33,7 @@ export default function NewOnboardingKey() {
   const invalidate = useInvalidate();
   const { mutate, isPending } = useWrite("CreateOnboardingKey", {
     onSuccess: ({ private_key }) => {
-      notifications.show({ message: "Onboarding Key Created" });
+      notifications.show({ message: t("Onboarding Key Created") });
       invalidate(["ListOnboardingKeys"]);
       setCreated({ private_key });
     },
@@ -68,8 +70,8 @@ export default function NewOnboardingKey() {
         withCloseButton={!held}
         title={
           <Text size="lg">
-            {!created && "Create Onboarding Key"}
-            {created && "Onboarding Key Created"}
+            {!created && t("Create Onboarding Key")}
+            {created && t("Onboarding Key Created")}
           </Text>
         }
         size={size}
@@ -78,22 +80,24 @@ export default function NewOnboardingKey() {
           {!created && (
             <>
               <Group justify="space-between">
-                <Text>Name</Text>
+                <Text>{t("Name")}</Text>
                 <TextInput
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  placeholder="Optional"
+                  placeholder={t("Optional")}
                   w={{ base: 200, lg: 300 }}
                 />
               </Group>
 
               <Group justify="space-between">
-                <Text>Pre-Existing Key</Text>
+                <Text>{t("Pre-Existing Key")}</Text>
                 <PasswordInput
                   value={privateKey}
                   onChange={(e) => setPrivateKey(e.target.value)}
-                  placeholder="Optional"
-                  description="PKCS#8 (PEM or base64 DER) or exactly 32 characters. Left empty, Komodo generates a key which takes Periphery v2.4 or later."
+                  placeholder={t("Optional")}
+                  description={t(
+                    "PKCS#8 (PEM or base64 DER) or exactly 32 characters. Left empty, Komodo generates a key which takes Periphery v2.4 or later.",
+                  )}
                   w={{ base: 200, lg: 300 }}
                 />
               </Group>
@@ -112,7 +116,7 @@ export default function NewOnboardingKey() {
                   leftSection={<ICONS.Check size="1rem" />}
                   loading={isPending}
                 >
-                  Create
+                  {t("Create")}
                 </Button>
               </Group>
             </>
@@ -124,12 +128,13 @@ export default function NewOnboardingKey() {
                 confirmSaved
                 message={
                   <>
-                    Copy the onboarding key. <b>It won't be shown again.</b>
+                    {t("Copy the onboarding key.")}{" "}
+                    <b>{t("It won't be shown again.")}</b>
                   </>
                 }
                 values={[
                   {
-                    label: "Onboarding key",
+                    label: t("Onboarding key"),
                     value: created.private_key,
                     monospace: true,
                   },
@@ -142,7 +147,7 @@ export default function NewOnboardingKey() {
       </Modal>
 
       <Button leftSection={<ICONS.Create size="1rem" />} onClick={open}>
-        New Onboarding Key
+        {t("New Onboarding Key")}
       </Button>
     </>
   );

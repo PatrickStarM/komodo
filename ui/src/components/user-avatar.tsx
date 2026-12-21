@@ -1,5 +1,6 @@
 import { useRead } from "@/lib/hooks";
 import { ICONS } from "@/lib/icons";
+import { useT } from "@/lib/i18n";
 import { Group, GroupProps, Text, TextProps } from "@mantine/core";
 
 export interface UserAvatarProps extends TextProps {
@@ -20,6 +21,7 @@ export default function UserAvatar({
   groupProps,
   ...textProps
 }: UserAvatarProps) {
+  const t = useT();
   const user = useRead("GetUsername", { user_id: userId }).data;
 
   const avatar =
@@ -31,7 +33,7 @@ export default function UserAvatar({
     ) : (
       <img
         src={user.avatar}
-        alt="avatar"
+        alt={t("avatar")}
         style={{ width: iconSize, height: iconSize }}
         color={dimmed ? "var(--mantine-color-dimmed-7)" : undefined}
       />
@@ -45,7 +47,7 @@ export default function UserAvatar({
     <Group gap="xs" wrap="nowrap" {...groupProps}>
       {avatar}
       <Text fz={{ base: "sm", lg: "md" }} {...textProps}>
-        {user?.username ?? "Unknown"}
+        {user?.username ?? t("Unknown")}
       </Text>
     </Group>
   );

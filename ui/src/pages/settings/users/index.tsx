@@ -15,9 +15,11 @@ import { ICONS } from "@/lib/icons";
 import UserTable from "@/components/user/table";
 import NewServiceUser from "./new-service-user";
 import NewLocalUser from "./new-local-user";
+import { useT } from "@/lib/i18n";
 
 export default function SettingsUsers() {
-  useSetTitle("Users");
+  const t = useT();
+  useSetTitle(t("Users"));
   const inv = useInvalidate();
   const [search, setSearch] = useState("");
   const user = useUser().data;
@@ -25,7 +27,7 @@ export default function SettingsUsers() {
   const { mutateAsync: deleteUser } = useWrite("DeleteUser", {
     onSuccess: (user) => {
       notifications.show({
-        message: `Deleted User ${user.username}.`,
+        message: t("Deleted User {name}.", { name: user.username }),
         color: "green",
       });
       inv(["ListUsers"]);
@@ -37,7 +39,7 @@ export default function SettingsUsers() {
     <Stack gap="xl">
       <SettingsUserGroups search={search} setSearch={setSearch} />
 
-      <Section title="Users" icon={<ICONS.User size="1.3rem" />}>
+      <Section title={t("Users")} icon={<ICONS.User size="1.3rem" />}>
         <Group>
           {localLoginEnabled && <NewLocalUser />}
           <NewServiceUser />

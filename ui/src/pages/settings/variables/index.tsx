@@ -17,14 +17,16 @@ import { SharedTextUpdate, useSharedTextUpdateData } from "mogh_ui";
 import { CopyText } from "mogh_ui";
 import { SearchInput } from "mogh_ui";
 import ExportToml from "@/components/export-toml";
+import { useT } from "@/lib/i18n";
 
 /** Names which usually hold a credential, warned about when not secret. */
 const SECRET_LOOKING_NAME = /PASS|SECRET|TOKEN|KEY|CREDENTIAL/i;
 
 export default function SettingsVariables() {
+  const t = useT();
   const user = useUser().data;
   const disabled = !user?.admin;
-  useSetTitle("Variables");
+  useSetTitle(t("Variables"));
   const [updateMenuData, setUpdateMenuData] = useSharedTextUpdateData();
 
   const [search, setSearch] = useState("");
@@ -39,21 +41,21 @@ export default function SettingsVariables() {
   const { mutate: updateValue } = useWrite("UpdateVariableValue", {
     onSuccess: () => {
       inv(["ListVariables"], ["GetVariable"]);
-      notifications.show({ message: "Updated variable value" });
+      notifications.show({ message: t("Updated variable value") });
     },
   });
 
   const { mutate: updateDescription } = useWrite("UpdateVariableDescription", {
     onSuccess: () => {
       inv(["ListVariables"], ["GetVariable"]);
-      notifications.show({ message: "Updated variable description" });
+      notifications.show({ message: t("Updated variable description") });
     },
   });
 
   const { mutate: updateIsSecret } = useWrite("UpdateVariableIsSecret", {
     onSuccess: () => {
       inv(["ListVariables"], ["GetVariable"]);
-      notifications.show({ message: "Updated variable 'is secret'" });
+      notifications.show({ message: t("Updated variable 'is secret'") });
     },
   });
 
@@ -73,18 +75,21 @@ export default function SettingsVariables() {
             {
               accessorKey: "name",
               header: ({ column }) => (
-                <SortableHeader column={column} title="Name" />
+                <SortableHeader column={column} title={t("Name")} />
               ),
               cell: ({ row }) => {
                 return (
-                  <CopyText content={row.original.name} label="variable name" />
+                  <CopyText
+                    content={row.original.name}
+                    label={t("variable name")}
+                  />
                 );
               },
             },
             // Before the value: a secret is set secret before its
             // value, which Core then stores encrypted and never logs.
             {
-              header: "Secret",
+              header: t("Secret"),
               cell: ({ row }) => (
                 <Switch
                   checked={row.original.is_secret}
@@ -101,7 +106,7 @@ export default function SettingsVariables() {
             {
               accessorKey: "value",
               header: ({ column }) => (
-                <SortableHeader column={column} title="Value" />
+                <SortableHeader column={column} title={t("Value")} />
               ),
               cell: ({ row }) => {
                 return (
@@ -110,16 +115,19 @@ export default function SettingsVariables() {
                       className="text-ellipsis"
                       onClick={() => {
                         setUpdateMenuData({
-                          title: `${row.original.name} - Value`,
+                          title: t("{name} - Value", {
+                            name: row.original.name,
+                          }),
                           titleRight: !row.original.is_secret &&
                             SECRET_LOOKING_NAME.test(row.original.name) && (
                               <Badge color="yellow" tt="none">
-                                Not secret: the value is stored and logged in
-                                plain text
+                                {t(
+                                  "Not secret: the value is stored and logged in plain text",
+                                )}
                               </Badge>
                             ),
                           value: row.original.value ?? "",
-                          placeholder: "Set value",
+                          placeholder: t("Set value"),
                           onUpdate: (value) => {
                             if (row.original.value === value) {
                               return;
@@ -134,7 +142,7 @@ export default function SettingsVariables() {
                       {(row.original.is_secret
                         ? "*".repeat(row.original.value?.length ?? 0)
                         : row.original.value) || (
-                        <Text c="dimmed">Set value</Text>
+                        <Text c="dimmed">{t("Set value")}</Text>
                       )}
                     </Button>
                     <CopyButton content={row.original.value ?? ""} />
@@ -145,7 +153,7 @@ export default function SettingsVariables() {
             {
               accessorKey: "description",
               header: ({ column }) => (
-                <SortableHeader column={column} title="Description" />
+                <SortableHeader column={column} title={t("Description")} />
               ),
               cell: ({ row }) => {
                 return (
@@ -153,9 +161,11 @@ export default function SettingsVariables() {
                     className="text-ellipsis"
                     onClick={() => {
                       setUpdateMenuData({
-                        title: `${row.original.name} - Description`,
+                        title: t("{name} - Description", {
+                          name: row.original.name,
+                        }),
                         value: row.original.description ?? "",
-                        placeholder: "Set description",
+                        placeholder: t("Set description"),
                         onUpdate: (description) => {
                           if (row.original.description === description) {
                             return;
@@ -171,14 +181,14 @@ export default function SettingsVariables() {
                     justify="start"
                   >
                     {row.original.description || (
-                      <Text c="dimmed">Set description</Text>
+                      <Text c="dimmed">{t("Set description")}</Text>
                     )}
                   </Button>
                 );
               },
             },
             {
-              header: "Delete",
+              header: t("Delete"),
               cell: ({ row }) => (
                 <DeleteVariable name={row.original.name} disabled={disabled} />
               ),
@@ -188,7 +198,7 @@ export default function SettingsVariables() {
 
         {secrets?.length ? (
           <Group>
-            <Text c="dimmed">Core Secrets:</Text>
+            <Text c="dimmed">{t("Core Secrets:")}</Text>
             <Group gap="xs">
               {secrets.map((secret) => (
                 <Badge key={secret} tt="none">

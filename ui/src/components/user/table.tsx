@@ -1,5 +1,6 @@
 import { useUser } from "@/lib/hooks";
 import { ICONS } from "@/lib/icons";
+import { useT } from "@/lib/i18n";
 import { ConfirmButton } from "mogh_ui";
 import { ConfirmModal } from "mogh_ui";
 import { DataTable, DataTableFeatures } from "mogh_ui";
@@ -26,6 +27,7 @@ export default function UserTable({
   noBorder,
   ...boxProps
 }: UserTableProps) {
+  const t = useT();
   const user = useUser().data;
   const nav = useNavigate();
   const columns: ColumnDef<
@@ -33,23 +35,27 @@ export default function UserTable({
     Types.User,
     "User" | "Admin" | "Super Admin"
   >[] = [
-    { header: "Username", accessorKey: "username" },
+    { header: t("Username"), accessorKey: "username" },
     {
-      header: "Type",
+      header: t("Type"),
       accessorKey: "config.type",
       cell: ({ row }) => <UserTypeBadge config={row.original.config} />,
     },
     {
-      header: "Level",
+      header: t("Level"),
       accessorFn: (user) =>
-        user.admin ? (user.super_admin ? "Super Admin" : "Admin") : "User",
+        (user.admin
+          ? user.super_admin
+            ? t("Super Admin")
+            : t("Admin")
+          : t("User")) as "User" | "Admin" | "Super Admin",
     },
     {
-      header: "Enabled",
+      header: t("Enabled"),
       cell: ({ row }) => {
         return (
           <StatusBadge
-            text={row.original.enabled ? "Enabled" : "Disabled"}
+            text={row.original.enabled ? t("Enabled") : t("Disabled")}
             intent={row.original.enabled ? "Good" : "Critical"}
           />
         );
@@ -59,12 +65,12 @@ export default function UserTable({
 
   if (onUserRemove) {
     columns.push({
-      header: "Remove",
+      header: t("Remove"),
       cell: ({ row }) =>
         row.original.config.type === "Workload" ? (
           // The groups of a workload user are defined by its rule.
           <Text c="dimmed" size="sm">
-            Set by rule
+            {t("Set by rule")}
           </Text>
         ) : (
           <ConfirmButton
@@ -77,7 +83,7 @@ export default function UserTable({
               if (userId) onUserRemove(userId);
             }}
           >
-            Remove
+            {t("Remove")}
           </ConfirmButton>
         ),
     });
@@ -85,7 +91,7 @@ export default function UserTable({
 
   if (onUserDelete) {
     columns.push({
-      header: "Delete",
+      header: t("Delete"),
       cell: ({ row }) => (
         <ConfirmModal
           icon={<ICONS.Delete size="1rem" />}
@@ -102,7 +108,7 @@ export default function UserTable({
           }
           confirmProps={{ variant: "filled", color: "red" }}
         >
-          Delete
+          {t("Delete")}
         </ConfirmModal>
       ),
     });

@@ -5,8 +5,8 @@ import { MultiSelect } from "@mantine/core";
 import { Types } from "komodo_client";
 import { useMemo } from "react";
 import { UsableResource } from ".";
-import { fmtResourceType } from "@/lib/formatting";
 import { resourceMultiSelectOptions } from "@/lib/resource-options";
+import { resourceTypeLabel, useT } from "@/lib/i18n";
 
 /**
  * Multi select over resource names, using server side term search
@@ -37,6 +37,7 @@ export default function ResourceMultiSelector({
   byId?: boolean;
   error?: string;
 }) {
+  const t = useT();
   const { search, setSearch, terms } = useDebouncedTermSearch();
 
   const resources = useRead(
@@ -74,7 +75,10 @@ export default function ResourceMultiSelector({
 
   return (
     <MultiSelect
-      placeholder={placeholder ?? `Filter by ${fmtResourceType(type)}s`}
+      placeholder={
+        placeholder ??
+        t("Filter by {type}", { type: resourceTypeLabel(type, true) })
+      }
       value={value}
       onChange={onChange}
       data={data}

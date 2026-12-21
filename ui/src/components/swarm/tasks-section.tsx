@@ -1,5 +1,6 @@
 import { filterMultitermBySplit } from "mogh_ui";
 import { ICONS } from "@/lib/icons";
+import { useT } from "@/lib/i18n";
 import { DataTable, SortableHeader } from "mogh_ui";
 import { Section, SectionProps } from "mogh_ui";
 import { ShowHideButton } from "mogh_ui";
@@ -28,6 +29,7 @@ export default function SwarmTasksSection({
   _search,
   ...sectionProps
 }: SwarmTasksSectionProps) {
+  const t = useT();
   const nodes =
     useRead("ListSwarmNodes", { swarm: id }, { refetchInterval: 10_000 })
       .data ?? [];
@@ -54,7 +56,7 @@ export default function SwarmTasksSection({
   return (
     <Section
       titleOther={titleOther}
-      title={!titleOther ? "Tasks" : undefined}
+      title={!titleOther ? t("Tasks") : undefined}
       icon={!titleOther ? <ICONS.SwarmTask size="1.3rem" /> : undefined}
       actions={
         _search || setShow ? (
@@ -76,7 +78,7 @@ export default function SwarmTasksSection({
             {
               accessorKey: "ID",
               header: ({ column }) => (
-                <SortableHeader column={column} title="ID" />
+                <SortableHeader column={column} title={t("ID")} />
               ),
               cell: ({ row }) => (
                 <SwarmResourceLink
@@ -90,7 +92,7 @@ export default function SwarmTasksSection({
             {
               accessorKey: "node.Hostname",
               header: ({ column }) => (
-                <SortableHeader column={column} title="Node" />
+                <SortableHeader column={column} title={t("Node")} />
               ),
               cell: ({ row }) => (
                 <SwarmResourceLink
@@ -104,7 +106,7 @@ export default function SwarmTasksSection({
             {
               accessorKey: "service.Name",
               header: ({ column }) => (
-                <SortableHeader column={column} title="Service" />
+                <SortableHeader column={column} title={t("Service")} />
               ),
               cell: ({ row }) => (
                 <SwarmResourceLink
@@ -118,7 +120,7 @@ export default function SwarmTasksSection({
             {
               accessorKey: "State",
               header: ({ column }) => (
-                <SortableHeader column={column} title="State" />
+                <SortableHeader column={column} title={t("State")} />
               ),
               cell: ({ row }) => (
                 <StatusBadge
@@ -133,7 +135,7 @@ export default function SwarmTasksSection({
             {
               accessorKey: "DesiredState",
               header: ({ column }) => (
-                <SortableHeader column={column} title="Desired State" />
+                <SortableHeader column={column} title={t("Desired State")} />
               ),
               cell: ({ row }) => (
                 <StatusBadge
@@ -148,12 +150,12 @@ export default function SwarmTasksSection({
             {
               accessorKey: "UpdatedAt",
               header: ({ column }) => (
-                <SortableHeader column={column} title="Updated" />
+                <SortableHeader column={column} title={t("Updated")} />
               ),
               cell: ({ row }) =>
                 row.original.UpdatedAt
                   ? new Date(row.original.UpdatedAt).toLocaleString()
-                  : "Unknown",
+                  : t("Unknown"),
             },
             // {
             //   accessorKey: "CreatedAt",

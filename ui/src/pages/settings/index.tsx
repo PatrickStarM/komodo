@@ -12,10 +12,12 @@ import SettingsUsers from "./users";
 import SettingsLogin from "./login";
 import SettingsSupporter from "./supporter";
 import { Heart } from "lucide-react";
+import { useT } from "@/lib/i18n";
 
 const Resources = lazy(() => import("@/pages/resources"));
 
 export default function Settings() {
+  const t = useT();
   const user = useUser().data;
   const admin = !!user?.admin;
   // Login providers and trusted issuers are managed by super admins,
@@ -30,50 +32,59 @@ export default function Settings() {
   const tabs: (Tab & { value: SettingsView })[] = [
     {
       value: "Variables",
+      label: t("Variables"),
       content: <SettingsVariables />,
       icon: ICONS.Variable,
     },
     {
       value: "Tags",
+      label: t("Tags"),
       content: <SettingsTags />,
       icon: ICONS.Tag,
     },
     {
       value: "Builders",
+      label: t("Builders"),
       content: <Resources _type="Builder" />,
       icon: ICONS.Builder,
     },
     {
       value: "Alerters",
+      label: t("Alerters"),
       content: <Resources _type="Alerter" />,
       icon: ICONS.Alerter,
     },
     {
       value: "Providers",
+      label: t("Providers"),
       content: <SettingsProviders />,
       icon: ICONS.Provider,
       hidden: !admin,
     },
     {
       value: "Users",
+      label: t("Users"),
       content: <SettingsUsers />,
       icon: ICONS.User,
       hidden: !admin,
     },
     {
       value: "Login",
+      label: t("Login"),
       content: <SettingsLogin />,
       icon: ICONS.Login,
       hidden: !loginAccess,
     },
     {
       value: "Onboard",
+      label: t("Onboard"),
       content: <SettingsOnboardingKeys />,
       icon: ICONS.OnboardingKey,
       hidden: !admin,
     },
     {
       value: "Supporter",
+      label: t("Supporter"),
       content: <SettingsSupporter />,
       icon: Heart,
       hidden: !superAdmin,

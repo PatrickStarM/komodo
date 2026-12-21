@@ -16,6 +16,7 @@ import { DataTable, SortableHeader } from "mogh_ui";
 import { Calendar, CalendarDays, Clock } from "lucide-react";
 import { fmtMaintenanceWindowTime } from "@/lib/formatting";
 import { ICONS } from "@/lib/icons";
+import { translate, useT } from "@/lib/i18n";
 import { fmtTimeOfDay, localDate, parseTimeOfDay } from "@/lib/timezone";
 import TimezoneSelector from "./timezone-selector";
 
@@ -30,6 +31,7 @@ export default function ConfigMaintenanceWindows({
   onUpdate,
   disabled,
 }: ConfigMaintenanceWindowsProps) {
+  const t = useT();
   const [editingWindow, setEditingWindow] = useState<
     -1 | [number, Types.MaintenanceWindow] | null
   >(null);
@@ -64,7 +66,7 @@ export default function ConfigMaintenanceWindows({
             onClick={() => setEditingWindow(-1)}
             w={{ base: "85%", lg: 400 }}
           >
-            Add Window
+            {t("Add Window")}
           </Button>
         )}
 
@@ -76,7 +78,7 @@ export default function ConfigMaintenanceWindows({
               {
                 accessorKey: "name",
                 header: ({ column }) => (
-                  <SortableHeader column={column} title="Name" />
+                  <SortableHeader column={column} title={t("Name")} />
                 ),
                 cell: ({ row }) => (
                   <Group>
@@ -93,7 +95,7 @@ export default function ConfigMaintenanceWindows({
               {
                 accessorKey: "schedule_type",
                 header: ({ column }) => (
-                  <SortableHeader column={column} title="Schedule" />
+                  <SortableHeader column={column} title={t("Schedule")} />
                 ),
                 cell: ({ row }) => (
                   <ScheduleDescription window={row.original} />
@@ -102,21 +104,22 @@ export default function ConfigMaintenanceWindows({
               {
                 accessorKey: "start_time",
                 header: ({ column }) => (
-                  <SortableHeader column={column} title="Start Time" />
+                  <SortableHeader column={column} title={t("Start Time")} />
                 ),
                 cell: ({ row }) => fmtMaintenanceWindowTime(row.original),
               },
               {
                 accessorKey: "duration_minutes",
                 header: ({ column }) => (
-                  <SortableHeader column={column} title="Duration" />
+                  <SortableHeader column={column} title={t("Duration")} />
                 ),
-                accessorFn: (row) => `${row.duration_minutes} min`,
+                accessorFn: (row) =>
+                  t("{minutes} min", { minutes: row.duration_minutes }),
               },
               {
                 accessorKey: "enabled",
                 header: ({ column }) => (
-                  <SortableHeader column={column} title="Enabled" />
+                  <SortableHeader column={column} title={t("Enabled")} />
                 ),
                 cell: ({ row }) => (
                   <Switch
@@ -128,7 +131,7 @@ export default function ConfigMaintenanceWindows({
               },
               {
                 id: "actions",
-                header: "Actions",
+                header: t("Actions"),
                 cell: ({ row }) =>
                   !disabled && (
                     <Group gap="xs">
@@ -157,7 +160,9 @@ export default function ConfigMaintenanceWindows({
       <Modal
         title={
           <Text size="xl">
-            {editingWindow === -1 ? "Create" : "Edit"} Maintenance Window
+            {editingWindow === -1
+              ? t("Create Maintenance Window")
+              : t("Edit Maintenance Window")}
           </Text>
         }
         opened={!!editingWindow}
@@ -204,13 +209,17 @@ function ScheduleDescription({
 }): string {
   switch (window.schedule_type) {
     case "Daily":
-      return "Daily";
+      return translate("Daily");
     case "Weekly":
-      return `Weekly (${window.day_of_week || "Monday"})`;
+      return translate("Weekly ({day})", {
+        day: translate(window.day_of_week || "Monday"),
+      });
     case "OneTime":
-      return `One-time (${window.date || "No date"})`;
+      return translate("One-time ({date})", {
+        date: window.date || translate("No date"),
+      });
     default:
-      return "Unknown";
+      return translate("Unknown");
   }
 }
 
@@ -225,6 +234,7 @@ function MaintenanceWindowForm({
   onSave,
   onCancel,
 }: MaintenanceWindowFormProps) {
+  const t = useT();
   const [formData, setFormData] = useState<Types.MaintenanceWindow>(
     initialData || {
       name: "",
@@ -253,21 +263,21 @@ function MaintenanceWindowForm({
     const newErrors: Record<string, string> = {};
 
     if (!formData.name.trim()) {
-      newErrors.name = "Name is required";
+      newErrors.name = t("Name is required");
     }
 
     if (!parseTimeOfDay(time)) {
-      newErrors.time = "Enter a start time";
+      newErrors.time = t("Enter a start time");
     }
 
     if (formData.duration_minutes <= 0) {
-      newErrors.duration = "Duration must be greater than 0";
+      newErrors.duration = t("Duration must be greater than 0");
     }
 
     if (formData.schedule_type && formData.schedule_type === "OneTime") {
       const date = formData.date;
       if (!date || !/^\d{4}-\d{2}-\d{2}$/.test(date)) {
-        newErrors.date = "Date must be in YYYY-MM-DD format";
+        newErrors.date = t("Date must be in YYYY-MM-DD format");
       }
     }
 
@@ -303,8 +313,8 @@ function MaintenanceWindowForm({
         onChange={(e) =>
           setFormData((data) => ({ ...data, name: e.target.value }))
         }
-        placeholder="e.g., Daily Backup"
-        label="Name"
+        placeholder={t("e.g., Daily Backup")}
+        label={t("Name")}
         error={errors.name}
       />
 
@@ -313,8 +323,11 @@ function MaintenanceWindowForm({
         onChange={(value) =>
           value && updateScheduleType(value as Types.MaintenanceScheduleType)
         }
-        label="Schedule Type"
-        data={Object.values(Types.MaintenanceScheduleType)}
+        label={t("Schedule Type")}
+        data={Object.values(Types.MaintenanceScheduleType).map((value) => ({
+          value,
+          label: t(value),
+        }))}
       />
 
       {formData.schedule_type === "Weekly" && (
@@ -327,14 +340,17 @@ function MaintenanceWindowForm({
               day_of_week: value,
             }))
           }
-          label="Day of Week"
-          data={Object.values(Types.DayOfWeek)}
+          label={t("Day of Week")}
+          data={Object.values(Types.DayOfWeek).map((value) => ({
+            value,
+            label: t(value),
+          }))}
         />
       )}
 
       {formData.schedule_type === "OneTime" && (
         <TextInput
-          label="Date"
+          label={t("Date")}
           type="date"
           value={formData.date ?? ""}
           onChange={(e) =>
@@ -349,7 +365,7 @@ function MaintenanceWindowForm({
 
       <SimpleGrid cols={{ base: 1, sm: 2 }}>
         <TextInput
-          label="Start Time"
+          label={t("Start Time")}
           type="time"
           value={time}
           onChange={(e) => {
@@ -362,7 +378,7 @@ function MaintenanceWindowForm({
           w="100%"
         />
         <TimezoneSelector
-          label="Timezone"
+          label={t("Timezone")}
           timezone={formData.timezone ?? ""}
           onChange={(timezone) =>
             setFormData((data) => ({ ...data, timezone }))
@@ -372,7 +388,7 @@ function MaintenanceWindowForm({
       </SimpleGrid>
 
       <TextInput
-        label="Duration (minutes)"
+        label={t("Duration (minutes)")}
         type="number"
         min={1}
         value={formData.duration_minutes}
@@ -386,12 +402,12 @@ function MaintenanceWindowForm({
       />
 
       <TextInput
-        label="Description (optional)"
+        label={t("Description (optional)")}
         value={formData.description}
         onChange={(e) =>
           setFormData((data) => ({ ...data, description: e.target.value }))
         }
-        placeholder="e.g., Automated backup process"
+        placeholder={t("e.g., Automated backup process")}
       />
 
       <Group justify="end" mt="xs">
@@ -400,10 +416,10 @@ function MaintenanceWindowForm({
           onClick={onCancel}
           leftSection={<ICONS.Cancel size="1rem" />}
         >
-          Cancel
+          {t("Cancel")}
         </Button>
         <Button onClick={handleSave} leftSection={<ICONS.Check size="1rem" />}>
-          {initialData ? "Update" : "Create"}
+          {initialData ? t("Update") : t("Create")}
         </Button>
       </Group>
     </Stack>

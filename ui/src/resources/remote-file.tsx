@@ -11,6 +11,7 @@ import {
 import { MonacoEditor } from "@/components/monaco-editor";
 import { ReactNode } from "react";
 import { shownDraft } from "@/lib/drafts";
+import { useT } from "@/lib/i18n";
 
 // The Info tabs of a Stack, a Build and a Resource Sync show the files
 // Core last read (from the host or the repo) the same way: these were
@@ -53,6 +54,7 @@ export function RemoteFileCard({
   write: (contents: string) => Promise<{ success: boolean }>;
   pending: boolean;
 }) {
+  const t = useT();
   // Read only, the file as Core read it (masked without Write), never
   // an edit kept from a session which could save it.
   const shown = shownDraft(draft, !canEdit, undefined);
@@ -92,7 +94,7 @@ export function RemoteFileCard({
                   setDraft(undefined);
                 }}
               >
-                Reset
+                {t("Reset")}
               </Button>
               <ConfirmUpdate
                 original={{ contents }}
@@ -147,12 +149,13 @@ export function RemoteFileErrorCard({
   initialize: () => void;
   pending: boolean;
 }) {
+  const t = useT();
   return (
     <Stack className="bordered-light" bdrs="md" p="xl">
       {/* HEADER */}
       <Group justify="space-between">
         <Group ff="monospace">
-          <Text c="dimmed">Path:</Text>
+          <Text c="dimmed">{t("Path:")}</Text>
           {path}
         </Group>
 
@@ -162,7 +165,7 @@ export function RemoteFileErrorCard({
             icon={<FilePlus size="1rem" />}
             onClick={initialize}
           >
-            Initialize File
+            {t("Initialize File")}
           </ConfirmButton>
         )}
       </Group>

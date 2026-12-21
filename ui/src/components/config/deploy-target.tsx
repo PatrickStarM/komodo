@@ -1,5 +1,6 @@
 import ResourceLink from "@/resources/link";
 import ResourceSelector from "@/resources/selector";
+import { translate } from "@/lib/i18n";
 import { Group } from "@mantine/core";
 import { ConfigGroupArgs, ConfigItem } from "mogh_ui";
 
@@ -15,14 +16,16 @@ function targetField<T extends { swarm_id?: string; server_id?: string }>(
       label={
         id ? (
           <Group fz="h3" fw="bold">
-            {target}:
+            {translate(target)}:
             <ResourceLink type={target} id={id} fz="h3" iconSize="1.2rem" />
           </Group>
         ) : (
-          `Select ${target}`
+          translate("Select {target}", { target: translate(target) })
         )
       }
-      description={`Select the ${target} to deploy on.`}
+      description={translate("Select the {target} to deploy on.", {
+        target: translate(target),
+      })}
     >
       <ResourceSelector
         type={target}
@@ -63,7 +66,7 @@ export function deployTargetGroups<
 }): ConfigGroupArgs<T>[] {
   return [
     {
-      label: "Swarm",
+      label: translate("Swarm"),
       labelHidden: true,
       hidden: !swarmsExist || !!serverId,
       fields: {
@@ -71,7 +74,7 @@ export function deployTargetGroups<
       } as ConfigGroupArgs<T>["fields"],
     },
     {
-      label: "Server",
+      label: translate("Server"),
       labelHidden: true,
       hidden: swarmsExist && !!swarmId,
       fields: {

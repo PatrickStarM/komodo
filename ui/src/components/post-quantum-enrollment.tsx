@@ -1,4 +1,5 @@
 import { Group } from "@mantine/core";
+import { useT } from "@/lib/i18n";
 import { CopyButton, PostQuantumStatus } from "mogh_ui";
 import { postQuantumLabel } from "@/lib/signing-key";
 
@@ -13,15 +14,16 @@ export function PostQuantumEnrollment({
 }: {
   fingerprint: string | null | undefined;
 }) {
+  const t = useT();
   return (
     <Group gap="xs" wrap="nowrap">
       <PostQuantumStatus fingerprint={fingerprint}>
-        {postQuantumLabel(fingerprint)}
+        {t(postQuantumLabel(fingerprint))}
       </PostQuantumStatus>
       {fingerprint ? (
         <CopyButton
           content={fingerprint}
-          label="post-quantum fingerprint"
+          label={t("post-quantum fingerprint")}
           buttonSize="sm"
           size="0.9rem"
         />

@@ -3,6 +3,7 @@ import { ICONS } from "@/lib/icons";
 import { Stack, Text } from "@mantine/core";
 import { LoginProvidersTable, Section, TrustedIssuersTable } from "mogh_ui";
 import LoginRecordsTable from "@/components/login-records/table";
+import { useT } from "@/lib/i18n";
 
 /**
  * How users and workloads log in: the external login providers and
@@ -11,7 +12,8 @@ import LoginRecordsTable from "@/components/login-records/table";
  * Providers and issuers from the Core config are listed read only.
  */
 export default function SettingsLogin() {
-  useSetTitle("Login");
+  const t = useT();
+  useSetTitle(t("Login"));
   const superAdmin = !!useUser().data?.super_admin;
   return (
     <Stack gap="xl">
@@ -27,10 +29,14 @@ export default function SettingsLogin() {
           />
         </>
       ) : (
-        <Section title="Login Providers" icon={<ICONS.Key size="1.3rem" />}>
+        <Section
+          title={t("Login Providers")}
+          icon={<ICONS.Key size="1.3rem" />}
+        >
           <Text c="dimmed">
-            Only super admins can manage login providers and trusted issuers:
-            they decide who can log in, and who becomes an admin.
+            {t(
+              "Only super admins can manage login providers and trusted issuers: they decide who can log in, and who becomes an admin.",
+            )}
           </Text>
         </Section>
       )}

@@ -1,6 +1,7 @@
 import { SearchPicker } from "mogh_ui";
 import { useInvalidate, useRead, useWrite } from "@/lib/hooks";
 import { ICONS } from "@/lib/icons";
+import { useT } from "@/lib/i18n";
 import { filterBySplit } from "mogh_ui";
 import {
   Badge,
@@ -36,6 +37,7 @@ export default function TagSelector({
   canCreate,
   ...comboboxProps
 }: TagSelectorProps) {
+  const t = useT();
   const picker = useSearchCombobox();
   const { search, setSearch, combobox } = picker;
   const filtered = filterBySplit(tags, search, (item) => item.name);
@@ -49,13 +51,16 @@ export default function TagSelector({
   const { mutateAsync: create } = useWrite("CreateTag", {
     onSuccess: () => {
       inv([`ListTags`]);
-      notifications.show({ message: `Created tag ${search}`, color: "green" });
+      notifications.show({
+        message: t("Created tag {name}", { name: search }),
+        color: "green",
+      });
     },
   });
 
   const createTag = async (name: string) => {
     if (!name) {
-      notifications.show({ message: "Must provide tag name in input" });
+      notifications.show({ message: t("Must provide tag name in input") });
       return;
     }
     const tag = await create({ name });
@@ -132,7 +137,7 @@ export default function TagSelector({
           >
             <Center>
               <ICONS.Create size="1rem" />
-              Create Tag
+              {t("Create Tag")}
             </Center>
           </Combobox.Option>
         </>

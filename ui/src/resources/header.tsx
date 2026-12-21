@@ -4,6 +4,7 @@ import { useInvalidate, usePermissions, useWrite } from "@/lib/hooks";
 import { notifications } from "@mantine/notifications";
 import ResourceHeaderAction from "./header-action";
 import { Types } from "komodo_client";
+import { useT } from "@/lib/i18n";
 
 export interface ResourceHeaderProps extends Omit<EntityHeaderProps, "action"> {
   type: UsableResource;
@@ -17,6 +18,7 @@ export default function ResourceHeader({
   resource,
   ...props
 }: ResourceHeaderProps) {
+  const t = useT();
   const inv = useInvalidate();
   const { canWrite } = usePermissions({ type, id });
   const { mutateAsync: rename, isPending: renamePending } = useWrite(
@@ -24,7 +26,10 @@ export default function ResourceHeader({
     {
       onSuccess: () => {
         inv([`List${type}s`], [`Get${type}`]);
-        notifications.show({ message: "Renamed " + type, color: "green" });
+        notifications.show({
+          message: t("Renamed {type}", { type }),
+          color: "green",
+        });
       },
     },
   );

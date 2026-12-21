@@ -11,10 +11,12 @@ import StackInfo from "./info";
 import StackServices from "./services";
 import StackLog from "./log";
 import TerminalSection from "@/components/terminal/section";
+import { useT } from "@/lib/i18n";
 
 type StackTabsView = "Config" | "Info" | "Services" | "Log" | "Terminals";
 
 export default function StackTabs({ id }: { id: string }) {
+  const t = useT();
   const info = useStack(id)?.info;
   const { level, specificInspect, specificLogs, specificTerminal } =
     usePermissions({
@@ -64,11 +66,13 @@ export default function StackTabs({ id }: { id: string }) {
   const tabs: ViewTab<StackTabsView>[] = [
     {
       value: "Config",
+      label: t("Config"),
       icon: ICONS.Settings,
       render: (selector) => <StackConfig id={id} titleOther={selector} />,
     },
     {
       value: "Info",
+      label: t("Info"),
       hidden: hideInfo,
       disabled: infoDisabled,
       icon: ICONS.Search,
@@ -76,17 +80,20 @@ export default function StackTabs({ id }: { id: string }) {
     },
     {
       value: "Services",
+      label: t("Services"),
       icon: ICONS.Service,
       render: (selector) => <StackServices id={id} titleOther={selector} />,
     },
     {
       value: "Log",
+      label: t("Log"),
       disabled: hideLogs,
       icon: ICONS.Log,
       render: (selector) => <StackLog id={id} titleOther={selector} />,
     },
     {
       value: "Terminals",
+      label: t("Terminals"),
       disabled: terminalDisabled,
       hidden: !specificTerminal,
       icon: ICONS.Terminal,

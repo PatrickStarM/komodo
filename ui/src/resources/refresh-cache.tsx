@@ -8,6 +8,7 @@ import { ICONS } from "@/lib/icons";
 import { ActionIcon } from "@mantine/core";
 import { notifications } from "@mantine/notifications";
 import { Types } from "komodo_client";
+import { useT } from "@/lib/i18n";
 
 /** The resources whose header has a "Refresh", and its request. */
 const REFRESH_REQUESTS = {
@@ -28,6 +29,7 @@ export default function RefreshCacheButton({
   type: keyof typeof REFRESH_REQUESTS;
   id: string;
 }) {
+  const t = useT();
   const inv = useInvalidate();
   const info = useListItem(type, id)?.info as
     | { files_on_host?: boolean; linked_repo?: string; repo?: string }
@@ -42,7 +44,7 @@ export default function RefreshCacheButton({
         } else {
           inv(["ListBuilds"], ["GetBuild", { build: id }]);
         }
-        notifications.show({ message: "Refreshed source file contents" });
+        notifications.show({ message: t("Refreshed source file contents") });
       },
     },
   );
@@ -56,7 +58,7 @@ export default function RefreshCacheButton({
 
   return (
     <ActionIcon
-      aria-label="Refresh"
+      aria-label={t("Refresh")}
       onClick={() =>
         mutate(type === "Stack" ? { stack: id } : { build: id })
       }

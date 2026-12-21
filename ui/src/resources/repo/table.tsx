@@ -6,6 +6,7 @@ import { RepoComponents } from ".";
 import TableTags from "@/components/tags/table";
 import { BoxProps } from "@mantine/core";
 import RepoLink from "@/components/repo-link";
+import { useT } from "@/lib/i18n";
 
 const SORT_KEYS = ["Name", "Repo", "Branch", "State"];
 
@@ -19,6 +20,7 @@ export default function RepoTable({
    * and sort updates are passed to this callback. */
   onServerSort?: (sort: { sort_by?: string; sort_desc?: boolean }) => void;
 } & BoxProps) {
+  const t = useT();
   return (
     <ResourceDataTable
       {...boxProps}
@@ -30,7 +32,7 @@ export default function RepoTable({
       columns={[
         {
           header: ({ column }) => (
-            <SortableHeader column={column} title="Name" />
+            <SortableHeader column={column} title={t("Name")} />
           ),
           id: "Name",
           accessorKey: "name",
@@ -38,7 +40,7 @@ export default function RepoTable({
         },
         {
           header: ({ column }) => (
-            <SortableHeader column={column} title="Repo" />
+            <SortableHeader column={column} title={t("Repo")} />
           ),
           id: "Repo",
           accessorKey: "info.repo",
@@ -51,21 +53,21 @@ export default function RepoTable({
         },
         {
           header: ({ column }) => (
-            <SortableHeader column={column} title="Branch" />
+            <SortableHeader column={column} title={t("Branch")} />
           ),
           id: "Branch",
           accessorKey: "info.branch",
         },
         {
           header: ({ column }) => (
-            <SortableHeader column={column} title="State" />
+            <SortableHeader column={column} title={t("State")} />
           ),
           id: "State",
           accessorKey: "info.state",
           cell: ({ row }) => <RepoComponents.State id={row.original.id} />,
         },
         {
-          header: "Tags",
+          header: t("Tags"),
           cell: ({ row }) => <TableTags tagIds={row.original.tags} />,
         },
       ]}

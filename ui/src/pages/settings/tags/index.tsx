@@ -7,9 +7,11 @@ import { useState } from "react";
 import TagColorSelector from "./color-selector";
 import DeleteTag from "./delete";
 import { SearchInput } from "mogh_ui";
+import { useT } from "@/lib/i18n";
 
 export default function SettingsTags() {
-  useSetTitle("Tags");
+  const t = useT();
+  useSetTitle(t("Tags"));
   const user = useUser().data!;
 
   const [search, setSearch] = useState("");
@@ -28,14 +30,14 @@ export default function SettingsTags() {
         data={tags?.filter((tag) => tag.name.includes(search)) ?? []}
         columns={[
           {
-            header: "Name",
+            header: t("Name"),
             accessorKey: "name",
             cell: ({ row }) => {
               return <Tag tag={row.original} size="md" fz="md" />;
             },
           },
           {
-            header: "Color",
+            header: t("Color"),
             cell: ({ row }) => {
               const tagId = row.original._id?.$oid;
               return (
@@ -62,7 +64,7 @@ export default function SettingsTags() {
           //     ),
           // },
           {
-            header: "Delete",
+            header: t("Delete"),
             cell: ({ row }) => (
               <DeleteTag
                 tagId={row.original._id!.$oid}

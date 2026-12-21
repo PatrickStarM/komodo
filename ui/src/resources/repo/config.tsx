@@ -23,6 +23,7 @@ import CopyWebhookUrl from "@/components/webhook/copy-url";
 import { renderOnlyFields } from "@/lib/utils";
 import WebhookBuilder from "@/components/webhook/builder";
 import { useFullRepo } from ".";
+import { useT } from "@/lib/i18n";
 
 export default function RepoConfig({
   id,
@@ -31,6 +32,7 @@ export default function RepoConfig({
   id: string;
   titleOther?: ReactNode;
 }) {
+  const t = useT();
   const canWrite = useConfigCanWrite({ type: "Repo", id });
   const repo = useFullRepo(id);
   const config = repo?.config;
@@ -63,7 +65,7 @@ export default function RepoConfig({
       groups={{
         "": [
           {
-            label: "Server",
+            label: t("Server"),
             labelHidden: true,
             fields: {
               server_id: (server_id, set) => {
@@ -72,7 +74,7 @@ export default function RepoConfig({
                     label={
                       server_id ? (
                         <Group fz="h3">
-                          Server:
+                          {t("Server:")}
                           <ResourceLink
                             type="Server"
                             id={server_id}
@@ -81,10 +83,10 @@ export default function RepoConfig({
                           />
                         </Group>
                       ) : (
-                        "Select Server"
+                        t("Select Server")
                       )
                     }
-                    description="Select the Server to clone on. Optional."
+                    description={t("Select the Server to clone on. Optional.")}
                   >
                     <ResourceSelector
                       type="Server"
@@ -99,7 +101,7 @@ export default function RepoConfig({
             },
           },
           {
-            label: "Builder",
+            label: t("Builder"),
             labelHidden: true,
             fields: {
               builder_id: (builder_id, set) => {
@@ -108,7 +110,7 @@ export default function RepoConfig({
                     label={
                       builder_id ? (
                         <Group fz="h3">
-                          Builder:
+                          {t("Builder:")}
                           <ResourceLink
                             type="Builder"
                             id={builder_id}
@@ -117,10 +119,12 @@ export default function RepoConfig({
                           />
                         </Group>
                       ) : (
-                        "Select Builder"
+                        t("Select Builder")
                       )
                     }
-                    description="Select the Builder to build with. Optional."
+                    description={t(
+                      "Select the Builder to build with. Optional.",
+                    )}
                   >
                     <ResourceSelector
                       type="Builder"
@@ -135,7 +139,7 @@ export default function RepoConfig({
             },
           },
           {
-            label: "Source",
+            label: t("Source"),
             fields: {
               git_provider: (provider, set) => {
                 const https = update.git_https ?? config.git_https;
@@ -159,42 +163,47 @@ export default function RepoConfig({
                   selected={account}
                   onSelect={(git_account) => set({ git_account })}
                   disabled={disabled}
-                  placeholder="None"
+                  placeholder={t("None")}
                 />
               ),
               repo: {
-                placeholder: "Enter repo",
-                description:
+                placeholder: t("Enter repo"),
+                description: t(
                   "The repo path on the provider. {namespace}/{repo_name}",
+                ),
               },
               branch: {
-                placeholder: "Enter branch",
-                description: "Select a custom branch, or default to 'main'.",
+                placeholder: t("Enter branch"),
+                description: t("Select a custom branch, or default to 'main'."),
               },
               commit: {
-                label: "Commit Hash",
-                placeholder: "Input commit hash",
-                description:
+                label: t("Commit Hash"),
+                placeholder: t("Input commit hash"),
+                description: t(
                   "Optional. Switch to a specific commit hash after cloning the branch.",
+                ),
               },
             },
           },
           {
-            label: "Path",
+            label: t("Path"),
             labelHidden: true,
             fields: {
               path: {
-                label: "Clone Path",
+                label: t("Clone Path"),
                 placeholder: "/clone/path/on/host",
                 description: (
                   <Stack gap="0">
                     <Text>
-                      Explicitly specify the folder on the host to clone the
-                      repo in.
+                      {t(
+                        "Explicitly specify the folder on the host to clone the repo in.",
+                      )}
                     </Text>
                     <Text>
-                      If <b>relative path</b> (no leading '/'), relative to{" "}
-                      <b>{"$root_directory/repos/" + repo.name}</b>
+                      {t(
+                        "If relative path (no leading '/'), relative to {path}",
+                        { path: "$root_directory/repos/" + repo.name },
+                      )}
                     </Text>
                   </Stack>
                 ),
@@ -202,9 +211,10 @@ export default function RepoConfig({
             },
           },
           {
-            label: "Environment",
-            description:
+            label: t("Environment"),
+            description: t(
               "Write these variables to a .env-formatted file at the specified path before on_clone / on_pull are run.",
+            ),
             fields: {
               environment: (env, set) => (
                 <Stack gap="xs">
@@ -220,17 +230,19 @@ export default function RepoConfig({
                 </Stack>
               ),
               env_file_path: {
-                description:
+                description: t(
                   "The path to write the file to, relative to the root of the repo.",
+                ),
                 placeholder: ".env",
               },
               // skip_secret_interp: true,
             },
           },
           {
-            label: "On Clone",
-            description:
+            label: t("On Clone"),
+            description: t(
               "Execute a shell command after cloning the repo. The given Cwd is relative to repo root.",
+            ),
             fields: {
               on_clone: (value, set) => (
                 <SystemCommand
@@ -242,9 +254,10 @@ export default function RepoConfig({
             },
           },
           {
-            label: "On Pull",
-            description:
+            label: t("On Pull"),
+            description: t(
               "Execute a shell command after pulling the repo. The given Cwd is relative to repo root.",
+            ),
             fields: {
               on_pull: (value, set) => (
                 <SystemCommand
@@ -256,8 +269,11 @@ export default function RepoConfig({
             },
           },
           {
-            label: "Webhooks",
-            description: `Copy the webhook given here, and configure your ${webhookIntegration}-style repo provider to send webhooks to Komodo`,
+            label: t("Webhooks"),
+            description: t(
+              "Copy the webhook given here, and configure your {provider}-style repo provider to send webhooks to Komodo",
+              { provider: webhookIntegration },
+            ),
             fields: {
               ...renderOnlyFields({
                 Guard: () => {
@@ -265,9 +281,9 @@ export default function RepoConfig({
                     return null;
                   }
                   return (
-                    <ConfigItem label="Configure Branch">
+                    <ConfigItem label={t("Configure Branch")}>
                       <Text>
-                        Must configure Branch before webhooks will work.
+                        {t("Must configure Branch before webhooks will work.")}
                       </Text>
                     </ConfigItem>
                   );
@@ -275,21 +291,21 @@ export default function RepoConfig({
                 Builder: () => <WebhookBuilder gitProvider={gitProvider} />,
                 Pull: () => (
                   <CopyWebhookUrl
-                    label="Webhook URL - Pull"
+                    label={t("Webhook URL - Pull")}
                     integration={webhookIntegration}
                     path={webhookPath("repo", { idOrName, id, name }, "pull")}
                   />
                 ),
                 Clone: () => (
                   <CopyWebhookUrl
-                    label="Webhook URL - Clone"
+                    label={t("Webhook URL - Clone")}
                     integration={webhookIntegration}
                     path={webhookPath("repo", { idOrName, id, name }, "clone")}
                   />
                 ),
                 Build: () => (
                   <CopyWebhookUrl
-                    label="Webhook URL - Build"
+                    label={t("Webhook URL - Build")}
                     integration={webhookIntegration}
                     path={webhookPath("repo", { idOrName, id, name }, "build")}
                   />

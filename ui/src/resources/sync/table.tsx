@@ -6,6 +6,7 @@ import { ResourceSyncComponents } from ".";
 import TableTags from "@/components/tags/table";
 import { BoxProps } from "@mantine/core";
 import FileSource from "@/components/file-source";
+import { useT } from "@/lib/i18n";
 
 const SORT_KEYS = ["Name", "Source", "Branch", "State"];
 
@@ -19,6 +20,7 @@ export default function ResourceSyncTable({
    * and sort updates are passed to this callback. */
   onServerSort?: (sort: { sort_by?: string; sort_desc?: boolean }) => void;
 } & BoxProps) {
+  const t = useT();
   return (
     <ResourceDataTable
       {...boxProps}
@@ -30,7 +32,7 @@ export default function ResourceSyncTable({
       columns={[
         {
           header: ({ column }) => (
-            <SortableHeader column={column} title="Name" />
+            <SortableHeader column={column} title={t("Name")} />
           ),
           id: "Name",
           accessorKey: "name",
@@ -40,7 +42,7 @@ export default function ResourceSyncTable({
         },
         {
           header: ({ column }) => (
-            <SortableHeader column={column} title="Source" />
+            <SortableHeader column={column} title={t("Source")} />
           ),
           id: "Source",
           accessorKey: "info.repo",
@@ -48,14 +50,14 @@ export default function ResourceSyncTable({
         },
         {
           header: ({ column }) => (
-            <SortableHeader column={column} title="Branch" />
+            <SortableHeader column={column} title={t("Branch")} />
           ),
           id: "Branch",
           accessorKey: "info.branch",
         },
         {
           header: ({ column }) => (
-            <SortableHeader column={column} title="State" />
+            <SortableHeader column={column} title={t("State")} />
           ),
           id: "State",
           accessorKey: "info.state",
@@ -64,7 +66,7 @@ export default function ResourceSyncTable({
           ),
         },
         {
-          header: "Tags",
+          header: t("Tags"),
           cell: ({ row }) => <TableTags tagIds={row.original.tags} />,
         },
       ]}

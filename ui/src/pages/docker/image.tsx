@@ -13,8 +13,10 @@ import { ShowHideButton } from "mogh_ui";
 import { Box, Center, Group, Text } from "@mantine/core";
 import { useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
+import { useT } from "@/lib/i18n";
 
 export default function Image() {
+  const t = useT();
   const { type, id, image } = useParams() as {
     type: string;
     id: string;
@@ -23,7 +25,7 @@ export default function Image() {
   if (type !== "servers") {
     return (
       <Center h="50vh">
-        <Text>This resource type does not have any images.</Text>
+        <Text>{t("This resource type does not have any images.")}</Text>
       </Center>
     );
   }
@@ -37,9 +39,10 @@ function ImageInner({
   serverId: string;
   imageName: string;
 }) {
+  const t = useT();
   const [showHistory, setShowHistory] = useState(false);
   const server = useServer(serverId);
-  useSetTitle(`${server?.name} | Image | ${imageName}`);
+  useSetTitle(`${server?.name} | ${t("Image")} | ${imageName}`);
   const nav = useNavigate();
 
   // Image inspect and history need the Inspect permission on the Server.
@@ -105,25 +108,25 @@ function ImageInner({
       isPending={isPending}
       error={
         isError
-          ? "Failed to inspect image."
+          ? t("Failed to inspect image.")
           : !found
-            ? "No image found with name: " + imageName
+            ? t("No image found with name: {name}", { name: imageName })
             : undefined
       }
     >
       {found && (
         <ResourceSubPage
-          entityTypeName="Image"
+          entityTypeName={t("Image")}
           parentType="Server"
           parentId={serverId}
           name={imageName}
           icon={ICONS.Image}
           intent={intention}
-          state={unused ? "Unused" : "In Use"}
+          state={unused ? t("Unused") : t("In Use")}
           info={
             imageId && (
               <Group gap="xs">
-                <Text>Id:</Text>
+                <Text>{t("Id:")}</Text>
                 <Text title={imageId} maw={150} className="text-ellipsis">
                   {imageId}
                 </Text>
@@ -141,7 +144,7 @@ function ImageInner({
                   deleteImage({ server: serverId, name: imageName })
                 }
               >
-                Delete Image
+                {t("Delete Image")}
               </ConfirmButton>
             )
           }
@@ -151,7 +154,7 @@ function ImageInner({
           )}
 
           {/* TOP LEVEL IMAGE INFO */}
-          <Section title="Details" icon={<ICONS.Info size="1.3rem" />}>
+          <Section title={t("Details")} icon={<ICONS.Info size="1.3rem" />}>
             <DataTable
               tableKey="image-info"
               data={[details]}
@@ -160,21 +163,21 @@ function ImageInner({
                   ? [
                       {
                         accessorKey: "Architecture",
-                        header: "Architecture",
+                        header: t("Architecture"),
                       },
                       {
                         accessorKey: "Os",
-                        header: "Os",
+                        header: t("Os"),
                       },
                     ]
                   : []),
                 {
                   accessorKey: "Size",
-                  header: "Size",
+                  header: t("Size"),
                   cell: ({ row }) =>
                     row.original.Size
                       ? fmtSizeBytes(row.original.Size)
-                      : "Unknown",
+                      : t("Unknown"),
                 },
               ]}
             />
@@ -182,7 +185,7 @@ function ImageInner({
 
           {history && history.length > 0 && (
             <Section
-              title="History"
+              title={t("History")}
               icon={<ICONS.History size="1.3rem" />}
               titleRight={
                 <Box pl="md">
@@ -197,11 +200,11 @@ function ImageInner({
                   columns={[
                     {
                       accessorKey: "CreatedBy",
-                      header: "Created By",
+                      header: t("Created By"),
                     },
                     {
                       accessorKey: "Created",
-                      header: "Timestamp",
+                      header: t("Timestamp"),
                       cell: ({ row }) =>
                         fmtDateWithMinutes(
                           new Date(row.original.Created * 1000),

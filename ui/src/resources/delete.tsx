@@ -4,6 +4,7 @@ import { usePermissions, useRead, useWrite } from "@/lib/hooks";
 import { usableResourceGetParams, usableResourcePath } from "@/lib/utils";
 import { ConfirmModal } from "mogh_ui";
 import { ICONS } from "@/lib/icons";
+import { useT } from "@/lib/i18n";
 
 export default function DeleteResource({
   type,
@@ -12,6 +13,7 @@ export default function DeleteResource({
   type: UsableResource;
   id: string;
 }) {
+  const t = useT();
   const nav = useNavigate();
   const { canWrite } = usePermissions({ type, id });
   const resource = useRead(
@@ -28,10 +30,10 @@ export default function DeleteResource({
     <ConfirmModal
       title={
         <>
-          Confirm <b>Delete</b>
+          {t("Confirm")} <b>{t("Delete")}</b>
         </>
       }
-      confirmButtonContent="Delete"
+      confirmButtonContent={t("Delete")}
       icon={<ICONS.Delete size="1rem" />}
       targetNoIcon
       targetProps={{ w: "fit", px: "xs" }}

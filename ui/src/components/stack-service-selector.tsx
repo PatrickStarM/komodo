@@ -18,6 +18,7 @@ import {
 import { Types } from "komodo_client";
 import { DOCKER_LINK_ICONS } from "./docker/link";
 import { ICONS } from "@/lib/icons";
+import { useT } from "@/lib/i18n";
 import { containerStateIntention, swarmStateIntention } from "@/lib/color";
 import { SWARM_LINK_ICONS } from "./swarm/link";
 import { useStack } from "@/resources/stack";
@@ -47,6 +48,7 @@ export default function StackServiceSelector({
   clearable,
   ...comboboxProps
 }: StackServiceSelectorProps) {
+  const t = useT();
   const stack = useStack(stackId);
   const services = useRead(
     "ListStackServices",
@@ -85,7 +87,7 @@ export default function StackServiceSelector({
       }}
       onClear={clearable ? () => onSelect?.("") : undefined}
       canClear={!!selected}
-      clearLabel="Clear the service"
+      clearLabel={t("Clear the service")}
       disabled={!stackId || disabled}
       empty={filtered.length === 0}
       target={
@@ -100,7 +102,7 @@ export default function StackServiceSelector({
           <Group gap="xs" wrap="nowrap">
             <ICONS.Service size="1rem" color={hexColorByIntention(intention)} />
             <Text className="text-ellipsis">
-              {selectedService?.service || (placeholder ?? "Select service")}
+              {selectedService?.service || (placeholder ?? t("Select service"))}
             </Text>
           </Group>
         </Button>

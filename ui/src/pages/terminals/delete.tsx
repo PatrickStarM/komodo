@@ -5,6 +5,7 @@ import { ButtonProps } from "@mantine/core";
 import { notifications } from "@mantine/notifications";
 import { Types } from "komodo_client";
 import { useNavigate } from "react-router-dom";
+import { useT } from "@/lib/i18n";
 
 export default function DeleteTerminal({
   target,
@@ -18,13 +19,14 @@ export default function DeleteTerminal({
   refetch?: () => void;
   navTo?: string;
 } & ButtonProps) {
+  const t = useT();
   const nav = useNavigate();
   const { canWrite } = useTerminalTargetPermissions(target);
   const { mutate, isPending } = useWrite("DeleteTerminal", {
     onSuccess: () => {
       refetch?.();
       notifications.show({
-        message: `Deleted Terminal '${terminal}'`,
+        message: t("Deleted Terminal '{name}'", { name: terminal }),
         color: "green",
       });
       navTo && nav(navTo);
@@ -40,7 +42,7 @@ export default function DeleteTerminal({
       confirmProps={{ variant: "filled", color: "red" }}
       {...buttonProps}
     >
-      Delete
+      {t("Delete")}
     </ConfirmButton>
   );
 }

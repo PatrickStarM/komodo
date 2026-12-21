@@ -23,6 +23,7 @@ import { ServerRamUsage } from "./stats/current/ram";
 import ServerDiskUsage from "./diskUsage";
 import ServerCpuUsage from "./stats/current/cpu";
 import { HoverError } from "mogh_ui";
+import { useT } from "@/lib/i18n";
 
 export function useServer(
   id: string | undefined,
@@ -51,34 +52,36 @@ export const ServerComponents: RequiredResourceComponents<
   useResourceLinks: (server) => server?.config?.links,
 
   useDashboardSummaryData: () => {
+    const t = useT();
     const summary = useRead(
       "GetServersSummary",
       {},
       { refetchInterval: 10_000 },
     ).data;
     return [
-      { title: "Healthy", intention: "Good", value: summary?.healthy ?? 0 },
+      { title: t("Healthy"), intention: "Good", value: summary?.healthy ?? 0 },
       {
-        title: "Warning",
+        title: t("Warning"),
         intention: "Warning",
         value: summary?.warning ?? 0,
       },
       {
-        title: "Unhealthy",
+        title: t("Unhealthy"),
         intention: "Critical",
         value: summary?.unhealthy ?? 0,
       },
       {
-        title: "Disabled",
+        title: t("Disabled"),
         intention: "Neutral",
         value: summary?.disabled ?? 0,
       },
     ];
   },
 
-  Description: () => (
-    <>Connect servers for alerting, building, and deploying.</>
-  ),
+  Description: () => {
+    const t = useT();
+    return <>{t("Connect servers for alerting, building, and deploying.")}</>;
+  },
 
   New: () => <NewResource type="Server" />,
 
@@ -116,6 +119,7 @@ export const ServerComponents: RequiredResourceComponents<
   },
 
   ResourcePageHeader: ({ id }) => {
+    const t = useT();
     const coreVersion = useRead("GetVersion", {}).data?.version;
     const server = useServer(id);
     const versionMismatch = serverVersionMismatch(
@@ -132,7 +136,7 @@ export const ServerComponents: RequiredResourceComponents<
         name={server?.name}
         state={
           server?.info.state === Types.ServerState.Ok && versionMismatch
-            ? "Version Mismatch"
+            ? t("Version Mismatch")
             : fmtUpperCamelcase(server?.info.state ?? "")
         }
         status={server?.info.region}
@@ -156,17 +160,18 @@ export const ServerComponents: RequiredResourceComponents<
   Info: {
     ServerVersion,
     PublicIp: ({ id }) => {
+      const t = useT();
       const publicIp = useServer(id)?.info.public_ip;
       // A copy button (a keyboard target, and mogh_ui's clipboard
       // fallback), the IP was a clickable group only a mouse reached.
       return (
         <Group gap="xs" wrap="nowrap">
           <ICONS.IP size="1rem" />
-          {publicIp ?? "Unknown IP"}
+          {publicIp ?? t("Unknown IP")}
           {publicIp && (
             <CopyButton
               content={publicIp}
-              label="public IP"
+              label={t("public IP")}
               size="0.9rem"
               buttonSize="sm"
             />
@@ -175,6 +180,7 @@ export const ServerComponents: RequiredResourceComponents<
       );
     },
     Cpu: ({ id }) => {
+      const t = useT();
       const isServerAvailable = useIsServerAvailable(id);
       const coreCount =
         useRead(
@@ -191,7 +197,9 @@ export const ServerComponents: RequiredResourceComponents<
             <Group gap="xs" tabIndex={0}>
               <ICONS.Cpu size="1rem" />
               {coreCount
-                ? `${coreCount} Core${coreCount === 1 ? "" : "s"}`
+                ? coreCount === 1
+                  ? t("{count} Core", { count: coreCount })
+                  : t("{count} Cores", { count: coreCount })
                 : "N/A"}
             </Group>
           </HoverCard.Target>
@@ -297,6 +305,7 @@ export const ServerComponents: RequiredResourceComponents<
 
   Executions: {
     StartAll: ({ id }) => {
+      const t = useT();
       const server = useServer(id);
       const { mutate, isPending } = useExecute("StartAllContainers");
       const starting = useRead(
@@ -323,12 +332,13 @@ export const ServerComponents: RequiredResourceComponents<
             loading={pending}
             disabled={pending}
           >
-            Start Containers
+            {t("Start Containers")}
           </ConfirmButton>
         )
       );
     },
     RestartAll: ({ id }) => {
+      const t = useT();
       const server = useServer(id);
       const { mutateAsync: restart, isPending } = useExecute(
         "RestartAllContainers",
@@ -348,12 +358,13 @@ export const ServerComponents: RequiredResourceComponents<
             disabled={pending}
             loading={pending}
           >
-            Restart Containers
+            {t("Restart Containers")}
           </ConfirmModalWithDisable>
         )
       );
     },
     PauseAll: ({ id }) => {
+      const t = useT();
       const server = useServer(id);
       const { mutateAsync: pause, isPending } =
         useExecute("PauseAllContainers");
@@ -382,12 +393,13 @@ export const ServerComponents: RequiredResourceComponents<
             disabled={pending}
             loading={pending}
           >
-            Pause Containers
+            {t("Pause Containers")}
           </ConfirmModalWithDisable>
         )
       );
     },
     UnpauseAll: ({ id }) => {
+      const t = useT();
       const server = useServer(id);
       const { mutateAsync: unpause, isPending } = useExecute(
         "UnpauseAllContainers",
@@ -416,12 +428,13 @@ export const ServerComponents: RequiredResourceComponents<
             loading={pending}
             disabled={pending}
           >
-            Unpause Containers
+            {t("Unpause Containers")}
           </ConfirmButton>
         )
       );
     },
     StopAll: ({ id }) => {
+      const t = useT();
       const server = useServer(id);
       const { mutateAsync: stop, isPending } = useExecute("StopAllContainers");
       const stopping = useRead(
@@ -439,7 +452,7 @@ export const ServerComponents: RequiredResourceComponents<
             disabled={pending}
             loading={pending}
           >
-            Stop Containers
+            {t("Stop Containers")}
           </ConfirmModalWithDisable>
         )
       );

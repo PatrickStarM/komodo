@@ -10,6 +10,7 @@ import { Prune } from "../executions";
 import { DataTable, SortableHeader } from "mogh_ui";
 import DockerResourceLink from "@/components/docker/link";
 import { SearchInput } from "mogh_ui";
+import { useT } from "@/lib/i18n";
 
 export default function ServerImages({
   id,
@@ -18,6 +19,7 @@ export default function ServerImages({
   id: string;
   titleOther: ReactNode;
 }) {
+  const t = useT();
   const [search, setSearch] = useServerDockerSearch();
   const images =
     useRead("ListImages", { server: id }, { refetchInterval: 10_000 }).data ??
@@ -52,7 +54,7 @@ export default function ServerImages({
           {
             accessorKey: "name",
             header: ({ column }) => (
-              <SortableHeader column={column} title="Name" />
+              <SortableHeader column={column} title={t("Name")} />
             ),
             cell: ({ row }) => (
               <DockerResourceLink
@@ -61,7 +63,9 @@ export default function ServerImages({
                 name={row.original.name}
                 id={row.original.id}
                 extra={
-                  !row.original.in_use && <Badge color="red">Unused</Badge>
+                  !row.original.in_use && (
+                    <Badge color="red">{t("Unused")}</Badge>
+                  )
                 }
               />
             ),
@@ -69,16 +73,18 @@ export default function ServerImages({
           {
             accessorKey: "id",
             header: ({ column }) => (
-              <SortableHeader column={column} title="ID" />
+              <SortableHeader column={column} title={t("ID")} />
             ),
           },
           {
             accessorKey: "size",
             header: ({ column }) => (
-              <SortableHeader column={column} title="Size" />
+              <SortableHeader column={column} title={t("Size")} />
             ),
             cell: ({ row }) =>
-              row.original.size ? fmtSizeBytes(row.original.size) : "Unknown",
+              row.original.size
+                ? fmtSizeBytes(row.original.size)
+                : t("Unknown"),
           },
         ]}
       />

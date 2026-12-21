@@ -9,6 +9,7 @@ import AlerterConfig from "./config";
 import { hexColorByIntention } from "mogh_ui";
 import BatchExecutions from "@/resources/batch-executions";
 import { ConfirmButton } from "mogh_ui";
+import { translate, useT } from "@/lib/i18n";
 
 export function useAlerter(
   id: string | undefined,
@@ -39,10 +40,19 @@ export const AlerterComponents: RequiredResourceComponents<
       {},
       { refetchInterval: 10_000 },
     ).data;
-    return [{ intention: "Good", value: summary?.total ?? 0, title: "Total" }];
+    return [
+      {
+        intention: "Good",
+        value: summary?.total ?? 0,
+        title: translate("Total"),
+      },
+    ];
   },
 
-  Description: () => <>Route alerts to various endpoints.</>,
+  Description: () => {
+    const t = useT();
+    return <>{t("Route alerts to various endpoints.")}</>;
+  },
 
   New: () => <NewResource type="Alerter" />,
 
@@ -74,7 +84,11 @@ export const AlerterComponents: RequiredResourceComponents<
         intent={alerter?.info.enabled ? "Good" : "Critical"}
         icon={ICONS.Alerter}
         name={alerter?.name}
-        state={alerter?.info.enabled ? "Enabled" : "Disabled"}
+        state={
+          alerter?.info.enabled
+            ? translate("Enabled")
+            : translate("Disabled")
+        }
         status={alerter?.info.endpoint_type}
       />
     );
@@ -85,6 +99,7 @@ export const AlerterComponents: RequiredResourceComponents<
 
   Executions: {
     TestAlerter: ({ id }) => {
+      const t = useT();
       const { mutate, isPending } = useExecute("TestAlerter");
       const alerter = useAlerter(id);
       if (!alerter) return null;
@@ -95,7 +110,7 @@ export const AlerterComponents: RequiredResourceComponents<
           onClick={() => mutate({ alerter: id })}
           disabled={isPending}
         >
-          Test Alerter
+          {t("Test Alerter")}
         </ConfirmButton>
       );
     },

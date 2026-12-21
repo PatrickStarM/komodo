@@ -13,6 +13,7 @@ import { Group } from "@mantine/core";
 import ContainerPorts from "@/components/docker/container-ports";
 import { RowSelectionState } from "@tanstack/react-table";
 import StackServicesExecutions from "./services-executions";
+import { useT } from "@/lib/i18n";
 
 export default function StackServices({
   id,
@@ -62,6 +63,7 @@ function StackServicesSwarm({
   search: string;
   setSearch: (search: string) => void;
 }) {
+  const t = useT();
   const isUnknown = useStack(stackId)?.info.state === Types.StackState.Unknown;
   const filtered = filterBySplit(services, search, (s) => s.service);
   return (
@@ -74,7 +76,7 @@ function StackServicesSwarm({
           {
             accessorKey: "service",
             header: ({ column }) => (
-              <SortableHeader column={column} title="Service" />
+              <SortableHeader column={column} title={t("Service")} />
             ),
             cell: ({ row }) => (
               <StackServiceLink id={stackId} service={row.original.service} />
@@ -83,13 +85,13 @@ function StackServicesSwarm({
           {
             accessorKey: "swarm_service.State",
             header: ({ column }) => (
-              <SortableHeader column={column} title="State" />
+              <SortableHeader column={column} title={t("State")} />
             ),
             cell: ({ row }) => {
               const state = row.original.swarm_service?.State;
               return (
                 <StatusBadge
-                  text={state ?? (isUnknown ? "Unknown" : "Down")}
+                  text={state ?? (isUnknown ? t("Unknown") : t("Down"))}
                   intent={
                     state
                       ? swarmStateIntention(state)
@@ -104,13 +106,13 @@ function StackServicesSwarm({
           {
             accessorKey: "swarm_service.Runtime",
             header: ({ column }) => (
-              <SortableHeader column={column} title="Runtime" />
+              <SortableHeader column={column} title={t("Runtime")} />
             ),
           },
           {
             accessorKey: "swarm_service.Image",
             header: ({ column }) => (
-              <SortableHeader column={column} title="Image" />
+              <SortableHeader column={column} title={t("Image")} />
             ),
             cell: ({ row }) => {
               // It usually returns the image hash after the @, its very long so removed here
@@ -120,7 +122,7 @@ function StackServicesSwarm({
           {
             accessorKey: "swarm_service.Replicas",
             header: ({ column }) => (
-              <SortableHeader column={column} title="Replicas" />
+              <SortableHeader column={column} title={t("Replicas")} />
             ),
           },
         ]}
@@ -142,6 +144,7 @@ function StackServicesServer({
   search: string;
   setSearch: (search: string) => void;
 }) {
+  const t = useT();
   const isUnknown = useStack(stackId)?.info.state === Types.StackState.Unknown;
   const { canExecute } = usePermissions({ type: "Stack", id: stackId });
   // Picked for the Execute menu, kept while a search hides them, as in
@@ -172,7 +175,7 @@ function StackServicesServer({
           {
             accessorKey: "service",
             header: ({ column }) => (
-              <SortableHeader column={column} title="Service" />
+              <SortableHeader column={column} title={t("Service")} />
             ),
             cell: ({ row }) => (
               <StackServiceLink id={stackId} service={row.original.service} />
@@ -181,7 +184,7 @@ function StackServicesServer({
           {
             accessorKey: "container.state",
             header: ({ column }) => (
-              <SortableHeader column={column} title="State" />
+              <SortableHeader column={column} title={t("State")} />
             ),
             cell: ({ row }) => {
               const state = row.original.container?.state;
@@ -190,7 +193,7 @@ function StackServicesServer({
                 <StatusBadge
                   text={
                     fmtContainerState(state, health) ??
-                    (isUnknown ? "Unknown" : "Down")
+                    (isUnknown ? t("Unknown") : t("Down"))
                   }
                   intent={
                     state
@@ -206,7 +209,7 @@ function StackServicesServer({
           {
             accessorKey: "container.image",
             header: ({ column }) => (
-              <SortableHeader column={column} title="Image" />
+              <SortableHeader column={column} title={t("Image")} />
             ),
             cell: ({ row }) =>
               serverId && (
@@ -222,7 +225,7 @@ function StackServicesServer({
           {
             accessorKey: "container.networks.0",
             header: ({ column }) => (
-              <SortableHeader column={column} title="Networks" />
+              <SortableHeader column={column} title={t("Networks")} />
             ),
             cell: ({ row }) =>
               (row.original.container?.networks?.length ?? 0) > 0 ? (
@@ -255,7 +258,7 @@ function StackServicesServer({
           {
             accessorKey: "container.ports.0",
             header: ({ column }) => (
-              <SortableHeader column={column} title="Ports" />
+              <SortableHeader column={column} title={t("Ports")} />
             ),
             cell: ({ row }) => (
               <ContainerPorts

@@ -7,8 +7,10 @@ import RemoveSwarmResource from "@/components/swarm/remove";
 import ResourceSubPage from "@/resources/sub-page";
 import SwarmConfigTabs from "./tabs";
 import { PageGuard } from "mogh_ui";
+import { useT } from "@/lib/i18n";
 
 export default function SwarmConfig() {
+  const t = useT();
   const { id: swarmId, config: __config } = useParams() as {
     id: string;
     config: string;
@@ -27,7 +29,9 @@ export default function SwarmConfig() {
     (config) => config.ID === _config || config.Name === _config,
   );
   const inUse = config?.InUse;
-  useSetTitle(`${swarm?.name} | Config | ${config?.Name ?? "Unknown"}`);
+  useSetTitle(
+    `${swarm?.name} | ${t("Config")} | ${config?.Name ?? t("Unknown")}`,
+  );
 
   const intent = inUse ? "Good" : "Critical";
 
@@ -36,14 +40,16 @@ export default function SwarmConfig() {
       isPending={isPending}
       error={
         isError
-          ? "Failed to list swarm configs."
+          ? t("Failed to list swarm configs.")
           : !config
-            ? `No swarm config found with given name: ${_config}`
+            ? t("No swarm config found with given name: {name}", {
+                name: _config,
+              })
             : undefined
       }
     >
       <ResourceSubPage
-        entityTypeName="Swarm Config"
+        entityTypeName={t("Swarm Config")}
         parentType="Swarm"
         parentId={swarmId}
         name={config?.Name}
@@ -52,7 +58,7 @@ export default function SwarmConfig() {
         state={
           !inUse && (
             <Badge variant="filled" color="red">
-              Unused
+              {t("Unused")}
             </Badge>
           )
         }

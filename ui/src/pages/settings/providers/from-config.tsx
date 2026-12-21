@@ -1,11 +1,13 @@
 import { useRead } from "@/lib/hooks";
 import { Badge, Center, Group, Loader, Stack, Text } from "@mantine/core";
+import { useT } from "@/lib/i18n";
 
 export default function ProvidersFromConfig({
   type,
 }: {
   type: "GitProvider" | "ImageRegistry";
 }) {
+  const t = useT();
   const accounts = useRead(
     type === "GitProvider"
       ? "ListGitProvidersFromConfig"
@@ -31,7 +33,7 @@ export default function ProvidersFromConfig({
 
   return (
     <Stack gap="xs">
-      <Text c="dimmed">From config file:</Text>
+      <Text c="dimmed">{t("From config file:")}</Text>
       <Group>
         {accounts.map(([domain, username]) => (
           <Badge variant="default" size="lg" tt="none">

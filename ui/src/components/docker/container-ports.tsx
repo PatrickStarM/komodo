@@ -12,6 +12,7 @@ import { Types } from "komodo_client";
 import { DividedChildren, hexColorByIntention } from "mogh_ui";
 import { EthernetPort } from "lucide-react";
 import { ICONS } from "@/lib/icons";
+import { useT } from "@/lib/i18n";
 import { fmtPortMount } from "@/lib/formatting";
 import { useServerAddress } from "@/resources/server/hooks";
 
@@ -83,6 +84,7 @@ export function ContainerPort({
   position = "bottom",
   ...hoverCardProps
 }: ContainerPortProps) {
+  const t = useT();
   const serverAddress = useServerAddress(serverId);
 
   const isHttps = serverAddress?.protocol === "https:";
@@ -142,7 +144,7 @@ export function ContainerPort({
                 {link}
               </>
             ) : (
-              "Missing external address"
+              t("Missing external address")
             )}
           </Group>
 
@@ -156,7 +158,9 @@ export function ContainerPort({
           {ports.length > 10 && (
             <Group c="dimmed">
               <Text>+</Text>
-              <Text>{ports.length - 10} more...</Text>
+              <Text>
+                {t("{count} more...", { count: ports.length - 10 })}
+              </Text>
             </Group>
           )}
         </Stack>

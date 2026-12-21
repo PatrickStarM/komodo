@@ -7,8 +7,10 @@ import {
 } from "@/lib/hooks";
 import { Config } from "mogh_ui";
 import { Types } from "komodo_client";
+import { useT } from "@/lib/i18n";
 
 export default function ServerBuilderConfig({ id }: { id: string }) {
+  const t = useT();
   const canWrite = useConfigCanWrite({ type: "Builder", id });
   const config = useRead("GetBuilder", { builder: id }).data?.config;
   const [update, setUpdate] = useLocalDraft<Partial<Types.ServerBuilderConfig>>(
@@ -37,13 +39,15 @@ export default function ServerBuilderConfig({ id }: { id: string }) {
       groups={{
         "": [
           {
-            label: "Server",
+            label: t("Server"),
             labelHidden: true,
             fields: {
               server_ids: (serverIds, set) => (
                 <ServerIdsField
-                  label="Select Servers"
-                  description="If multiple servers are configured, builds will be distributed among them."
+                  label={t("Select Servers")}
+                  description={t(
+                    "If multiple servers are configured, builds will be distributed among them.",
+                  )}
                   serverIds={serverIds}
                   set={(server_ids) => set({ server_ids })}
                   disabled={disabled}

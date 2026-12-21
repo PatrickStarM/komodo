@@ -12,15 +12,17 @@ import ServerShowStats from "@/resources/server/show-stats";
 import ShowTables from "./show-tables";
 import DashboardTables from "./tables";
 import DashboardActiveResources from "./active";
+import { useT } from "@/lib/i18n";
 
 export default function Dashboard() {
+  const t = useT();
   const { preferences } = useDashboardPreferences();
   const tags = useTagsFilter();
   useSetTitle(undefined);
   return (
     <Page
       aboveTitle={<DashboardActiveResources />}
-      title="Dashboard"
+      title={t("Dashboard")}
       icon={ICONS.Dashboard}
       oppositeTitle={
         <Group w={{ base: "100%", xs: "fit-content" }}>

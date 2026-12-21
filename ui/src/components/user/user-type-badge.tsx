@@ -1,4 +1,5 @@
 import { ICONS } from "@/lib/icons";
+import { useT } from "@/lib/i18n";
 import { Badge, BadgeProps } from "@mantine/core";
 import { Types } from "komodo_client";
 import { LoginProviderIcon, useLoginOptions } from "mogh_ui";
@@ -15,6 +16,7 @@ export default function UserTypeBadge({
   config,
   ...badgeProps
 }: UserTypeBadgeProps) {
+  const t = useT();
   const providers = useLoginOptions().data?.providers;
 
   if (!config) return null;
@@ -31,14 +33,16 @@ export default function UserTypeBadge({
           }
           title={
             provider
-              ? `Signed up with ${provider.name}`
+              ? t("Signed up with {provider}", { provider: provider.name })
               : config.data.provider_id
-                ? `Signed up with login provider '${config.data.provider_id}'`
-                : "Signed up with a login provider which is no longer linked"
+                ? t("Signed up with login provider '{provider}'", {
+                    provider: config.data.provider_id,
+                  })
+                : t("Signed up with a login provider which is no longer linked")
           }
           {...badgeProps}
         >
-          {provider?.name ?? "External"}
+          {provider?.name ?? t("External")}
         </Badge>
       );
     }
@@ -47,13 +51,13 @@ export default function UserTypeBadge({
         <Badge
           color="grape.9"
           leftSection={<ICONS.Workload size="0.8rem" />}
-          title="Workload identity: defined by a trusted issuer rule"
+          title={t("Workload identity: defined by a trusted issuer rule")}
           {...badgeProps}
         >
-          Workload
+          {t("Workload")}
         </Badge>
       );
     default:
-      return <Badge {...badgeProps}>{config.type}</Badge>;
+      return <Badge {...badgeProps}>{t(config.type)}</Badge>;
   }
 }

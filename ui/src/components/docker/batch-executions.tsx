@@ -1,6 +1,7 @@
 import { fmtUpperCamelcase } from "mogh_ui";
 import { useExecute, useRead, useSelectedDockerResources } from "@/lib/hooks";
 import { ICONS } from "@/lib/icons";
+import { useT } from "@/lib/i18n";
 import {
   Button,
   Divider,
@@ -98,6 +99,7 @@ function DockerBatchExecutionsDropdownMenu({
   onSelect: (item: DockerExecution) => void;
   disabled: boolean;
 }) {
+  const t = useT();
   const executions = DOCKER_EXECUTIONS[type];
   const width = useMatches({
     base: "target",
@@ -115,7 +117,7 @@ function DockerBatchExecutionsDropdownMenu({
         onClick={() => onSelect(DELETE_EXECUTIONS[type])}
         disabled={disabled}
       >
-        {fmtUpperCamelcase(DELETE_EXECUTIONS[type].replaceAll(type, ""))}
+        {t(fmtUpperCamelcase(DELETE_EXECUTIONS[type].replaceAll(type, "")))}
       </Button>
     );
   }
@@ -129,7 +131,7 @@ function DockerBatchExecutionsDropdownMenu({
           disabled={disabled}
           w={{ base: "100%", sm: "fit-content" }}
         >
-          Execute
+          {t("Execute")}
         </Button>
       </Menu.Target>
       <Menu.Dropdown>
@@ -141,7 +143,7 @@ function DockerBatchExecutionsDropdownMenu({
               onClick={() => onSelect(execution)}
               renderRoot={(props) => <Button fullWidth {...props} />}
             >
-              {fmtUpperCamelcase(execution.replaceAll(type, ""))}
+              {t(fmtUpperCamelcase(execution.replaceAll(type, "")))}
             </Menu.Item>
           ))}
 
@@ -159,7 +161,7 @@ function DockerBatchExecutionsDropdownMenu({
               />
             )}
           >
-            {fmtUpperCamelcase(DELETE_EXECUTIONS[type].replaceAll(type, ""))}
+            {t(fmtUpperCamelcase(DELETE_EXECUTIONS[type].replaceAll(type, "")))}
           </Menu.Item>
         </Stack>
       </Menu.Dropdown>

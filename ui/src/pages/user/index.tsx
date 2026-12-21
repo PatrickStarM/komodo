@@ -19,6 +19,7 @@ import BasePermissionsSection from "@/components/permissions/base-section";
 import UserHeader from "@/components/user/header";
 import LoginRecordsTable from "@/components/login-records/table";
 import { ICONS } from "@/lib/icons";
+import { useT } from "@/lib/i18n";
 
 export default function User() {
   const userId = useParams().id as string;
@@ -29,6 +30,7 @@ export default function User() {
 }
 
 function UserInner({ userId }: { userId: string }) {
+  const t = useT();
   const adminUser = useUser().data;
   const inv = useInvalidate();
   const { data: users, isPending } = useRead("ListUsers", {});
@@ -42,7 +44,7 @@ function UserInner({ userId }: { userId: string }) {
       inv(["FindUser"]);
       inv(["ListUsers"]);
       notifications.show({
-        message: "Modified user base permissions",
+        message: t("Modified user base permissions"),
         color: "green",
       });
     },
@@ -52,7 +54,7 @@ function UserInner({ userId }: { userId: string }) {
     {
       onSuccess: () =>
         notifications.show({
-          message: "Ended the user's login sessions",
+          message: t("Ended the user's login sessions"),
           color: "green",
         }),
     },
@@ -61,7 +63,7 @@ function UserInner({ userId }: { userId: string }) {
     onSuccess: () => {
       inv(["FindUser"]);
       inv(["ListUsers"]);
-      notifications.show({ message: "Modified user admin", color: "green" });
+      notifications.show({ message: t("Modified user admin"), color: "green" });
     },
   });
   return (
@@ -69,9 +71,9 @@ function UserInner({ userId }: { userId: string }) {
       isPending={isPending}
       error={
         !adminUser?.admin
-          ? "This page is only for admin users."
+          ? t("This page is only for admin users.")
           : !user
-            ? "User could not be found"
+            ? t("User could not be found")
             : undefined
       }
     >
@@ -80,7 +82,7 @@ function UserInner({ userId }: { userId: string }) {
         breadcrumbs={
           <PageBreadcrumbs
             items={[
-              { label: "Settings", to: "/settings" },
+              { label: t("Settings"), to: "/settings" },
               { label: user?.username },
             ]}
           />
@@ -92,22 +94,20 @@ function UserInner({ userId }: { userId: string }) {
             <Alert icon={<ICONS.Workload size="1rem" />} color="grape">
               <Stack gap="xs">
                 <Text>
-                  This is the user of a workload identity rule. Workloads whose
-                  token matches the rule act as this user through short lived
-                  tokens, it has no login of its own. Its admin status, groups
-                  and whether it is enabled are defined by the rule: disable the
-                  rule (or its issuer) to disable the user.
+                  {t(
+                    "This is the user of a workload identity rule. Workloads whose token matches the rule act as this user through short lived tokens, it has no login of its own. Its admin status, groups and whether it is enabled are defined by the rule: disable the rule (or its issuer) to disable the user.",
+                  )}
                 </Text>
                 {adminUser?.super_admin ? (
                   <Link
                     to={`/settings/trusted-issuers/${workload.issuer_id}`}
                     className="hover-underline"
                   >
-                    <b>Manage the trusted issuer</b>
+                    <b>{t("Manage the trusted issuer")}</b>
                   </Link>
                 ) : (
                   <Text c="dimmed">
-                    Only super admins can manage trusted issuers.
+                    {t("Only super admins can manage trusted issuers.")}
                   </Text>
                 )}
               </Stack>
@@ -117,7 +117,7 @@ function UserInner({ userId }: { userId: string }) {
           {!workload &&
             user?._id?.$oid !== adminUser?._id?.$oid &&
             (!user?.admin || (!user.super_admin && adminUser?.super_admin)) && (
-              <Section title="User Permissions" titleFz="h3" withBorder>
+              <Section title={t("User Permissions")} titleFz="h3" withBorder>
                 <Group>
                   <ConfirmButton
                     icon={<LogOut className="w-4 h-4" />}
@@ -126,7 +126,7 @@ function UserInner({ userId }: { userId: string }) {
                     loading={endingSessions}
                     onClick={() => endSessions({ user: userId })}
                   >
-                    End Sessions
+                    {t("End Sessions")}
                   </ConfirmButton>
                   <ConfirmButton
                     icon={
@@ -142,7 +142,7 @@ function UserInner({ userId }: { userId: string }) {
                       updateBase({ user_id: userId, enabled: !user?.enabled })
                     }
                   >
-                    {user?.enabled ? "Disable User" : "Enable User"}
+                    {user?.enabled ? t("Disable User") : t("Enable User")}
                   </ConfirmButton>
                   <ConfirmButton
                     icon={
@@ -158,7 +158,7 @@ function UserInner({ userId }: { userId: string }) {
                       updateAdmin({ user_id: userId, admin: !user?.admin })
                     }
                   >
-                    {user?.admin ? "Take Admin" : "Make Admin"}
+                    {user?.admin ? t("Take Admin") : t("Make Admin")}
                   </ConfirmButton>
 
                   {!user?.admin &&
@@ -172,7 +172,9 @@ function UserInner({ userId }: { userId: string }) {
                         return (
                           <LabelledSwitch
                             key={item}
-                            label={`Create ${item} Permission`}
+                            label={t("Create {type} Permission", {
+                              type: t(item),
+                            })}
                             checked={user?.[key]}
                             onCheckedChange={(checked) =>
                               updateBase({
@@ -215,7 +217,7 @@ function UserInner({ userId }: { userId: string }) {
 
           {adminUser?.admin && (
             <LoginRecordsTable
-              title="Recent Logins"
+              title={t("Recent Logins")}
               titleFz="h3"
               user={userId}
               withBorder

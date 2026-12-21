@@ -18,16 +18,21 @@ import { useMemo } from "react";
 import DeleteOnboardingKey from "./delete";
 import { Section } from "mogh_ui";
 import NewOnboardingKey from "./new";
+import { useT } from "@/lib/i18n";
 
 export default function SettingsOnboardingKeys() {
-  useSetTitle("Onboard");
+  const t = useT();
+  useSetTitle(t("Onboard"));
   const { data } = useRead("ListOnboardingKeys", {});
   const keys = data ?? [];
   const invalidate = useInvalidate();
   const { mutate } = useWrite("UpdateOnboardingKey", {
     onSuccess: () => {
       invalidate(["ListOnboardingKeys"]);
-      notifications.show({ message: "Updated onboarding key", color: "green" });
+      notifications.show({
+        message: t("Updated onboarding key"),
+        color: "green",
+      });
     },
   });
   const expiresSize = useMatches({
@@ -42,7 +47,9 @@ export default function SettingsOnboardingKeys() {
     () => [
       {
         accessorKey: "name",
-        header: ({ column }) => <SortableHeader column={column} title="Name" />,
+        header: ({ column }) => (
+          <SortableHeader column={column} title={t("Name")} />
+        ),
         cell: ({ row }) => (
           <TextInput
             defaultValue={row.original.name}
@@ -60,7 +67,7 @@ export default function SettingsOnboardingKeys() {
       },
       {
         accessorKey: "copy_server",
-        header: "Template",
+        header: t("Template"),
         cell: ({ row }) => (
           <ResourceSelector
             type="Server"
@@ -74,7 +81,7 @@ export default function SettingsOnboardingKeys() {
       },
       {
         accessorKey: "tags",
-        header: "Tags",
+        header: t("Tags"),
         cell: ({ row }) => (
           <OnboardingKeyTags onboardingKey={row.original} mutate={mutate} />
         ),
@@ -84,8 +91,10 @@ export default function SettingsOnboardingKeys() {
         header: ({ column }) => (
           <SortableHeader
             column={column}
-            title="Privileged"
-            description="Allow the onboarding key to update an existing Server's public key and configuration to enable the connection."
+            title={t("Privileged")}
+            description={t(
+              "Allow the onboarding key to update an existing Server's public key and configuration to enable the connection.",
+            )}
           />
         ),
         cell: ({ row }) => (
@@ -105,7 +114,7 @@ export default function SettingsOnboardingKeys() {
         // Never wrapped at its hyphen: the header's line clamp would cut
         // it to "Post-…" in a crowded table.
         header: () => (
-          <span style={{ whiteSpace: "nowrap" }}>Post-Quantum</span>
+          <span style={{ whiteSpace: "nowrap" }}>{t("Post-Quantum")}</span>
         ),
         enableSorting: false,
         cell: ({ row }) => (
@@ -115,7 +124,7 @@ export default function SettingsOnboardingKeys() {
       {
         accessorKey: "create_builder",
         header: ({ column }) => (
-          <SortableHeader column={column} title="Create Builder" />
+          <SortableHeader column={column} title={t("Create Builder")} />
         ),
         cell: ({ row }) => (
           <Switch
@@ -132,7 +141,7 @@ export default function SettingsOnboardingKeys() {
       {
         accessorKey: "enabled",
         header: ({ column }) => (
-          <SortableHeader column={column} title="Enabled" />
+          <SortableHeader column={column} title={t("Enabled")} />
         ),
         cell: ({
           row: {
@@ -149,7 +158,7 @@ export default function SettingsOnboardingKeys() {
       {
         accessorKey: "expires",
         header: ({ column }) => (
-          <SortableHeader column={column} title="Expires" />
+          <SortableHeader column={column} title={t("Expires")} />
         ),
         cell: ({
           row: {
@@ -162,24 +171,24 @@ export default function SettingsOnboardingKeys() {
             p="sm"
             size={expiresSize}
           >
-            {expires ? fmtDateWithMinutes(new Date(expires)) : "Never"}
+            {expires ? fmtDateWithMinutes(new Date(expires)) : t("Never")}
           </Badge>
         ),
       },
       {
         accessorKey: "public_key",
-        header: "Delete",
+        header: t("Delete"),
         cell: ({ row }) => (
           <DeleteOnboardingKey publicKey={row.original.public_key} />
         ),
       },
     ],
-    [mutate, expiresSize],
+    [mutate, expiresSize, t],
   );
 
   return (
     <Section
-      title="Server Onboarding Keys"
+      title={t("Server Onboarding Keys")}
       icon={<ICONS.OnboardingKey size="1.2rem" />}
     >
       <Group>
@@ -200,16 +209,22 @@ export default function SettingsOnboardingKeys() {
  * Core keeps of it), and what that means on hover.
  */
 function PostQuantumKey({ fingerprint }: { fingerprint?: string }) {
+  const t = useT();
   return (
     <PostQuantumStatus
       fingerprint={fingerprint}
       tooltip={
         fingerprint
-          ? `Has a post-quantum key (ML-DSA-65, fingerprint ${fingerprint}). Periphery proves both to onboard, which takes Periphery v2.4 or later.`
-          : "Has no post-quantum key: the X25519 key alone onboards. If privileged, it doesn't change the public key of a Server which has a post-quantum key saved."
+          ? t(
+              "Has a post-quantum key (ML-DSA-65, fingerprint {fingerprint}). Periphery proves both to onboard, which takes Periphery v2.4 or later.",
+              { fingerprint },
+            )
+          : t(
+              "Has no post-quantum key: the X25519 key alone onboards. If privileged, it doesn't change the public key of a Server which has a post-quantum key saved.",
+            )
       }
     >
-      {fingerprint ? "Yes" : "No"}
+      {fingerprint ? t("Yes") : t("No")}
     </PostQuantumStatus>
   );
 }
@@ -221,6 +236,7 @@ function OnboardingKeyTags({
   onboardingKey: Types.OnboardingKey;
   mutate: (params: Types.UpdateOnboardingKey) => void;
 }) {
+  const t = useT();
   const tags = useRead("ListTags", {}).data;
   const otherTags = tags?.filter(
     (tag) => !onboardingKey.tags?.includes(tag.name),
@@ -228,7 +244,7 @@ function OnboardingKeyTags({
   return (
     <Group wrap="nowrap" gap="sm">
       <TagSelector
-        title="Select Tags"
+        title={t("Select Tags")}
         tags={otherTags}
         onSelect={(tag) =>
           mutate({

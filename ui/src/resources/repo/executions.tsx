@@ -9,8 +9,10 @@ import { useBuilder } from "../builder";
 import { Types } from "komodo_client";
 import { ConfirmButton } from "mogh_ui";
 import { ICONS } from "@/lib/icons";
+import { useT } from "@/lib/i18n";
 
 export function CloneRepo({ id }: { id: string }) {
+  const t = useT();
   const { mutate, isPending } = useExecute(
     "CloneRepo",
     useInvalidateActionStateAfter("GetRepoActionState"),
@@ -32,12 +34,13 @@ export function CloneRepo({ id }: { id: string }) {
       disabled={pending}
       loading={pending}
     >
-      {isCloned ? "Reclone" : "Clone"}
+      {isCloned ? t("Reclone") : t("Clone")}
     </ConfirmButton>
   );
 }
 
 export function PullRepo({ id }: { id: string }) {
+  const t = useT();
   const { mutate, isPending } = useExecute(
     "PullRepo",
     useInvalidateActionStateAfter("GetRepoActionState"),
@@ -60,12 +63,13 @@ export function PullRepo({ id }: { id: string }) {
       disabled={pending}
       loading={pending}
     >
-      Pull
+      {t("Pull")}
     </ConfirmButton>
   );
 }
 
 export function BuildRepo({ id }: { id: string }) {
+  const t = useT();
   const { canExecute } = usePermissions({ type: "Repo", id });
   const building = useRead(
     "GetRepoActionState",
@@ -127,7 +131,7 @@ export function BuildRepo({ id }: { id: string }) {
         disabled={cancelDisabled}
         loading={cancelPending}
       >
-        Cancel Build
+        {t("Cancel Build")}
       </ConfirmButton>
     );
   } else {
@@ -138,7 +142,7 @@ export function BuildRepo({ id }: { id: string }) {
         disabled={runPending || building}
         loading={runPending || building}
       >
-        Build
+        {t("Build")}
       </ConfirmButton>
     );
   }

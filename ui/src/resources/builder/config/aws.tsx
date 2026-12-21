@@ -7,8 +7,10 @@ import {
 } from "@/lib/hooks";
 import { Config, ConfigList } from "mogh_ui";
 import { Types } from "komodo_client";
+import { useT } from "@/lib/i18n";
 
 export default function AwsBuilderConfig({ id }: { id: string }) {
+  const t = useT();
   const canWrite = useConfigCanWrite({ type: "Builder", id });
   const config = useRead("GetBuilder", { builder: id }).data?.config
     ?.params as Types.AwsBuilderConfig;
@@ -35,63 +37,71 @@ export default function AwsBuilderConfig({ id }: { id: string }) {
       groups={{
         "": [
           {
-            label: "General",
+            label: t("General"),
             fields: {
               region: {
-                description:
+                description: t(
                   "Configure the AWS region to launch the instance in.",
-                placeholder: "Input region",
+                ),
+                placeholder: t("Input region"),
               },
               instance_type: {
-                description: "Choose the instance type to launch",
-                placeholder: "Input instance type",
+                description: t("Choose the instance type to launch"),
+                placeholder: t("Input instance type"),
               },
               ami_id: {
-                description:
+                description: t(
                   "Create an AMI with Docker and Komodo Periphery installed.",
-                placeholder: "Input AMI ID",
+                ),
+                placeholder: t("Input AMI ID"),
               },
               volume_gb: {
-                description: "The size of the disk to attach to the instance.",
-                placeholder: "Input size",
+                description: t(
+                  "The size of the disk to attach to the instance.",
+                ),
+                placeholder: t("Input size"),
               },
               key_pair_name: {
-                description: "Attach a key pair to the instance",
-                placeholder: "Input key pair name",
+                description: t("Attach a key pair to the instance"),
+                placeholder: t("Input key pair name"),
               },
             },
           },
           {
-            label: "Network",
+            label: t("Network"),
             fields: {
               subnet_id: {
-                description: "Configure the subnet to launch the instance in.",
-                placeholder: "Input subnet ID",
+                description: t(
+                  "Configure the subnet to launch the instance in.",
+                ),
+                placeholder: t("Input subnet ID"),
               },
               security_group_ids: (values, set) => (
                 <ConfigList
-                  label="Security Group IDs"
-                  description="Attach security groups to the instance."
+                  label={t("Security Group IDs")}
+                  description={t("Attach security groups to the instance.")}
                   field="security_group_ids"
                   values={values ?? []}
                   set={set}
                   disabled={disabled}
-                  placeholder="Input ID"
+                  placeholder={t("Input ID")}
                 />
               ),
               assign_public_ip: {
-                description:
+                description: t(
                   "Whether to assign a public IP to the build instance.",
+                ),
               },
               use_public_ip: {
-                description:
+                description: t(
                   "Whether to connect to the instance over the public IP. Otherwise, will use the internal IP.",
+                ),
               },
             },
           },
           {
-            label: "User Data",
-            description: "Run a script to setup the instance.",
+            label: t("User Data"),
+            description: t("Run a script to setup the instance."),
             fields: {
               user_data: (user_data, set) => {
                 return (
@@ -108,25 +118,31 @@ export default function AwsBuilderConfig({ id }: { id: string }) {
         ],
         additional: [
           {
-            label: "Connection",
+            label: t("Connection"),
             labelHidden: true,
             fields: {
               periphery_public_key: {
-                label: "Periphery Public Key",
-                description:
+                label: t("Periphery Public Key"),
+                description: t(
                   "If provided, the associated private key must be set as Periphery 'private_key'.",
-                placeholder: "custom-public-key",
+                ),
+                placeholder: t("custom-public-key"),
               },
               port: {
-                description: "Configure the port to connect to Periphery on.",
-                placeholder: "Input port",
+                description: t(
+                  "Configure the port to connect to Periphery on.",
+                ),
+                placeholder: t("Input port"),
               },
               use_https: {
-                description: "Whether to connect to Periphery using HTTPS.",
+                description: t(
+                  "Whether to connect to Periphery using HTTPS.",
+                ),
               },
               insecure_tls: {
-                description:
+                description: t(
                   "Skip Periphery TLS certificate validation when HTTPS is enabled.",
+                ),
               },
             },
           },

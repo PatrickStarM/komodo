@@ -2,6 +2,7 @@ import { BATCH_NOT_FOUND, batchNotFound } from "@/lib/batch";
 import { useRead } from "@/lib/hooks";
 import { SyncCommitPreview, syncCommitPreview } from "@/lib/sync";
 import { Text } from "@mantine/core";
+import { useT } from "@/lib/i18n";
 
 /**
  * What committing to each of these syncs (by name) would do, for the
@@ -38,10 +39,11 @@ export function SyncCommitPreviewLine({
 }: {
   preview: SyncCommitPreview | undefined;
 }) {
+  const t = useT();
   if (!preview) {
     return (
       <Text fz="sm" c="dimmed">
-        Loading pending changes...
+        {t("Loading pending changes...")}
       </Text>
     );
   }
@@ -55,20 +57,22 @@ export function SyncCommitPreviewLine({
   if (preview.first) {
     return (
       <Text fz="sm" c="blue">
-        First commit: writes the resources it includes
+        {t("First commit: writes the resources it includes")}
       </Text>
     );
   }
   if (!preview.changes) {
     return (
       <Text fz="sm" c="dimmed">
-        No pending changes
+        {t("No pending changes")}
       </Text>
     );
   }
   return (
     <Text fz="sm" c="blue">
-      {preview.changes} {preview.changes === 1 ? "change" : "changes"} to commit
+      {preview.changes === 1
+        ? t("{count} change to commit", { count: preview.changes })
+        : t("{count} changes to commit", { count: preview.changes })}
     </Text>
   );
 }

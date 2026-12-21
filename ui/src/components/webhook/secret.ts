@@ -1,3 +1,4 @@
+import { translate } from "@/lib/i18n";
 import { ConfigFieldArgs } from "mogh_ui";
 
 /**
@@ -9,7 +10,12 @@ import { ConfigFieldArgs } from "mogh_ui";
  */
 export const WEBHOOK_SECRET_FIELD: ConfigFieldArgs = {
   secret: true,
-  description:
-    "Provide a custom webhook secret for this resource, or use the global default.",
-  placeholder: "Input custom secret",
+  get description() {
+    return translate(
+      "Provide a custom webhook secret for this resource, or use the global default.",
+    );
+  },
+  get placeholder() {
+    return translate("Input custom secret");
+  },
 };

@@ -10,6 +10,7 @@ import { Badge, Group } from "@mantine/core";
 import { DataTable, SortableHeader } from "mogh_ui";
 import DockerResourceLink from "@/components/docker/link";
 import { SearchInput } from "mogh_ui";
+import { useT } from "@/lib/i18n";
 
 export default function ServerVolumes({
   id,
@@ -18,6 +19,7 @@ export default function ServerVolumes({
   id: string;
   titleOther: ReactNode;
 }) {
+  const t = useT();
   const [search, setSearch] = useServerDockerSearch();
   const volumes =
     useRead("ListVolumes", { server: id }, { refetchInterval: 10_000 }).data ??
@@ -52,7 +54,7 @@ export default function ServerVolumes({
           {
             accessorKey: "name",
             header: ({ column }) => (
-              <SortableHeader column={column} title="Name" />
+              <SortableHeader column={column} title={t("Name")} />
             ),
             cell: ({ row }) => (
               <DockerResourceLink
@@ -60,7 +62,9 @@ export default function ServerVolumes({
                 serverId={id}
                 name={row.original.name}
                 extra={
-                  !row.original.in_use && <Badge color="red">Unused</Badge>
+                  !row.original.in_use && (
+                    <Badge color="red">{t("Unused")}</Badge>
+                  )
                 }
               />
             ),
@@ -68,13 +72,13 @@ export default function ServerVolumes({
           {
             accessorKey: "driver",
             header: ({ column }) => (
-              <SortableHeader column={column} title="Driver" />
+              <SortableHeader column={column} title={t("Driver")} />
             ),
           },
           {
             accessorKey: "scope",
             header: ({ column }) => (
-              <SortableHeader column={column} title="Scope" />
+              <SortableHeader column={column} title={t("Scope")} />
             ),
           },
         ]}

@@ -1,8 +1,10 @@
 import { useDashboardPreferences } from "@/lib/hooks";
 import { ICONS } from "@/lib/icons";
 import { Button } from "@mantine/core";
+import { useT } from "@/lib/i18n";
 
 export default function ShowTables() {
+  const t = useT();
   const { preferences, togglePreference } = useDashboardPreferences();
   return (
     <Button
@@ -17,7 +19,7 @@ export default function ShowTables() {
       }
       w={{ base: "100%", xs: "fit-content" }}
     >
-      {preferences.showTables ? "Show Dashboard" : "Show Tables"}
+      {preferences.showTables ? t("Show Dashboard") : t("Show Tables")}
     </Button>
   );
 }

@@ -26,6 +26,7 @@ import { ChevronDown } from "lucide-react";
 import { FC, useState } from "react";
 import BatchConfirmModal from "@/components/batch-confirm-modal";
 import { useBatchPreview } from "@/resources/batch-preview";
+import { useT } from "@/lib/i18n";
 
 type Request = Types.ExecuteRequest["type"] | Types.WriteRequest["type"];
 
@@ -90,6 +91,7 @@ function BatchExecutionsDropdownMenu<T extends Request>({
   onSelect: (item: Request) => void;
   disabled: boolean;
 }) {
+  const t = useT();
   const width = useMatches({
     base: "target",
     xs: 250,
@@ -103,7 +105,7 @@ function BatchExecutionsDropdownMenu<T extends Request>({
           disabled={disabled}
           w={{ base: "100%", sm: "fit-content" }}
         >
-          Execute
+          {t("Execute")}
         </Button>
       </Menu.Target>
       <Menu.Dropdown>
@@ -113,7 +115,7 @@ function BatchExecutionsDropdownMenu<T extends Request>({
               onClick={() => onSelect("RefreshResourceSyncPending")}
               renderRoot={(props) => <Button fullWidth {...props} />}
             >
-              Refresh
+              {t("Refresh")}
             </Menu.Item>
           )}
 
@@ -124,8 +126,10 @@ function BatchExecutionsDropdownMenu<T extends Request>({
               onClick={() => onSelect(execution)}
               renderRoot={(props) => <Button fullWidth {...props} />}
             >
-              {fmtUpperCamelcase(
-                execution.replaceAll("Batch", "").replaceAll(type, ""),
+              {t(
+                fmtUpperCamelcase(
+                  execution.replaceAll("Batch", "").replaceAll(type, ""),
+                ),
               )}
             </Menu.Item>
           ))}
@@ -146,7 +150,7 @@ function BatchExecutionsDropdownMenu<T extends Request>({
                   />
                 )}
               >
-                Delete
+                {t("Delete")}
               </Menu.Item>
             </>
           )}
@@ -167,6 +171,7 @@ function BatchExecutionsModal({
   icon: FC<{ size?: string | number }>;
   onClose: () => void;
 }) {
+  const t = useT();
   const [selected, setSelected] = useSelectedResources(type);
   const inv = useInvalidate();
   const { mutateAsync: execute } = useExecute(
@@ -180,8 +185,10 @@ function BatchExecutionsModal({
 
   if (!execution) return;
 
-  const formatted = fmtUpperCamelcase(
-    execution.replaceAll("Batch", "").replaceAll(type, ""),
+  const formatted = t(
+    fmtUpperCamelcase(
+      execution.replaceAll("Batch", "").replaceAll(type, ""),
+    ),
   );
   const isDelete = execution.startsWith("Delete");
   const harmless =
@@ -232,7 +239,11 @@ function BatchExecutionsModal({
           // Each failed request showed Core's error, without the
           // resource it was about.
           notifications.show({
-            title: `${formatted} failed on ${failed.length} of ${selected.length}`,
+            title: t("{action} failed on {failed} of {selected}", {
+              action: formatted,
+              failed: failed.length,
+              selected: selected.length,
+            }),
             message: failed.join(", "),
             color: "red",
           });
@@ -254,11 +265,13 @@ function BatchExecutionsModal({
         <Group gap="sm" wrap="nowrap" align="start">
           <Text c="red" flex={1}>
             {preview.refused.length === selected.length
-              ? "This can't run on any of the selected."
-              : `Deselect ${preview.refused.join(", ")} to continue with the others.`}
+              ? t("This can't run on any of the selected.")
+              : t("Deselect {names} to continue with the others.", {
+                  names: preview.refused.join(", "),
+                })}
           </Text>
           <Button size="compact-sm" onClick={deselectRefused}>
-            Deselect
+            {t("Deselect")}
           </Button>
         </Group>
       )}

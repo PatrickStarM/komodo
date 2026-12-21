@@ -8,10 +8,12 @@ import { Section } from "mogh_ui";
 import BuildInfo from "./info";
 import { ICONS } from "@/lib/icons";
 import ResourceTable from "../table";
+import { useT } from "@/lib/i18n";
 
 type BuildTabsView = "Config" | "Info" | "Resources";
 
 export default function BuildTabs({ id }: { id: string }) {
+  const t = useT();
   const info = useBuild(id)?.info;
   const { level, specificInspect } = usePermissions({ type: "Build", id });
   // Core only returns the dockerfile contents with Write or Inspect.
@@ -36,11 +38,13 @@ export default function BuildTabs({ id }: { id: string }) {
   const tabs: ViewTab<BuildTabsView>[] = [
     {
       value: "Config",
+      label: t("Config"),
       icon: ICONS.Config,
       render: (selector) => <BuildConfig id={id} titleOther={selector} />,
     },
     {
       value: "Info",
+      label: t("Info"),
       icon: ICONS.Info,
       hidden: !showInfo,
       disabled: infoDisabled,
@@ -48,6 +52,7 @@ export default function BuildTabs({ id }: { id: string }) {
     },
     {
       value: "Resources",
+      label: t("Resources"),
       disabled: deploymentsDisabled,
       icon: ICONS.Deployment,
       render: (selector) => (

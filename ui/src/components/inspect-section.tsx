@@ -5,6 +5,7 @@ import { ShowHideButton } from "mogh_ui";
 import { Box } from "@mantine/core";
 import { Types } from "komodo_client";
 import { useReadRequest } from "@/lib/hooks";
+import { useT } from "@/lib/i18n";
 import { MonacoEditor } from "@/components/monaco-editor";
 
 export interface InspectSectionProps extends Omit<SectionProps, "children"> {
@@ -26,6 +27,7 @@ export default function InspectSection({
   setShow,
   ...props
 }: InspectSectionProps) {
+  const t = useT();
   const {
     data: _json,
     isPending,
@@ -41,12 +43,12 @@ export default function InspectSection({
         __json
           ? undefined
           : isError
-            ? "There was an error fetching the information"
+            ? t("There was an error fetching the information")
             : !json
-              ? "Did not find requested information"
+              ? t("Did not find requested information")
               : undefined
       }
-      title={props.titleOther ? undefined : "Inspect"}
+      title={props.titleOther ? undefined : t("Inspect")}
       icon={props.titleOther ? undefined : <ICONS.Inspect size="1.3rem" />}
       titleRight={
         (showToggle || setShow) && (
@@ -59,7 +61,7 @@ export default function InspectSection({
     >
       {show && (
         <MonacoEditor
-          value={json ? JSON.stringify(json, null, 2) : "NO DATA"}
+          value={json ? JSON.stringify(json, null, 2) : t("NO DATA")}
           language="json"
           readOnly
         />

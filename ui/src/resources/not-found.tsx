@@ -3,12 +3,14 @@ import { ResourceComponents, UsableResource } from ".";
 import { Button, Group, Stack, Text } from "@mantine/core";
 import { ICONS } from "@/lib/icons";
 import { usableResourcePath } from "@/lib/utils";
+import { useT } from "@/lib/i18n";
 
 export default function ResourceNotFound({
   type,
 }: {
   type: UsableResource | undefined;
 }) {
+  const t = useT();
   const nav = useNavigate();
   const Components = type && ResourceComponents[type];
   return (
@@ -20,7 +22,7 @@ export default function ResourceNotFound({
             leftSection={<ICONS.Back size="1rem" />}
             onClick={() => nav("/" + usableResourcePath(type))}
           >
-            Back
+            {t("Back")}
           </Button>
         </Group>
       )}
@@ -33,7 +35,7 @@ export default function ResourceNotFound({
           )}
         </div>
         <Text fz="h1" ff="monospace">
-          {type} {type && " - "} 404 Not Found
+          {type} {type && " - "} {t("404 Not Found")}
         </Text>
       </Group>
     </Stack>

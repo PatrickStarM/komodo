@@ -11,10 +11,12 @@ import { ICONS } from "@/lib/icons";
 import ServerDockerResources from "./docker";
 import ServerStats from "./stats";
 import ServerHostedResourcesSection from "./resources";
+import { useT } from "@/lib/i18n";
 
 type ServerTabsView = "Config" | "Stats" | "Docker" | "Resources" | "Terminals";
 
 export default function ServerTabs({ id }: { id: string }) {
+  const t = useT();
   const { specificTerminal } = usePermissions({ type: "Server", id });
 
   const coreVersion = useRead("GetVersion", {}).data?.version;
@@ -58,16 +60,19 @@ export default function ServerTabs({ id }: { id: string }) {
   const tabs: ViewTab<ServerTabsView>[] = [
     {
       value: "Config",
+      label: t("Config"),
       icon: ICONS.Settings,
       render: (selector) => <ServerConfig id={id} titleOther={selector} />,
     },
     {
       value: "Stats",
+      label: t("Stats"),
       icon: ICONS.Stats,
       render: (selector) => <ServerStats id={id} titleOther={selector} />,
     },
     {
       value: "Docker",
+      label: t("Docker"),
       icon: ICONS.Docker,
       disabled: notReachable,
       render: (selector) => (
@@ -76,6 +81,7 @@ export default function ServerTabs({ id }: { id: string }) {
     },
     {
       value: "Resources",
+      label: t("Resources"),
       icon: ICONS.Resources,
       disabled: noResources,
       render: (selector) => (
@@ -84,6 +90,7 @@ export default function ServerTabs({ id }: { id: string }) {
     },
     {
       value: "Terminals",
+      label: t("Terminals"),
       disabled: terminalDisabled,
       icon: ICONS.Terminal,
       render: (selector) => (

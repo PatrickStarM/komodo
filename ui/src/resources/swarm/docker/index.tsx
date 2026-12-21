@@ -13,6 +13,7 @@ import SwarmStacks from "./stacks";
 import { SwarmConfigs, SwarmSecrets } from "./secrets-or-configs";
 import SwarmServices from "./services";
 import SwarmTasks from "./tasks";
+import { useT } from "@/lib/i18n";
 
 type SwarmDockerView =
   "Nodes" | "Stacks" | "Services" | "Tasks" | "Configs" | "Secrets";
@@ -29,6 +30,7 @@ export default function SwarmDockerResources({
   id: string;
   titleOther: ReactNode;
 }) {
+  const t = useT();
   const state = useSwarm(id)?.info.state ?? Types.SwarmState.Unknown;
   const [view, setView] = useLocalStorage<SwarmDockerView>({
     key: "swarm-info-view-v1",
@@ -40,30 +42,36 @@ export default function SwarmDockerResources({
     () => [
       {
         value: "Nodes",
+        label: t("Nodes"),
         icon: ICONS.SwarmNode,
       },
       {
         value: "Stacks",
+        label: t("Stacks"),
         icon: ICONS.SwarmStack,
       },
       {
         value: "Services",
+        label: t("Services"),
         icon: ICONS.SwarmService,
       },
       {
         value: "Tasks",
+        label: t("Tasks"),
         icon: ICONS.SwarmTask,
       },
       {
         value: "Configs",
+        label: t("Configs"),
         icon: ICONS.SwarmConfig,
       },
       {
         value: "Secrets",
+        label: t("Secrets"),
         icon: ICONS.SwarmSecret,
       },
     ],
-    [],
+    [t],
   );
 
   if (state === Types.SwarmState.Unknown) {
@@ -71,8 +79,10 @@ export default function SwarmDockerResources({
       <Section titleOther={titleOther}>
         <Center h="20vh">
           <Stack align="center" justify="center" gap="0">
-            <Text fz="h2">Swarm unreachable</Text>
-            <Text c="dimmed">Docker resources are not available</Text>
+            <Text fz="h2">{t("Swarm unreachable")}</Text>
+            <Text c="dimmed">
+              {t("Docker resources are not available")}
+            </Text>
           </Stack>
         </Center>
       </Section>

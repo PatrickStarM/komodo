@@ -8,8 +8,10 @@ import { ICONS } from "@/lib/icons";
 import { PageGuard } from "mogh_ui";
 import { useParams } from "react-router-dom";
 import SwarmServiceTabs from "./tabs";
+import { useT } from "@/lib/i18n";
 
 export default function SwarmService() {
+  const t = useT();
   const { id: swarmId, service: __service } = useParams() as {
     id: string;
     service: string;
@@ -37,7 +39,7 @@ export default function SwarmService() {
     }).data?.filter((task) => service?.ID && task.ServiceID === service.ID) ??
     [];
   useSetTitle(
-    `${swarm?.name} | Service | ${service?.Name ?? service?.ID ?? "Unknown"}`,
+    `${swarm?.name} | ${t("Service")} | ${service?.Name ?? service?.ID ?? t("Unknown")}`,
   );
 
   const state = service?.State;
@@ -48,21 +50,23 @@ export default function SwarmService() {
       isPending={isPending}
       error={
         isError
-          ? "Failed to inspect swarm service."
+          ? t("Failed to inspect swarm service.")
           : !service
-            ? `No swarm service found with given name: ${_service}`
+            ? t("No swarm service found with given name: {name}", {
+                name: _service,
+              })
             : undefined
       }
     >
       <ResourceSubPage
-        entityTypeName="Swarm Service"
+        entityTypeName={t("Swarm Service")}
         parentType="Swarm"
         parentId={swarmId}
         name={service?.Name}
         icon={ICONS.SwarmService}
         intent={intent}
         state={state}
-        status={`${tasks.length} Task${tasks.length === 1 ? "" : "s"}`}
+        status={t("{count} Tasks", { count: tasks.length })}
         info={
           <>
             {service?.Configs.map((config) => (

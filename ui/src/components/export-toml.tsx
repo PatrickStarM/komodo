@@ -1,5 +1,6 @@
 import { useRead } from "@/lib/hooks";
 import { ICONS } from "@/lib/icons";
+import { useT } from "@/lib/i18n";
 import { AnyResourceQuery, UsableResource } from "@/resources";
 import { Box, Button, Modal } from "@mantine/core";
 import { useDisclosure } from "@mantine/hooks";
@@ -25,11 +26,17 @@ export interface ExportTomlProps {
 }
 
 export default function ExportToml(props: ExportTomlProps) {
+  const t = useT();
   const [opened, { open, close }] = useDisclosure();
 
   return (
     <>
-      <Modal opened={opened} onClose={close} title="Export to Toml" size="auto">
+      <Modal
+        opened={opened}
+        onClose={close}
+        title={t("Export to Toml")}
+        size="auto"
+      >
         {opened && <ExportTomlInner {...props} />}
       </Modal>
 
@@ -39,7 +46,7 @@ export default function ExportToml(props: ExportTomlProps) {
         onClick={open}
         w={{ base: "100%", xs: "fit-content" }}
       >
-        Toml
+        {t("Toml")}
       </Button>
     </>
   );

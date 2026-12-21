@@ -7,8 +7,10 @@ import { ICONS } from "@/lib/icons";
 import { PageGuard } from "mogh_ui";
 import { useParams } from "react-router-dom";
 import SwarmTaskTabs from "./tabs";
+import { useT } from "@/lib/i18n";
 
 export default function SwarmTask() {
+  const t = useT();
   const { id: swarmId, task: __task } = useParams() as {
     id: string;
     task: string;
@@ -35,7 +37,9 @@ export default function SwarmTask() {
   const service = useRead("ListSwarmServices", { swarm: swarmId }).data?.find(
     (service) => service.ID === task?.ServiceID,
   );
-  useSetTitle(`${swarm?.name} | Task | ${task?.ID ?? "Unknown"}`);
+  useSetTitle(
+    `${swarm?.name} | ${t("Task")} | ${task?.ID ?? t("Unknown")}`,
+  );
 
   const intent = swarmTaskStateIntention(task?.State, task?.DesiredState);
 
@@ -44,21 +48,21 @@ export default function SwarmTask() {
       isPending={isPending}
       error={
         isError
-          ? "Failed to inspect swarm task."
+          ? t("Failed to inspect swarm task.")
           : !task
-            ? `No swarm task found with given id: ${_task}`
+            ? t("No swarm task found with given id: {id}", { id: _task })
             : undefined
       }
     >
       <ResourceSubPage
-        entityTypeName="Swarm Task"
+        entityTypeName={t("Swarm Task")}
         parentType="Swarm"
         parentId={swarmId}
         name={service?.Name}
         icon={ICONS.SwarmTask}
         intent={intent}
         state={task?.State}
-        status={`Desired: ${task?.DesiredState}`}
+        status={t("Desired: {state}", { state: task?.DesiredState ?? "" })}
         info={
           <>
             <SwarmResourceLink
