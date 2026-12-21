@@ -26,6 +26,7 @@ mod stats;
 mod terminal;
 #[cfg(test)]
 mod test_dir;
+mod version;
 
 async fn app() -> anyhow::Result<()> {
   let config = config::periphery_config();
@@ -34,7 +35,7 @@ async fn app() -> anyhow::Result<()> {
   let startup_span = info_span!("PeripheryStartup");
 
   let mut handles = async {
-    info!("Komodo Periphery version: v{}", env!("CARGO_PKG_VERSION"));
+    info!("Komodo Periphery version: v{}", crate::version::VERSION);
 
     if config.pretty_startup_config {
       info!("{:#?}", config.sanitized());

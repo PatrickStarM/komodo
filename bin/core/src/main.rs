@@ -31,6 +31,7 @@ mod supporter;
 mod sync;
 mod ts_client;
 mod variables;
+mod version;
 
 async fn app() -> anyhow::Result<()> {
   let config = core_config();
@@ -39,7 +40,7 @@ async fn app() -> anyhow::Result<()> {
   let startup_span = info_span!("CoreStartup");
 
   async {
-    info!("Komodo Core version: v{}", env!("CARGO_PKG_VERSION"));
+    info!("Komodo Core version: v{}", crate::version::VERSION);
 
     // Login provider urls carrying credentials are refused over the
     // auth api, and here for the Core config: before the config is

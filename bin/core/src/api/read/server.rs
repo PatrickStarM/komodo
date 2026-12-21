@@ -77,7 +77,7 @@ async fn servers_summary(
   )
   .await?;
 
-  let core_version = env!("CARGO_PKG_VERSION");
+  let core_version = crate::version::VERSION;
   let mut res = GetServersSummaryResponse::default();
 
   for server in servers {
@@ -656,7 +656,7 @@ mod tests {
       ]),
       ..Default::default()
     };
-    let current = env!("CARGO_PKG_VERSION");
+    let current = crate::version::VERSION;
     for (id, state, version) in [
       ("ok", ServerState::Ok, current),
       ("old", ServerState::Ok, "0.0.1"),

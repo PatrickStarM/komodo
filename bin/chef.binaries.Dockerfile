@@ -22,9 +22,15 @@ RUN cargo chef cook --release --recipe-path recipe.json
 COPY . .
 
 # Set Version
+# Cargo package versions follow semver (three parts). This fork releases
+# four-part versions (eg. 2.4.0.1): Cargo gets the three-part base, while
+# KOMODO_FORK_VERSION reports the full fork version at compile time.
 ARG VERSION="0.0.0"
 ARG IMAGE_TAG=""
-RUN cargo set-version -p komodo_core ${VERSION}${IMAGE_TAG:+-${IMAGE_TAG}}
+RUN CARGO_VERSION="${VERSION}" && \
+  case "$CARGO_VERSION" in *.*.*.*) CARGO_VERSION="${CARGO_VERSION%.*}" ;; esac && \
+  cargo set-version -p komodo_core "${CARGO_VERSION}${IMAGE_TAG:+-${IMAGE_TAG}}"
+ENV KOMODO_FORK_VERSION=${VERSION}
 
 RUN \
   cargo build --release --bin core && \

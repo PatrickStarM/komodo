@@ -29,7 +29,7 @@ pub fn app() -> Router {
   let config = core_config();
   Router::new()
     .merge(serve_docs("Komodo API Docs", &KomodoApi::openapi()))
-    .route("/version", get(|| async { env!("CARGO_PKG_VERSION") }))
+    .route("/version", get(|| async { crate::version::VERSION }))
     .nest(
       "/auth",
       mogh_auth_server::api::router::<KomodoAuthImpl>()

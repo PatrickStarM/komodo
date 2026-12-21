@@ -292,7 +292,7 @@ fn unreadable_request(
     #[serde(rename = "type")]
     kind: String,
   }
-  let version = env!("CARGO_PKG_VERSION");
+  let version = crate::version::VERSION;
   let Ok(RequestType { kind }) = serde_json::from_slice(json) else {
     return anyhow!(
       "Periphery v{version} can't read the request: it isn't a Periphery request"

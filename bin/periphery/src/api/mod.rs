@@ -202,7 +202,7 @@ impl Resolve<Args> for GetVersion {
     _: &Args,
   ) -> anyhow::Result<GetVersionResponse> {
     Ok(GetVersionResponse {
-      version: env!("CARGO_PKG_VERSION").to_string(),
+      version: crate::version::VERSION.to_string(),
     })
   }
 }

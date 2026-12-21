@@ -423,7 +423,7 @@ impl Resolve<ReadArgs> for GetVersion {
     _: &ReadArgs,
   ) -> mogh_error::Result<GetVersionResponse> {
     Ok(GetVersionResponse {
-      version: env!("CARGO_PKG_VERSION").to_string(),
+      version: crate::version::VERSION.to_string(),
     })
   }
 }

@@ -66,7 +66,7 @@ pub fn listening() -> anyhow::Result<&'static ActionApi> {
 fn router() -> Router {
   on_action_listener(
     Router::new()
-      .route("/version", get(|| async { env!("CARGO_PKG_VERSION") }))
+      .route("/version", get(|| async { crate::version::VERSION }))
       .nest("/user", user_router())
       .nest("/read", read::router())
       .nest("/write", write::router())
@@ -294,7 +294,7 @@ mod tests {
         .unwrap();
     let (status, version) = fetch(address, "/version").await;
     assert_eq!(status, StatusCode::OK);
-    assert_eq!(version, env!("CARGO_PKG_VERSION"));
+    assert_eq!(version, crate::version::VERSION);
     for path in ["/", "/auth/login/LoginLocalUser", "/ws/periphery"] {
       let (status, body) = fetch(address, path).await;
       assert_eq!(status, StatusCode::NOT_FOUND, "{path}");

@@ -79,7 +79,7 @@ struct LoginKeys {
 /// `keys`.
 fn router(keys: LoginKeys) -> Router {
   Router::new()
-    .route("/version", get(|| async { env!("CARGO_PKG_VERSION") }))
+    .route("/version", get(|| async { crate::version::VERSION }))
     .route("/", get(handler))
     .layer(middleware::from_fn(guard_request_by_ip))
     .with_state(keys)

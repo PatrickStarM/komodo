@@ -10,9 +10,13 @@ COPY ./bin/cli ./bin/cli
 COPY ./xtask ./xtask
 
 # Set Version
+# Cargo package versions follow semver (three parts); strip the fork's
+# fourth part (eg. 2.4.0.1 -> 2.4.0) before setting the package version.
 ARG VERSION="0.0.0"
 ARG IMAGE_TAG=""
-RUN cargo set-version -p komodo_cli ${VERSION}${IMAGE_TAG:+-${IMAGE_TAG}}
+RUN CARGO_VERSION="${VERSION}" && \
+  case "$CARGO_VERSION" in *.*.*.*) CARGO_VERSION="${CARGO_VERSION%.*}" ;; esac && \
+  cargo set-version -p komodo_cli "${CARGO_VERSION}${IMAGE_TAG:+-${IMAGE_TAG}}"
 
 # Compile bin
 RUN cargo build -p komodo_cli --release && cargo strip
