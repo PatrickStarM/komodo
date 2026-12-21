@@ -1,6 +1,14 @@
 # Komodo 🦎
 
+[简体中文](./readme.zh-CN.md)
+
 A tool to build and deploy software across many servers.
+
+> Chinese fork note: this repository is a modified fork of
+> [moghtech/komodo](https://github.com/moghtech/komodo) (GPL-3.0-or-later)
+> adding a Simplified Chinese UI locale and language switcher. It is not
+> affiliated with or endorsed by the upstream project, and will be retired once
+> upstream ships its own i18n.
 
 🦎 [See the docs](https://komo.do)
 
