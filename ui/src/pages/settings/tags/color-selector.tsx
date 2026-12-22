@@ -11,6 +11,7 @@ import {
   Text,
 } from "@mantine/core";
 import { Types } from "komodo_client";
+import { useT } from "@/lib/i18n";
 
 export interface TagColorSelectorProps extends ComboboxProps {
   tagId: string;
@@ -24,6 +25,7 @@ export default function TagColorSelector({
   disabled,
   ...comboboxProps
 }: TagColorSelectorProps) {
+  const t = useT();
   const picker = useSearchCombobox();
   const { search, combobox } = picker;
   const filtered = filterBySplit(
@@ -58,14 +60,14 @@ export default function TagColorSelector({
           w={200}
           justify="space-between"
         >
-          {fmtUpperCamelcase(color)}
+          {t(fmtUpperCamelcase(color))}
         </Button>
       }
     >
       {filtered.map((color) => (
         <Combobox.Option key={color} value={color}>
           <Group justify="space-between">
-            <Text>{fmtUpperCamelcase(color)}</Text>
+            <Text>{t(fmtUpperCamelcase(color))}</Text>
             <Box w={25} h={25} bg={`Tag${color}.9`} bdrs="md" />
           </Group>
         </Combobox.Option>

@@ -1,10 +1,10 @@
+import StatusBadge from "@/components/status-badge";
 import { NextScheduledRun, runnableSummaryData } from "@/components/runnable";
 import { procedureStateIntention } from "@/lib/color";
 import { useListItem, useRead } from "@/lib/hooks";
 import { ICONS } from "@/lib/icons";
 import { RequiredResourceComponents } from "..";
 import { Types } from "komodo_client";
-import { StatusBadge } from "mogh_ui";
 import ProcedureTable from "./table";
 import NewResource from "@/resources/new";
 import ProcedureConfig from "./config";
@@ -79,7 +79,7 @@ export const ProcedureComponents: RequiredResourceComponents<
         intent={procedureStateIntention(procedure?.info.state)}
         icon={ICONS.Procedure}
         name={procedure?.name}
-        state={procedure?.info.state}
+        state={procedure?.info.state ? t(procedure.info.state) : undefined}
         status={
           stages === 1
             ? t("{count} Stage", { count: stages })

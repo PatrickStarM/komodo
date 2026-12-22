@@ -1,6 +1,6 @@
 /** Chinese translations for resource configuration forms (maintained separately to keep diffs clean). */
 export const zhCN: Record<string, string> = {
-  "UI Defined": "界面定义",
+  "UI Defined": "界面内定义",
   "Files On Server": "服务器上的文件",
   "Git Repo": "Git 仓库",
   "Discord": "Discord",
@@ -120,7 +120,7 @@ export const zhCN: Record<string, string> = {
   "Confirm": "确认",
   "Connection": "连接",
   "Copy the webhook given here, and configure your {provider}-style repo provider to send webhooks to Komodo":
-    "复制此处给出的 Webhook，并配置你的 {provider} 风格的仓库提供程序以向 Komodo 发送 Webhook",
+    "复制此处给出的 Webhook，并在你的 {provider} 仓库提供商中配置向 Komodo 发送 Webhook",
   "Create an AMI with Docker and Komodo Periphery installed.":
     "创建一个已安装 Docker 和 Komodo Periphery 的 AMI。",
   "Custom": "自定义",
@@ -179,7 +179,7 @@ export const zhCN: Record<string, string> = {
   "Extra Env": "额外环境变量",
   "File Paths": "文件路径",
   "Files": "文件",
-  "Filter": "过滤器",
+  "Filter": "筛选",
   "For Core -> Periphery connection mode, specify address of periphery in your network.":
     "对于 Core -> Periphery 连接模式，请指定网络中 Periphery 的地址。",
   "Force": "强制",
@@ -310,8 +310,8 @@ export const zhCN: Record<string, string> = {
     "推送自定义标签，并为其他标签添加后缀（例如 ':latest-{tag}'）。",
   "Push the image under a different name": "以不同名称推送镜像",
   "Registry": "仓库",
-  "Reload": "重载",
-  "Reload Dependencies": "重载依赖",
+  "Reload": "重新加载",
+  "Reload Dependencies": "重新加载依赖",
   "Remove": "移除",
   "Remove config file": "移除配置文件",
   "Remove env file": "移除环境变量文件",
@@ -362,7 +362,7 @@ export const zhCN: Record<string, string> = {
   "Select a custom branch, or default to 'main'.":
     "选择自定义分支，或默认使用 'main'。",
   "Select an alternate account used to log in to the provider":
-    "选择用于登录提供程序的备用账户",
+    "选择用于登录提供商的备用账户",
   "Select commands": "选择命令",
   "Select format": "选择格式",
   "Select services": "选择服务",
@@ -473,7 +473,7 @@ export const zhCN: Record<string, string> = {
   "The path to write the file to, relative to the root of the repo.":
     "写入文件的路径，相对于仓库根目录。",
   "The repo path on the provider. {namespace}/{repo_name}":
-    "提供程序上的仓库路径。{namespace}/{repo_name}",
+    "提供商上的仓库路径。{namespace}/{repo_name}",
   "The size of the disk to attach to the instance.":
     "要附加到实例的磁盘大小。",
   "There is no editor for this execution here, its params are shown as JSON.":
@@ -498,12 +498,12 @@ export const zhCN: Record<string, string> = {
     "使用 major.minor.patch 为镜像设置版本。可以使用 [[$VERSION]] 进行插值。",
   "View Params (JSON)": "查看参数（JSON）",
   "Volumes": "卷",
-  "Webhook URL - Build": "Webhook URL - 构建",
-  "Webhook URL - Clone": "Webhook URL - 克隆",
-  "Webhook URL - Deploy": "Webhook URL - 部署",
-  "Webhook URL - Execute Sync": "Webhook URL - 执行同步",
-  "Webhook URL - Pull": "Webhook URL - 拉取",
-  "Webhook URL - Refresh Pending": "Webhook URL - 刷新待处理",
+  "Webhook URL - Build": "Webhook 地址 - 构建",
+  "Webhook URL - Clone": "Webhook 地址 - 克隆",
+  "Webhook URL - Deploy": "Webhook 地址 - 部署",
+  "Webhook URL - Execute Sync": "Webhook 地址 - 执行同步",
+  "Webhook URL - Pull": "Webhook 地址 - 拉取",
+  "Webhook URL - Refresh Pending": "Webhook 地址 - 刷新待处理",
   "Webhooks": "Webhook",
   "When the files declare nothing this sync manages (an empty file, a file moved away from the resource path, an empty directory), executions refuse to delete, and the pending view says why. Enable to delete every included resource (and variable / user group) then.":
     "当文件未声明此同步管理的任何内容时（空文件、文件移出资源路径、空目录），执行会拒绝删除，待处理视图会说明原因。启用后则会删除所有包含的资源（以及变量 / 用户组）。",

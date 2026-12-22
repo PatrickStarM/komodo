@@ -1,3 +1,4 @@
+import StatusBadge from "@/components/status-badge";
 import {
   swarmStateIntention,
   swarmNodeStateIntention,
@@ -7,7 +8,6 @@ import { useListItem, usePermissions, useRead } from "@/lib/hooks";
 import { ICONS } from "@/lib/icons";
 import { RequiredResourceComponents } from "..";
 import { Types } from "komodo_client";
-import { StatusBadge } from "mogh_ui";
 import SwarmTable from "./table";
 import NewResource from "@/resources/new";
 import SwarmTabs from "./tabs";
@@ -85,6 +85,7 @@ export const SwarmComponents: RequiredResourceComponents<
   },
 
   ResourcePageHeader: ({ id }) => {
+    const t = useT();
     const swarm = useSwarm(id);
     return (
       <ResourceHeader
@@ -94,7 +95,7 @@ export const SwarmComponents: RequiredResourceComponents<
         intent={swarmStateIntention(swarm?.info.state)}
         icon={ICONS.Swarm}
         name={swarm?.name}
-        state={swarm?.info.state}
+        state={swarm?.info.state ? t(swarm.info.state) : undefined}
       />
     );
   },

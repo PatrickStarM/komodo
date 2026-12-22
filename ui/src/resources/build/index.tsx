@@ -1,9 +1,9 @@
+import StatusBadge from "@/components/status-badge";
 import { buildStateIntention } from "@/lib/color";
 import { useListItem, useRead } from "@/lib/hooks";
 import { ICONS } from "@/lib/icons";
 import { RequiredResourceComponents } from "..";
 import { Types } from "komodo_client";
-import { StatusBadge } from "mogh_ui";
 import BuildTable from "./table";
 import NewResource from "@/resources/new";
 import { Box, Group, Text } from "@mantine/core";
@@ -128,6 +128,7 @@ export const BuildComponents: RequiredResourceComponents<
   },
 
   ResourcePageHeader: ({ id }) => {
+    const t = useT();
     const build = useBuild(id);
     return (
       <ResourceHeader
@@ -137,7 +138,7 @@ export const BuildComponents: RequiredResourceComponents<
         intent={buildStateIntention(build?.info.state)}
         icon={ICONS.Build}
         name={build?.name}
-        state={build?.info.state}
+        state={build?.info.state ? t(build.info.state) : undefined}
       />
     );
   },

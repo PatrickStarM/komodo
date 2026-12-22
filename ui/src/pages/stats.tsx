@@ -174,7 +174,10 @@ export default function Stats() {
               Types.ServerSortBy.Memory,
               Types.ServerSortBy.Disk,
               Types.ServerSortBy.Network,
-            ].map((s) => ({ value: s, label: fmtUpperCamelcase(s) }))}
+            ].map((s) => ({
+              value: s,
+              label: t(fmtUpperCamelcase(s)),
+            }))}
             allowDeselect={false}
             leftSection={
               <Text c="dimmed" size="sm" ml="2">

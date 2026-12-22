@@ -294,7 +294,7 @@ function StatChart({
                 const v = Number(value);
                 return [
                   isMemory ? `${v.toFixed(2)} GB` : fmtStatValue(type, v),
-                  name,
+                  t(String(name)),
                 ];
               }}
             />
@@ -324,7 +324,7 @@ function StatChart({
                                 }}
                               />
                               <Text fz={11} c="dimmed">
-                                {entry.value}
+                                {t(String(entry.value))}
                               </Text>
                             </Group>
                           ))}

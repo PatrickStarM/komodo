@@ -55,8 +55,8 @@ export default function SwarmNode() {
         name={node?.Hostname}
         icon={ICONS.SwarmNode}
         intent={intent}
-        state={state}
-        status={node?.Role}
+        state={state ? t(state) : undefined}
+        status={node?.Role ? t(node.Role) : undefined}
         executions={
           node?.ID && (
             <>

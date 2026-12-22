@@ -89,7 +89,11 @@ export const AlerterComponents: RequiredResourceComponents<
             ? translate("Enabled")
             : translate("Disabled")
         }
-        status={alerter?.info.endpoint_type}
+        status={
+          alerter?.info.endpoint_type
+            ? translate(alerter.info.endpoint_type)
+            : undefined
+        }
       />
     );
   },

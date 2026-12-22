@@ -1,10 +1,11 @@
+import StatusBadge from "@/components/status-badge";
 import { NextScheduledRun, runnableSummaryData } from "@/components/runnable";
 import { actionStateIntention } from "@/lib/color";
 import { useListItem, useRead } from "@/lib/hooks";
 import { ICONS } from "@/lib/icons";
 import { RequiredResourceComponents } from "..";
 import { Types } from "komodo_client";
-import { hexColorByIntention, StatusBadge } from "mogh_ui";
+import { hexColorByIntention } from "mogh_ui";
 import ScheduleErrorBadge from "@/components/schedule-error-badge";
 import NewResource from "@/resources/new";
 import ActionConfig from "./config";
@@ -63,6 +64,7 @@ export const ActionComponents: RequiredResourceComponents<
   },
 
   ResourcePageHeader: ({ id }) => {
+    const t = useT();
     const action = useAction(id) as
       Types.ResourceListItem<Types.ActionListItemInfo> | undefined;
     return (
@@ -73,7 +75,7 @@ export const ActionComponents: RequiredResourceComponents<
         intent={actionStateIntention(action?.info.state)}
         icon={({ size }) => <ActionComponents.Icon id={id} size={size} />}
         name={action?.name}
-        state={action?.info.state}
+        state={action?.info.state ? t(action.info.state) : undefined}
       />
     );
   },

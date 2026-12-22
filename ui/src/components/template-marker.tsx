@@ -1,5 +1,4 @@
-import { fmtResourceType } from "@/lib/formatting";
-import { useT } from "@/lib/i18n";
+import { resourceTypeLabel, useT } from "@/lib/i18n";
 import { UsableResource } from "@/resources";
 import { Badge, HoverCard, Text } from "@mantine/core";
 
@@ -15,7 +14,7 @@ export const TemplateMarker = ({ type }: { type: UsableResource }) => {
       <HoverCard.Dropdown>
         <Text>
           {t("This {type} is a template.", {
-            type: t(fmtResourceType(type).toLowerCase()),
+            type: resourceTypeLabel(type),
           })}
         </Text>
       </HoverCard.Dropdown>

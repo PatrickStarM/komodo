@@ -35,7 +35,10 @@ export default function AlerterConfigAlertTypes({
           w={300}
           data={ALERT_TYPES.filter(
             (alert_type) => !alertTypes.includes(alert_type),
-          ).map((type) => ({ value: type, label: fmtUpperCamelcase(type) }))}
+          ).map((type) => ({
+            value: type,
+            label: t(fmtUpperCamelcase(type)),
+          }))}
           searchable
         />
         {/* Pills with a real remove button (a keyboard target with a
@@ -49,11 +52,11 @@ export default function AlerterConfigAlertTypes({
               onRemove={() => set(alertTypes.filter((t) => t !== type))}
               removeButtonProps={{
                 "aria-label": t("Remove {type}", {
-                  type: fmtUpperCamelcase(type),
+                  type: t(fmtUpperCamelcase(type)),
                 }),
               }}
             >
-              {fmtUpperCamelcase(type)}
+              {t(fmtUpperCamelcase(type))}
             </Pill>
           ))}
         </Pill.Group>

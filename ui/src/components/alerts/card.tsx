@@ -29,7 +29,7 @@ export default function AlertCard({
     <Flex justify="space-between" fz={{ base: "sm", lg: "md" }} {...flexProps}>
       <Group wrap="nowrap" gap="xs">
         <Icon alert={alert} />
-        {fmtUpperCamelcase(alert.data.type)}
+        {t(fmtUpperCamelcase(alert.data.type))}
       </Group>
       <Group c="dimmed" wrap="nowrap" gap="xs">
         <ICONS.Calendar size="1rem" />

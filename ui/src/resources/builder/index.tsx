@@ -132,7 +132,11 @@ export const BuilderComponents: RequiredResourceComponents<
         intent={intent}
         icon={ICONS.Builder}
         name={builder?.name}
-        state={builder?.info.builder_type}
+        state={
+          builder?.info.builder_type
+            ? translate(builder.info.builder_type)
+            : undefined
+        }
         status={
           builder?.info.builder_type === "Aws" ? (
             builder?.info.instance_type

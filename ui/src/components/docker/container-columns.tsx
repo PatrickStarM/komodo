@@ -1,3 +1,4 @@
+import StatusBadge from "@/components/status-badge";
 import ContainerPorts from "@/components/docker/container-ports";
 import DockerResourceLink from "@/components/docker/link";
 import { containerStateIntention } from "@/lib/color";
@@ -7,11 +8,7 @@ import ResourceLink from "@/resources/link";
 import { ColumnDef } from "@tanstack/react-table";
 import { Types } from "komodo_client";
 import {
-  DataTableFeatures,
-  DividedChildren,
-  SortableHeader,
-  StatusBadge,
-} from "mogh_ui";
+  DataTableFeatures, DividedChildren, SortableHeader } from "mogh_ui";
 
 type ContainerColumn = ColumnDef<
   DataTableFeatures,

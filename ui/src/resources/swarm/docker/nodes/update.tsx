@@ -115,7 +115,7 @@ export default function UpdateSwarmNodes({
                 placeholder={
                   (nodes.length === 1 &&
                     currentRole &&
-                    t("Current: {value}", { value: currentRole })) ||
+                    t("Current: {value}", { value: t(currentRole) })) ||
                   t("Select role")
                 }
                 data={[
@@ -132,7 +132,9 @@ export default function UpdateSwarmNodes({
                 placeholder={
                   (nodes.length === 1 &&
                     currentAvailability &&
-                    t("Current: {value}", { value: currentAvailability })) ||
+                    t("Current: {value}", {
+                      value: t(currentAvailability),
+                    })) ||
                   t("Select availability")
                 }
                 data={[

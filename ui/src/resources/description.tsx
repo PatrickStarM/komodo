@@ -4,8 +4,7 @@ import { UsableResource } from ".";
 import { notifications } from "@mantine/notifications";
 import { TextUpdateModal } from "mogh_ui";
 import { Button, Text } from "@mantine/core";
-import { fmtUpperCamelcase } from "mogh_ui";
-import { useT } from "@/lib/i18n";
+import { resourceTypeLabel, useT } from "@/lib/i18n";
 
 export default function ResourceDescription({
   type,
@@ -27,7 +26,7 @@ export default function ResourceDescription({
       inv([`Get${type}`]);
       notifications.show({
         message: t("Updated description on {type} '{name}'", {
-          type,
+          type: resourceTypeLabel(type),
           name: resource?.name ?? "",
         }),
       });
@@ -37,7 +36,7 @@ export default function ResourceDescription({
   return (
     <TextUpdateModal
       title={t("Update {type} Description", {
-        type: fmtUpperCamelcase(type),
+        type: resourceTypeLabel(type),
       })}
       placeholder={t("Set Description")}
       value={resource?.description}

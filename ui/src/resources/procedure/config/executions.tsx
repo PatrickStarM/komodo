@@ -112,7 +112,9 @@ function ExecutionParamsJson({
   const t = useT();
   return (
     <JsonObjectEditor
-      title={t("{type} (JSON)", { type: fmtUpperCamelcase(type) })}
+      title={t("{type} (JSON)", {
+        type: t(fmtUpperCamelcase(type)),
+      })}
       note={t(
         "There is no editor for this execution here, its params are shown as JSON.",
       )}

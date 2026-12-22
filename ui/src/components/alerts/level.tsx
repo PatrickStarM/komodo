@@ -1,6 +1,6 @@
+import StatusBadge from "@/components/status-badge";
 import { alertLevelIntention } from "@/lib/color";
 import { useT } from "@/lib/i18n";
-import { StatusBadge } from "mogh_ui";
 import { Types } from "komodo_client";
 
 export default function AlertLevel({

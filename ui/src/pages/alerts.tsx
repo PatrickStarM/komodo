@@ -1,3 +1,4 @@
+import StatusBadge from "@/components/status-badge";
 import { useAlertDetails } from "@/components/alerts/details";
 import AlertLevel from "@/components/alerts/level";
 import { alertLevelIntention } from "@/lib/color";
@@ -6,11 +7,11 @@ import ResourceLink, { SystemTarget } from "@/resources/link";
 import TargetFilterBar from "@/components/target-filter-bar";
 import { alertTypesOf, resourceTypeParam } from "@/lib/targets";
 import { ICONS } from "@/lib/icons";
-import { DataTable, fmtDateWithMinutes } from "mogh_ui";
+import { DataTable, fmtDateWithMinutes, fmtUpperCamelcase } from "mogh_ui";
 import { LabelledSwitch } from "mogh_ui";
 import { Page } from "mogh_ui";
-import { StatusBadge } from "mogh_ui";
-import { ActionIcon, Stack } from "@mantine/core";
+
+import { ActionIcon, Stack, Text } from "@mantine/core";
 import { Types } from "komodo_client";
 import { keepPreviousData } from "@tanstack/react-query";
 import { useEffect, useMemo, useState } from "react";
@@ -138,6 +139,11 @@ export default function Alerts() {
             {
               header: t("Alert Type"),
               accessorKey: "data.type",
+              cell: ({ row }) => (
+                <Text>
+                  {t(fmtUpperCamelcase(row.original.data.type))}
+                </Text>
+              ),
             },
             {
               header: t("Time"),

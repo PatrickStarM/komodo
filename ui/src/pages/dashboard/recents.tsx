@@ -24,7 +24,7 @@ import { StackUpdateAvailableBadge } from "@/resources/stack/update-available";
 import DashboardNoResources from "./no-resources";
 import ServerStatsCard from "@/resources/server/stats-card";
 import { FancyCard } from "mogh_ui";
-import { resourceTypeLabel, useT } from "@/lib/i18n";
+import { useT } from "@/lib/i18n";
 
 export default function DashboardRecents() {
   return (
@@ -64,7 +64,8 @@ function RecentRow({ type }: { type: UsableResource }) {
 
   const data = RC.useDashboardSummaryData?.();
 
-  const name = resourceTypeLabel(type);
+  // DashboardSummary pluralizes the raw resource type through t().
+  const name = type;
 
   const children = (
     <>

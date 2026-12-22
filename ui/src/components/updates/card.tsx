@@ -43,7 +43,7 @@ export default function UpdateCard({
     >
       <Group wrap="nowrap" gap="xs">
         <Icon update={update} />
-        {fmtUpperCamelcase(update.operation)}
+        {t(fmtUpperCamelcase(update.operation))}
         {update.no_op && <Text c="dimmed">{t("no-op")}</Text>}
         {!versionIsNone(update.version) && (
           <Group c="dimmed" gap="xs">

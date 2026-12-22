@@ -1,9 +1,9 @@
+import StatusBadge from "@/components/status-badge";
 import { repoStateIntention } from "@/lib/color";
 import { useListItem, useRead } from "@/lib/hooks";
 import { ICONS } from "@/lib/icons";
 import { RequiredResourceComponents } from "@/resources";
 import { Types } from "komodo_client";
-import { StatusBadge } from "mogh_ui";
 import RepoTable from "./table";
 import NewResource from "@/resources/new";
 import ResourceHeader from "@/resources/header";
@@ -102,6 +102,7 @@ export const RepoComponents: RequiredResourceComponents<
   },
 
   ResourcePageHeader: ({ id }) => {
+    const t = useT();
     const repo = useRepo(id);
     return (
       <ResourceHeader
@@ -111,7 +112,7 @@ export const RepoComponents: RequiredResourceComponents<
         intent={repoStateIntention(repo?.info.state)}
         icon={ICONS.Repo}
         name={repo?.name}
-        state={repo?.info.state}
+        state={repo?.info.state ? t(repo.info.state) : undefined}
       />
     );
   },

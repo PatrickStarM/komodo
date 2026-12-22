@@ -4,6 +4,7 @@ import { zhCN as zhCNPages } from "@/lib/i18n/zh-cn-pages";
 import { zhCN as zhCNResources } from "@/lib/i18n/zh-cn-resources";
 import { zhCN as zhCNComponents } from "@/lib/i18n/zh-cn-components";
 import { zhCN as zhCNConfig } from "@/lib/i18n/zh-cn-config";
+import { zhCN as zhCNEnums } from "@/lib/i18n/zh-cn-enums";
 
 export type Language = "en" | "zh-CN";
 
@@ -13,6 +14,7 @@ const zhCN: Record<string, string> = {
   ...zhCNResources,
   ...zhCNComponents,
   ...zhCNConfig,
+  ...zhCNEnums,
 };
 
 /** localStorage key holding the chosen UI language. */

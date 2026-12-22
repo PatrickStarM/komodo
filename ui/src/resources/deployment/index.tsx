@@ -1,10 +1,10 @@
+import StatusBadge from "@/components/status-badge";
 import { fmtDeploymentImage } from "@/lib/docker-image";
 import { deploymentStateIntention } from "@/lib/color";
 import { useListItem, usePermissions, useRead } from "@/lib/hooks";
 import { ICONS } from "@/lib/icons";
 import { RequiredResourceComponents } from "..";
 import { Types } from "komodo_client";
-import { StatusBadge } from "mogh_ui";
 import DeploymentTable from "./table";
 import DeploymentTabs from "./tabs";
 import {
@@ -140,6 +140,7 @@ export const DeploymentComponents: RequiredResourceComponents<
   },
 
   ResourcePageHeader: ({ id }) => {
+    const t = useT();
     const deployment = useDeployment(id);
     return (
       <ResourceHeader
@@ -152,7 +153,7 @@ export const DeploymentComponents: RequiredResourceComponents<
         )}
         icon={ICONS.Deployment}
         name={deployment?.name}
-        state={deployment?.info.state}
+        state={deployment?.info.state ? t(deployment.info.state) : undefined}
         status={deployment?.info.status}
       />
     );

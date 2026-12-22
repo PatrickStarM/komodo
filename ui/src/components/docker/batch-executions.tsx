@@ -181,11 +181,12 @@ function DockerBatchExecutionsModal({
   onClose: () => void;
 }) {
   const [selected, setSelected] = useSelectedDockerResources(type);
+  const t = useT();
   const { mutateAsync: execute } = useExecute(execution!);
 
   if (!execution) return;
 
-  const formatted = fmtUpperCamelcase(execution.replaceAll(type, ""));
+  const formatted = t(fmtUpperCamelcase(execution.replaceAll(type, "")));
   const isDelete = execution === DELETE_EXECUTIONS[type];
 
   return (

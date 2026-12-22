@@ -23,6 +23,7 @@ import { notifications } from "@mantine/notifications";
 import { Badge, Group, Text } from "@mantine/core";
 import ResourceName from "@/resources/name";
 import { fmtUpperCamelcase } from "mogh_ui";
+import { translate } from "@/lib/i18n";
 
 const wsAtom = atom<{
   ws: WebSocket | undefined;
@@ -313,8 +314,8 @@ function onUpdate(
     notifications.show({
       title: (
         <Group gap="sm">
-          <Text>{fmtUpperCamelcase(update.operation)}</Text>
-          <Badge color={color}>{state}</Badge>
+          <Text>{translate(fmtUpperCamelcase(update.operation))}</Text>
+          <Badge color={color}>{translate(state)}</Badge>
         </Group>
       ),
       message: RC ? (
@@ -323,7 +324,7 @@ function onUpdate(
           id={update.target.id}
         />
       ) : (
-        <Text>System</Text>
+        <Text>{translate("System")}</Text>
       ),
       color,
     });

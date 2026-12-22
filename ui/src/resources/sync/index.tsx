@@ -1,8 +1,9 @@
+import StatusBadge from "@/components/status-badge";
 import { resourceSyncStateIntention } from "@/lib/color";
 import { useListItem, useRead } from "@/lib/hooks";
 import { ICONS } from "@/lib/icons";
 import { Types } from "komodo_client";
-import { fmtDate, StatusBadge } from "mogh_ui";
+import { fmtDate } from "mogh_ui";
 import ResourceSyncTable from "./table";
 import { RequiredResourceComponents } from "@/resources";
 import NewResource from "@/resources/new";
@@ -107,6 +108,7 @@ export const ResourceSyncComponents: RequiredResourceComponents<
   },
 
   ResourcePageHeader: ({ id }) => {
+    const t = useT();
     const resourceSync = useResourceSync(id);
     return (
       <ResourceHeader
@@ -116,7 +118,9 @@ export const ResourceSyncComponents: RequiredResourceComponents<
         intent={resourceSyncStateIntention(resourceSync?.info.state)}
         icon={ICONS.ResourceSync}
         name={resourceSync?.name}
-        state={resourceSync?.info.state}
+        state={
+          resourceSync?.info.state ? t(resourceSync.info.state) : undefined
+        }
       />
     );
   },

@@ -1,10 +1,10 @@
+import StatusBadge from "@/components/status-badge";
 import ResourceDataTable from "@/resources/data-table";
 import { SortableHeader } from "mogh_ui";
 import { Badge, BoxProps } from "@mantine/core";
 import { Types } from "komodo_client";
 import ResourceLink from "@/resources/link";
 import TableTags from "@/components/tags/table";
-import { StatusBadge } from "mogh_ui";
 import { useT } from "@/lib/i18n";
 
 const SORT_KEYS = ["Name", "Type", "Enabled"];
@@ -46,7 +46,7 @@ export default function AlerterTable({
             <SortableHeader column={column} title={t("Type")} />
           ),
           cell: ({ row }) => (
-            <Badge size="lg">{row.original.info.endpoint_type}</Badge>
+            <Badge size="lg">{t(row.original.info.endpoint_type)}</Badge>
           ),
         },
         {

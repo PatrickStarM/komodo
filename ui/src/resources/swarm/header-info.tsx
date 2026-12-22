@@ -1,9 +1,9 @@
+import StatusBadge from "@/components/status-badge";
 import { useRead } from "@/lib/hooks";
-import { StatusBadge } from "mogh_ui";
 import { Box, Group, HoverCard, Loader, Stack, Text } from "@mantine/core";
 import SwarmResourceLink, { SwarmResourceType } from "@/components/swarm/link";
 import { ColorIntention } from "mogh_ui";
-import { useT } from "@/lib/i18n";
+import { resourceTypeLabel } from "@/lib/i18n";
 
 export interface SwarmHeaderInfoProps<R> {
   swarmId: string;
@@ -22,7 +22,6 @@ export default function SwarmHeaderInfo<R>({
   resourceState,
   resourceStateIntent,
 }: SwarmHeaderInfoProps<R>) {
-  const t = useT();
   const resources = useRead(`ListSwarm${type}s`, { swarm: swarmId }).data;
   return (
     <Box>
@@ -33,7 +32,7 @@ export default function SwarmHeaderInfo<R>({
             {resources ? (
               <>
                 <b>{resources.length}</b>{" "}
-                {resources.length === 1 ? t(type) : t(`${type}s`)}
+                {resourceTypeLabel(type, resources.length !== 1)}
               </>
             ) : (
               <Loader size="xs" />

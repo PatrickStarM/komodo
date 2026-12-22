@@ -134,7 +134,10 @@ function CreateTerminalLayout({
           onChange={(type) =>
             type && setType(type as Types.TerminalTarget["type"])
           }
-          data={TERMINAL_TYPES}
+          data={TERMINAL_TYPES.map((type) => ({
+            value: type,
+            label: t(type),
+          }))}
           comboboxProps={{ withinPortal: false }}
         />
       ),
@@ -175,7 +178,12 @@ function CreateTerminalLayout({
               mode: mode as Types.ContainerTerminalMode,
             })
           }
-          data={["exec", "attach"]}
+          data={
+            [
+              { value: "exec", label: t("exec") },
+              { value: "attach", label: t("attach") },
+            ] as { value: string; label: string }[]
+          }
           comboboxProps={{ withinPortal: false }}
         />
       ),

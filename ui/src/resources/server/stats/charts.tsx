@@ -50,7 +50,7 @@ export function GranularitySelect() {
       onChange={(granularity) =>
         granularity && setGranularity(granularity as Types.Timelength)
       }
-      data={GRANULARITIES}
+      data={GRANULARITIES.map((value) => ({ value, label: t(value) }))}
       w={120}
       aria-label={t("Granularity")}
     />

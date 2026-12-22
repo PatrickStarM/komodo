@@ -29,7 +29,7 @@ export default function DeploymentRestartSelector({
         disabled={disabled}
         placeholder={t("Select Mode")}
         data={Object.entries(Types.RestartMode).map(([label, value]) => ({
-          label: fmtUpperCamelcase(label),
+          label: t(fmtUpperCamelcase(label)),
           value,
         }))}
         tt="capitalize"

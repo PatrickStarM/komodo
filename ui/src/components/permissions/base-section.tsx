@@ -114,7 +114,7 @@ export default function BasePermissionsSection({
               return (
                 <Group gap="sm">
                   <RC.Icon />
-                  <Text>{row.original.type}</Text>
+                  <Text>{t(row.original.type)}</Text>
                 </Group>
               );
             },

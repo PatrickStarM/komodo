@@ -251,7 +251,7 @@ export const zhCN: Record<string, string> = {
   "Tasks": "任务",
   "Templating": "模板",
   "Terminals": "终端",
-  "Termination": "终止信号",
+  "Termination": "终止",
   "Test Alerter": "测试告警器",
   "The Stack has no services": "该项目没有服务",
   "The compose project is not on the host. If the compose stack is running, the 'Project Name' needs to be set. This can be found with 'docker compose ls'.":
@@ -375,10 +375,10 @@ export const zhCN: Record<string, string> = {
 
   // ===== Swarm Secret / Config creation =====
   "Failed to create the Swarm {kind}, see the Update for details.":
-    "创建 Swarm {kind} 失败，详情请查看更新记录。",
+    "创建集群{kind}失败，详情请查看更新记录。",
   "Failed to follow the creation: {error}": "跟踪创建过程失败：{error}",
-  "Swarm {kind} created.": "Swarm {kind} 已创建。",
-  "Swarm {kind}": "Swarm {kind}",
+  "Swarm {kind} created.": "集群{kind}已创建。",
+  "Swarm {kind}": "集群{kind}",
   "a unique name and content": "唯一名称和内容",
   "Content": "内容",
   "Note: the content is saved as entered, including any trailing newline, with its line endings as LF (the editor turns pasted CRLF line endings into LF). It cannot be viewed again after creation, but can be rotated.":

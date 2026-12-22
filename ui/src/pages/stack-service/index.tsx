@@ -95,7 +95,7 @@ function StackServiceInner({
       name={serviceName}
       icon={ICONS.Service}
       intent={intention}
-      state={state}
+      state={state ? t(state) : undefined}
       status={
         swarmService
           ? t("{count} Replicas", { count: swarmService.Replicas ?? 0 })

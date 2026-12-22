@@ -124,7 +124,7 @@ export function UpdateDetailsContent({
       {/** HEADER */}
       <Group justify="space-between">
         <Text fz="h2">
-          {fmtUpperCamelcase(update.operation)}{" "}
+          {t(fmtUpperCamelcase(update.operation))}{" "}
           {!versionIsNone(update.version) && fmtVersion(update.version)}
           {update.no_op && (
             <Text span c="dimmed" fz="h4">

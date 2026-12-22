@@ -1,3 +1,4 @@
+import StatusBadge from "@/components/status-badge";
 import { filterMultitermBySplit } from "mogh_ui";
 import { ICONS } from "@/lib/icons";
 import { useT } from "@/lib/i18n";
@@ -9,7 +10,6 @@ import { Types } from "komodo_client";
 import SwarmResourceLink from "./link";
 import { useRead } from "@/lib/hooks";
 import { swarmTaskStateIntention } from "@/lib/color";
-import { StatusBadge } from "mogh_ui";
 import { SearchInput } from "mogh_ui";
 
 export interface SwarmTasksSectionProps extends SectionProps {

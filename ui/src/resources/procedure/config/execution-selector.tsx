@@ -61,7 +61,7 @@ export default function ProcedureExecutionSelector({
           maw={{ base: 200, lg: 300 }}
           {...targetProps}
         >
-          {fmtUpperCamelcase(type)}
+          {t(fmtUpperCamelcase(type))}
         </Button>
       }
     >
@@ -70,7 +70,7 @@ export default function ProcedureExecutionSelector({
       )}
       {filtered.map((type) => (
         <Combobox.Option key={type} value={type}>
-          {fmtUpperCamelcase(type)}
+          {t(fmtUpperCamelcase(type))}
         </Combobox.Option>
       ))}
     </SearchPicker>

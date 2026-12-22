@@ -1,10 +1,11 @@
+import StatusBadge from "@/components/status-badge";
 import { useUser } from "@/lib/hooks";
 import { ICONS } from "@/lib/icons";
 import { useT } from "@/lib/i18n";
 import { ConfirmButton } from "mogh_ui";
 import { ConfirmModal } from "mogh_ui";
 import { DataTable, DataTableFeatures } from "mogh_ui";
-import { StatusBadge } from "mogh_ui";
+
 import { BoxProps, Text } from "@mantine/core";
 import { ColumnDef } from "@tanstack/react-table";
 import { Types } from "komodo_client";

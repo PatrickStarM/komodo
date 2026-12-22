@@ -1,3 +1,4 @@
+import StatusBadge from "@/components/status-badge";
 import { useUpdateDetails } from "@/components/updates/details";
 import UserAvatar from "@/components/user-avatar";
 import { useRead, useSetTitle } from "@/lib/hooks";
@@ -7,7 +8,6 @@ import TargetFilterBar from "@/components/target-filter-bar";
 import { operationsOf, resourceTypeParam } from "@/lib/targets";
 import { ICONS } from "@/lib/icons";
 import {
-  StatusBadge,
   fmtDateWithMinutes,
   DataTable,
   LabelledSwitch,
@@ -125,7 +125,9 @@ export default function Updates() {
                       : undefined;
                 return (
                   <Group gap="xs" wrap="nowrap">
-                    <Text>{fmtUpperCamelcase(row.original.operation)}</Text>
+                    <Text>
+                      {t(fmtUpperCamelcase(row.original.operation))}
+                    </Text>
                     {more && <Text c="dimmed">{more}</Text>}
                   </Group>
                 );

@@ -120,7 +120,7 @@ export function AlertDetailsContent({
     <Stack gap="xl" m="md">
       {/** HEADER */}
       <Group justify="space-between">
-        <Text fz="h1">{fmtUpperCamelcase(alert.data.type)}</Text>
+        <Text fz="h1">{t(fmtUpperCamelcase(alert.data.type))}</Text>
         <ActionIcon size="lg" variant="filled" color="red" onClick={close}>
           <ICONS.Clear size="1.3rem" />
         </ActionIcon>

@@ -1,10 +1,10 @@
+import StatusBadge from "@/components/status-badge";
 import { serverVersionMismatch } from "@/lib/server-version";
 import { serverStateIntention } from "@/lib/color";
 import { useExecute, useListItem, useRead } from "@/lib/hooks";
 import { ICONS } from "@/lib/icons";
 import { RequiredResourceComponents } from "..";
 import { Types } from "komodo_client";
-import { StatusBadge } from "mogh_ui";
 import ServerTable from "./table";
 import NewResource from "@/resources/new";
 import { ConfirmButton, CopyButton, hexColorByIntention } from "mogh_ui";
@@ -137,7 +137,9 @@ export const ServerComponents: RequiredResourceComponents<
         state={
           server?.info.state === Types.ServerState.Ok && versionMismatch
             ? t("Version Mismatch")
-            : fmtUpperCamelcase(server?.info.state ?? "")
+            : server?.info.state
+              ? t(fmtUpperCamelcase(server.info.state))
+              : undefined
         }
         status={server?.info.region}
       />

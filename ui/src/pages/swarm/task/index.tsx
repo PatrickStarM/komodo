@@ -61,8 +61,10 @@ export default function SwarmTask() {
         name={service?.Name}
         icon={ICONS.SwarmTask}
         intent={intent}
-        state={task?.State}
-        status={t("Desired: {state}", { state: task?.DesiredState ?? "" })}
+        state={task?.State ? t(task.State) : undefined}
+        status={t("Desired: {state}", {
+          state: task?.DesiredState ? t(task.DesiredState) : "",
+        })}
         info={
           <>
             <SwarmResourceLink

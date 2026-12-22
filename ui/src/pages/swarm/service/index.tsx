@@ -65,7 +65,7 @@ export default function SwarmService() {
         name={service?.Name}
         icon={ICONS.SwarmService}
         intent={intent}
-        state={state}
+        state={state ? t(state) : undefined}
         status={t("{count} Tasks", { count: tasks.length })}
         info={
           <>

@@ -1,3 +1,4 @@
+import StatusBadge from "@/components/status-badge";
 import {
   actionStateIntention,
   buildStateIntention,
@@ -11,7 +12,7 @@ import ResourceLink from "@/resources/link";
 import { ICONS } from "@/lib/icons";
 import { DataTable, hexColorByIntention, SortableHeader } from "mogh_ui";
 import { Section } from "mogh_ui";
-import { StatusBadge } from "mogh_ui";
+
 import { Group } from "@mantine/core";
 import { Types } from "komodo_client";
 import { Circle } from "lucide-react";

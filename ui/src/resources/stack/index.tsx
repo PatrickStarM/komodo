@@ -1,8 +1,8 @@
+import StatusBadge from "@/components/status-badge";
 import { stackStateIntention } from "@/lib/color";
 import { useListItem, useRead } from "@/lib/hooks";
 import { ICONS } from "@/lib/icons";
 import { Types } from "komodo_client";
-import { StatusBadge } from "mogh_ui";
 import { RequiredResourceComponents } from "@/resources";
 import StackTable from "./table";
 import StackTabs from "./tabs";
@@ -138,6 +138,7 @@ export const StackComponents: RequiredResourceComponents<
   },
 
   ResourcePageHeader: ({ id }) => {
+    const t = useT();
     const stack = useStack(id);
     return (
       <ResourceHeader
@@ -151,7 +152,7 @@ export const StackComponents: RequiredResourceComponents<
         )}
         icon={ICONS.Stack}
         name={stack?.name}
-        state={stack?.info.state}
+        state={stack?.info.state ? t(stack.info.state) : undefined}
         status={
           stack?.info.state === Types.StackState.Unhealthy
             ? stack?.info.status

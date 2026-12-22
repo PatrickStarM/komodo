@@ -327,14 +327,14 @@ export const zhCN: Record<string, string> = {
   "Select specific IANA timezone for schedule expression.":
     "为计划表达式选择特定的 IANA 时区。",
   "Send an alert when the scheduled run occurs": "计划运行发生时发送告警",
-  "Webhooks": "Webhooks",
+  "Webhooks": "Webhook",
   "Copy the webhook given here, and configure your {integration}-style repo provider to send webhooks to Komodo":
     "复制此处提供的 Webhook，并在你的 {integration} 风格仓库提供商中配置向 Komodo 发送 Webhook",
   "Listen on branch?": "监听分支？",
   "Branch": "分支",
   "No branch check": "不检查分支",
-  "Webhook URL - Run": "Webhook URL - 运行",
-  "Webhook URL": "Webhook URL",
+  "Webhook URL - Run": "Webhook 地址 - 运行",
+  "Webhook URL": "Webhook 地址",
   "Provide a custom webhook secret for this resource, or use the global default.":
     "为此资源配置自定义 Webhook 密钥，或使用全局默认值。",
   "Input custom secret": "输入自定义密钥",
@@ -375,7 +375,7 @@ export const zhCN: Record<string, string> = {
   "Desired State": "期望状态",
   "Swarm {type} - {name}": "集群{type} - {name}",
   "Failed to remove the Swarm {type}, see the Update for details.":
-    "移除 Swarm {type} 失败，详情请查看更新。",
+    "移除集群{type}失败，详情请查看更新。",
   "Failed to follow the removal: {error}": "跟踪移除操作失败：{error}",
 
   // ===== Tags =====

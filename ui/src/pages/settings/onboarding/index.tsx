@@ -171,7 +171,9 @@ export default function SettingsOnboardingKeys() {
             p="sm"
             size={expiresSize}
           >
-            {expires ? fmtDateWithMinutes(new Date(expires)) : t("Never")}
+            {expires
+              ? fmtDateWithMinutes(new Date(expires))
+              : t("Never expires")}
           </Badge>
         ),
       },

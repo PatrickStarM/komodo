@@ -81,7 +81,7 @@ export default function SwarmStack() {
         name={stack?.Name}
         icon={ICONS.SwarmStack}
         intent={intent}
-        state={state}
+        state={state ? t(state) : undefined}
         status={t("{count} Services", {
           count: stack?.Services.length ?? 0,
         })}

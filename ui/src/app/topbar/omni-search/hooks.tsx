@@ -6,7 +6,7 @@ import {
   useUser,
 } from "@/lib/hooks";
 import { ICONS } from "@/lib/icons";
-import { translate, useT } from "@/lib/i18n";
+import { resourceTypeLabel, translate, useT } from "@/lib/i18n";
 import { termMatchesTypeKeyword, usableResourcePath } from "@/lib/utils";
 import { containerLink, stackServiceLink, terminalLink } from "@/lib/links";
 import { RESOURCE_TARGETS, ResourceComponents } from "@/resources";
@@ -128,7 +128,7 @@ export function useOmniSearch(opened: boolean) {
             const Components = ResourceComponents[_type];
             return {
               id: type + "s",
-              label: t(type + "s"),
+              label: resourceTypeLabel(_type, true),
               leftSection: <Components.Icon size="1.3rem" />,
               onClick: () => {
                 if (type === "Builder" || type === "Alerter") {
@@ -208,7 +208,7 @@ export function useOmniSearch(opened: boolean) {
         const typeKeyword = type.toLowerCase() + "s";
         const Components = ResourceComponents[_type];
         return {
-          group: t(type + "s"),
+          group: resourceTypeLabel(_type, true),
           actions:
             resources[_type]
               ?.filter((resource) => {

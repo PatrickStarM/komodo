@@ -68,7 +68,7 @@ export default function SpecificPermissionsSection({
               return (
                 <Group gap="sm">
                   <RC.Icon />
-                  <Text>{row.original.resource_target.type}</Text>
+                  <Text>{t(row.original.resource_target.type)}</Text>
                 </Group>
               );
             },

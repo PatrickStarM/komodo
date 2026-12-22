@@ -1,3 +1,4 @@
+import StatusBadge from "@/components/status-badge";
 import { Fragment, ReactNode, useState } from "react";
 import { useStack } from ".";
 import { usePermissions, useRead } from "@/lib/hooks";
@@ -5,7 +6,7 @@ import { Types } from "komodo_client";
 import { filterBySplit, SearchInput, Section } from "mogh_ui";
 import { DataTable, SortableHeader } from "mogh_ui";
 import StackServiceLink from "@/components/stack-service-link";
-import { StatusBadge } from "mogh_ui";
+
 import { containerStateIntention, swarmStateIntention } from "@/lib/color";
 import { fmtContainerState } from "@/lib/formatting";
 import DockerResourceLink from "@/components/docker/link";
