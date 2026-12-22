@@ -14,14 +14,14 @@
 - 简体中文文档：即本文件。
 - 自动构建镜像：推送到 `main` 分支或推送版本标签后，GitHub Actions 自动构建并推送镜像到 GHCR（见下文）。
 
-翻译覆盖核心界面（导航、仪表盘、资源列表与配置、设置、计划任务、告警、更新等），部分后端返回的信息、日志与插件内容仍会显示英文。
+翻译覆盖核心界面（导航、仪表盘、资源列表与配置、设置、计划任务、告警、更新等），并补充翻译了资源状态、操作类型、告警类型、重启策略、节点角色/可用性、标签颜色、时间粒度等枚举显示值。部分 `mogh_ui` 公共组件内置文案（如登录页、账户菜单）、后端返回的自由文本与日志内容仍会显示英文。
 
 ## 版本号规则
 
 版本基于上游版本号追加修订序号，从 `2.4.0.1` 开始依次递增：
 
-- 当前版本：`2.4.0.1`（记录在仓库根目录 `VERSION` 文件中）
-- 下一次发布：`2.4.0.2`，以此类推
+- 当前版本：`2.4.0.2`（记录在仓库根目录 `VERSION` 文件中）
+- 下一次发布：`2.4.0.3`，以此类推
 - 上游合并新版本（如 `2.4.1`）后，分支版本从 `2.4.1.1` 重新开始
 - 说明：Cargo 包版本只接受三段式 SemVer，因此镜像构建时 Cargo 仍使用上游基础版本（如 `2.4.0`），完整的四段式分支版本通过 `KOMODO_FORK_VERSION` 注入，用于页面与接口显示的版本号
 
@@ -29,17 +29,17 @@
 
 每次推送到 `main` 分支会自动触发 [`.github/workflows/docker-publish.yml`](./.github/workflows/docker-publish.yml)，构建并推送：
 
-- `ghcr.io/patrickstarm/komodo-core:2.4.0.1`（同时更新 `:latest`）
-- `ghcr.io/patrickstarm/komodo-periphery:2.4.0.1`（同时更新 `:latest`）
+- `ghcr.io/patrickstarm/komodo-core:2.4.0.2`（同时更新 `:latest`）
+- `ghcr.io/patrickstarm/komodo-periphery:2.4.0.2`（同时更新 `:latest`）
 
 镜像架构为 `linux/amd64`。首次推送后如 GHCR 包默认是私有的，请在 GitHub 仓库的 Packages 设置中将其可见性改为 Public（或配置镜像拉取凭据）。将上游部署配置中的镜像替换为以上镜像即可使用中文界面，例如：
 
 ```yaml
 services:
   komodo-core:
-    image: ghcr.io/patrickstarm/komodo-core:2.4.0.1
+    image: ghcr.io/patrickstarm/komodo-core:2.4.0.2
   komodo-periphery:
-    image: ghcr.io/patrickstarm/komodo-periphery:2.4.0.1
+    image: ghcr.io/patrickstarm/komodo-periphery:2.4.0.2
 ```
 
 其余配置与使用方式请参考[上游官方文档](https://komo.do/docs/intro)。
@@ -61,8 +61,8 @@ cd ui && npm test
 
 发布新版本时：
 
-1. 修改根目录 `VERSION` 文件为下一个版本号（如 `2.4.0.2`）
-2. 提交并按规范打标签：`git tag v2.4.0.2 && git push origin main --tags`
+1. 修改根目录 `VERSION` 文件为下一个版本号（如 `2.4.0.3`）
+2. 提交并按规范打标签：`git tag v2.4.0.3 && git push origin main --tags`
 
 ## 开源许可
 
